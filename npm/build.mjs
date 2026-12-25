@@ -51,7 +51,6 @@ if (all) {
 } else {
   run("cargo", ["build", "--release", "-p", "trueline", "--target", chosen[0].triple], { env });
 }
-if (!existsSync(join(import.meta.dirname, "node_modules"))) stop("Run `bun install` or `npm install` in npm/ first. The engine needs TypeScript.");
 
 // Before anything is thrown away: it stops when a licence text is missing.
 const others = notices();
@@ -59,10 +58,8 @@ rmSync(dist, { recursive: true, force: true });
 const main = read("npm/trueline/package.json");
 
 function finish(folder, manifest) {
-  // npm always packs LICENSE, and the notices only when they are listed.
-  write(join(folder, "package.json"), { name: manifest.name, version, license, repository: main.repository, ...manifest, files: [...manifest.files, "THIRD-PARTY-NOTICES.txt"] });
+  write(join(folder, "package.json"), { name: manifest.name, version, license, repository: main.repository, ...manifest });
   copyFileSync(join(root, "LICENSE"), join(folder, "LICENSE"));
-  writeFileSync(join(folder, "THIRD-PARTY-NOTICES.txt"), others);
 }
 
 const personal = chosen.filter((p) => isPersonal(builtOf(p)));
@@ -75,7 +72,9 @@ for (const p of chosen) {
   // Artifacts from CI come back without it.
   chmodSync(program, 0o755);
   writeFileSync(join(folder, "README.md"), `The Trueline program for ${p.title}. Install [trueline](https://www.npmjs.com/package/trueline) instead of this package.\n`);
-  finish(folder, { name: nameOf(p), description: `The Trueline program for ${p.title}`, files: ["bin"], os: [p.os], cpu: [p.cpu] });
+  // Only here, because the main package has no code from others in it.
+  writeFileSync(join(folder, "THIRD-PARTY-NOTICES.txt"), others);
+  finish(folder, { name: nameOf(p), description: `The Trueline program for ${p.title}`, files: ["bin", "THIRD-PARTY-NOTICES.txt"], os: [p.os], cpu: [p.cpu] });
 }
 
 const folder = join(dist, "trueline");
@@ -86,15 +85,6 @@ for (const part of ["index.mjs", "lib", "README.md"]) {
   const from = join(root, "render", part);
   if (existsSync(from)) cpSync(from, join(folder, "render", part), { recursive: true });
 }
-const engine = join(folder, "engine");
-run("crates/wasm/build.sh", [engine]);
-const tsc = "--declaration --target es2022 --module esnext --moduleResolution bundler --lib es2022,dom --types node --strict".split(" ");
-run(join(import.meta.dirname, "node_modules/.bin/tsc"), [join(engine, "engine.ts"), ...tsc, "--ignoreConfig"], { cwd: import.meta.dirname });
-rmSync(join(engine, "engine.ts"));
-for (const part of ["engine", "exporter", "checker"]) {
-  if (isPersonal(join(engine, `${part}.wasm`))) stop(`${part}.wasm has the path of your home folder in it.`);
-}
-
 // What `check --render` uses. Any version, so that an extra nobody asked for never stops an install.
 const extras = Object.keys(read("render/package.json").dependencies);
 finish(folder, {

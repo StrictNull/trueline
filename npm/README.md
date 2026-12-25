@@ -1,11 +1,11 @@
 # The npm packages
 
-People install one package, `trueline`. It holds a small launcher, the engine as WebAssembly and the rendered checks. The program itself comes in one package per system, such as `@strictnull/trueline-darwin-arm64`. They are listed as optional dependencies, so npm and Bun install the one that fits. Nothing runs during the install.
+People install one package, `trueline`. It holds a small launcher and the rendered checks. The program itself comes in one package per system, such as `@strictnull/trueline-darwin-arm64`. They are listed as optional dependencies, so npm and Bun install the one that fits. Nothing runs during the install.
 
 | File | What it is |
 |---|---|
 | `build.mjs` | Puts the packages together in `npm/dist` and packs them. The list of systems is at the top |
-| `notices.mjs` | Collects the licence texts of the code from others in the program. Every package gets them as `THIRD-PARTY-NOTICES.txt` |
+| `notices.mjs` | Collects the licence texts of the code from others in the program. The package of each system gets them as `THIRD-PARTY-NOTICES.txt` |
 | `notices/` | Texts that Cargo cannot give: Rust itself, Tailwind, musl, MinGW-w64 and Oxc |
 | `trueline/` | The main package as it is in the repository. `build.mjs` adds the version, the licence and the dependencies |
 | `trueline/README.md` | The page people see on npmjs.com |
@@ -14,11 +14,10 @@ The version and the licence come from `Cargo.toml` in the root. Change them ther
 
 ## Build for this computer
 
-You need Rust, Node 22 or later, Bun or npm, and rustup with Rust 1.100.0 and its WebAssembly target. The commands in this file start from the root of the repository.
+You need Node 22 or later, npm, and rustup with Rust 1.100.0. The commands in this file start from the root of the repository.
 
 ```sh
-rustup toolchain install 1.100.0 --profile minimal --target wasm32-unknown-unknown
-(cd npm && bun install)
+rustup toolchain install 1.100.0 --profile minimal
 node npm/build.mjs
 ```
 
@@ -97,9 +96,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { path: artifacts }
       - run: for t in artifacts/*; do mkdir -p "target/$(basename "$t")/release" && cp "$t"/trueline* "target/$(basename "$t")/release/"; done
-      - run: rustup toolchain install 1.100.0 --profile minimal --target wasm32-unknown-unknown
+      - run: rustup toolchain install 1.100.0 --profile minimal
       - run: npm install --global npm@^11.15.0
-      - run: cd npm && npm install
       - run: node npm/build.mjs --all
       - run: for f in ./npm/dist/strictnull-trueline-*.tgz; do npm publish "$f" --access public; done
       - run: npm publish ./npm/dist/trueline-[0-9]*.tgz --access public

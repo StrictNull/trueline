@@ -6,10 +6,7 @@
   "repository": { "type": "git", "url": "git+https://github.com/StrictNull/trueline.git" },
   "type": "module",
   "bin": { "trueline": "bin/trueline.js" },
-  "exports": {
-    "./engine": { "types": "./engine/engine.d.ts", "default": "./engine/engine.js" },
-    "./package.json": "./package.json"
-  },
-  "files": ["bin", "engine", "render"],
+  "exports": { "./package.json": "./package.json" },
+  "files": ["bin", "render"],
   "engines": { "node": ">=20" }
 }

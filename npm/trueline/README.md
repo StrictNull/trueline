@@ -59,16 +59,9 @@ npx trueline check --render
 
 An app without Vite also needs `vite` and `@tailwindcss/vite`.
 
-## The engine in JavaScript
+## What it adds
 
-`trueline/engine` is the same engine as WebAssembly, for browsers and Node.
-
-```js
-import { loadEngine } from "trueline/engine";
-
-const engine = await loadEngine();
-const { css, notes } = engine.build({ brand: "#ffd400", radius: 24 });
-```
+Trueline is a tool for development, so nothing of the program ends up in the app you ship. The app only gets your design as CSS, and the components you copy in.
 
 ## Where it runs
 
@@ -78,4 +71,4 @@ The program comes in a small package for each system, such as `@strictnull/truel
 
 ## Licence
 
-{{license}}, copyright StrictNull and Trueline contributors. The program has code from other projects in it. Their licences are in `THIRD-PARTY-NOTICES.txt`.
+{{license}}, copyright StrictNull and Trueline contributors. The program has code from other projects in it. Their licences are in `THIRD-PARTY-NOTICES.txt`, in the package for your system.
