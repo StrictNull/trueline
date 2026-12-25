@@ -1,0 +1,5 @@
+[
+  { "name": "light" },
+  { "name": "dark", "html": "class=\"dark\"" },
+  { "name": "a wide screen", "width": 1700 }
+]

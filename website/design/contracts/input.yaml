@@ -1,0 +1,76 @@
+contract: 1
+name: input
+summary: One line of text. Use a textarea for longer text, a number field for amounts and a select for a few fixed choices.
+category: forms
+
+parts:
+  root: { required: true, note: The box people type in. }
+  group: { required: false, note: "One box around the input and its icon, unit or button. Looks like the input." }
+  icon: { required: false, note: Repeats what the label says. Screen readers skip it. }
+  unit: { required: false, note: A currency or a unit. Read as part of the description. }
+  placeholder: { required: false, note: An example of what to write. Never the only label. }
+
+props:
+  size: { values: [sm, md, lg], default: md, description: Same heights as the button. }
+  disabled: { type: boolean, default: false }
+  read-only: { type: boolean, default: false, description: "The text can be read and copied, but not changed." }
+
+states: [rest, focus, disabled, invalid, read-only]
+
+tokens:
+  root:
+    background: { rest: color.surface.field, read-only: color.surface.sunken }
+    color: color.text.default
+    border: { rest: color.border.control, invalid: color.status.danger.solid, read-only: color.border.default }
+    border-width: border.width.thin
+    height: "size.control.{size}"
+    padding: "space.inset.{size}"
+    radius: radius.control
+    text: "type.label.{size}"
+    opacity: { disabled: opacity.disabled }
+    transition: motion.transition.control
+    focus-ring: color.focus.ring
+  group:
+    background: { rest: color.surface.field, read-only: color.surface.sunken }
+    border: { rest: color.border.control, invalid: color.status.danger.solid, read-only: color.border.default }
+    border-width: border.width.thin
+    height: "size.control.{size}"
+    padding: "space.inset.{size}"
+    gap: space.inline.sm
+    radius: radius.control
+    text: "type.label.{size}"
+    opacity: { disabled: opacity.disabled }
+    transition: motion.transition.control
+    focus-ring: color.focus.ring
+  icon:
+    color: color.text.muted
+    icon-size: size.icon.md
+  unit:
+    color: color.text.muted
+  placeholder:
+    color: color.text.muted
+
+accessibility:
+  role: textbox
+  name:
+    required: true
+    from: label
+    note: The label comes from the field around it.
+  focus: { visible: true, order: natural }
+  target: { min: size.target.min, touch: size.target.touch }
+  contrast:
+    - { part: root, on: root, min: 4.5, states: [rest, read-only] }
+    - { part: placeholder, on: root, min: 4.5, states: [rest, read-only] }
+    - { part: unit, on: group, min: 4.5, states: [rest, read-only] }
+    - { part: icon, on: group, min: 3, states: [rest, read-only] }
+    - { part: root.border, on: color.surface.page, min: 3, states: [rest, invalid] }
+    - { part: focus-ring, on: color.surface.page, min: 3 }
+
+guidance:
+  do:
+    - Put it in a field, so it gets a visible label.
+    - Make the width suggest the length of the answer. A postal code is short.
+    - Say which kind of text it is, such as email, so phones show the right keyboard.
+  avoid:
+    - Using the placeholder for something people need while they type.
+    - Read-only text that nobody needs to copy. Show plain text.

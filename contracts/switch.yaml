@@ -1,0 +1,52 @@
+contract: 1
+name: switch
+summary: Turns a setting on or off at once. Use a checkbox in a form that is saved with a button.
+category: forms
+
+parts:
+  root: { required: true, note: The track. Its label stands beside it. }
+  thumb: { required: true, note: Moves to the end when the switch is on. }
+
+props:
+  disabled: { type: boolean, default: false }
+
+states: [rest, focus, checked, disabled, invalid]
+
+tokens:
+  root:
+    background: { rest: color.surface.field, checked: color.action.primary.bg }
+    border: { rest: color.border.control, checked: color.action.primary.border, invalid: color.status.danger.solid }
+    border-width: border.width.thin
+    height: size.icon.lg
+    radius: radius.full
+    opacity: { disabled: opacity.disabled }
+    transition: motion.transition.control
+    focus-ring: color.focus.ring
+  thumb:
+    background: { rest: color.border.control, checked: color.action.primary.fg }
+    border: { rest: color.border.control, checked: color.action.primary.fg }
+    radius: radius.full
+    transition: motion.transition.overlay
+
+accessibility:
+  role: switch
+  name:
+    required: true
+    from: label
+    note: The label says what is on, and stays the same in both states.
+  keys: { Space: toggle, Enter: toggle }
+  focus: { visible: true, order: natural }
+  target: { min: size.target.min }
+  contrast:
+    - { part: thumb, on: root, min: 3, states: [rest, checked] }
+    - { part: root.border, on: color.surface.page, min: 3, states: [rest, checked, invalid] }
+    - { part: focus-ring, on: color.surface.page, min: 3 }
+
+guidance:
+  do:
+    - Make the change at once, and say so if it fails.
+    - Put the switch at the end of the row in a list of settings.
+    - Name what it turns on, such as "Waiting list".
+  avoid:
+    - Using it in a form with a save button. Use a checkbox.
+    - Changing the label when the switch is turned.

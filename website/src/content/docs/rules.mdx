@@ -1,0 +1,694 @@
+---
+title: Every rule
+description: What each rule finds, why it matters, and the same code before and after.
+---
+
+Look up the name of a rule that `npx trueline check` printed. Each one has an example that is wrong, the same code right, and the message you see.
+
+Some rules block, which makes the check fail. Some only warn. A few do both, and then the text says when. [The check](/docs/check) explains how to run it and how to make an exception.
+
+## All rules
+
+| Rule | Finds | Level | WCAG 2.2 |
+|---|---|---|---|
+| [palette-class](#palette-class) | Tailwind's own colours | Blocks or warns | |
+| [raw-color](#raw-color) | Colours written as a value | Blocks or warns | |
+| [raw-size](#raw-size) | Sizes written as a value | Blocks | |
+| [text-size](#text-size) | Tailwind's own text sizes | Warns | |
+| [font-count](#font-count) | More than two fonts | Warns | |
+| [font-missing](#font-missing) | A font that the design names and nothing loads | Warns | |
+| [private-token](#private-token) | A raw colour of the design, used directly | Blocks | |
+| [token-override](#token-override) | A stylesheet that replaces a token | Blocks or warns | |
+| [unknown-token](#unknown-token) | Classes and variables that do not exist | Blocks | |
+| [token-syntax](#token-syntax) | A colour token written the long way | Warns | |
+| [dynamic-class](#dynamic-class) | Class names put together while the app runs | Warns | |
+| [physical-direction](#physical-direction) | Left and right instead of start and end | Warns | |
+| [contract-props](#contract-props) | Options that differ from the contract | Blocks | |
+| [contract-states](#contract-states) | A state that nothing shows | Blocks | |
+| [contract-tokens](#contract-tokens) | Colours that differ from the contract | Blocks | |
+| [contract-missing](#contract-missing) | A component without a contract | Warns | |
+| [contrast-text](#contrast-text) | Text that is hard to read | Blocks or warns | 1.4.3 AA |
+| [contrast-ui](#contrast-ui) | Icons and edges that are hard to see | Blocks or warns | 1.4.11 AA |
+| [image-alt](#image-alt) | Images without a text alternative | Blocks or warns | 1.1.1 A |
+| [control-name](#control-name) | Icon buttons without a name | Blocks | 4.1.2 A |
+| [field-label](#field-label) | Fields without a label | Blocks or warns | 1.3.1 A, 4.1.2 A |
+| [static-click](#static-click) | Clicks that a keyboard cannot make | Blocks or warns | 2.1.1 A |
+| [focus-removed](#focus-removed) | Focus that nobody can see | Blocks or warns | 2.4.7 AA |
+| [tab-order](#tab-order) | A changed tab order | Blocks | 2.4.3 A |
+| [target-size](#target-size) | Buttons that are hard to hit | Warns | 2.5.8 AA |
+| [reflow](#reflow) | Dialogs that cannot scroll | Warns | 1.4.10 AA |
+| [small-text](#small-text) | Text under 12 px | Warns | |
+| [body-size](#body-size) | Reading text under 16 px | Warns | |
+| [thin-text](#thin-text) | Letters that are too thin | Warns | |
+| [reduced-motion](#reduced-motion) | Movement that cannot be turned off | Warns | 2.3.3 AAA |
+| [token-invalid](#token-invalid) | A token that cannot be used | Blocks | |
+| [contract-invalid](#contract-invalid) | A mistake in a contract | Blocks | |
+| [generated-edited](#generated-edited) | A generated file changed by hand | Blocks | |
+| [generated-stale](#generated-stale) | A generated file that is out of date | Blocks or warns | |
+| [exception-reason](#exception-reason) | An exception without a reason | Blocks | |
+| [voice-word](#voice-word) | Words your project avoids | Warns, or blocks if you choose | |
+| [voice-case](#voice-case) | Capitals in the wrong place | Warns, or blocks if you choose | |
+
+`npx trueline check --render` has more rules, for what only shows in a browser. They are listed under [Accessibility](/docs/accessibility#what-only-a-browser-shows).
+
+## Values
+
+A token is a value with a name, such as `color.text.muted`. These rules find values that go around the tokens. A value without a name does not follow the theme, and does not change when the design does.
+
+They look at `className`, `cn()`, `cva()` and the like. Any other text counts as a list of classes when most of its words are classes, as in `{ active: "bg-red-500 text-white" }`. A text that code compares with, as in `look === "bg-red-500"`, does not count, and neither does one for people, such as a `title`.
+
+Your stylesheet does not reach an email, a PDF document or a picture made with `next/og`, so there a value is right. Trueline knows such a file by the package that it imports, such as React Email.
+
+### palette-class
+
+Finds Tailwind's own colours, such as `emerald-600`. They stay the same when your theme changes, and nobody measured their contrast in every mode.
+
+```tsx
+// Wrong
+<p className="text-emerald-600">Paid</p>
+// Right
+<p className="text-success-subtle-foreground">Paid</p>
+```
+
+> Raw palette colour. Use the `success` token if that is what it means.
+
+It blocks, and suggests a class that can be read in that place: another one for text than for a filled colour. `bg-white`, `text-black` and the like only warn, because they are sometimes meant to stay the same. Black or white with an opacity, such as `bg-black/50`, is fine.
+
+### raw-color
+
+Finds colours written as a value: in a class, a `style`, or an attribute such as `fill`. It does not find names such as `red`.
+
+```tsx
+// Wrong
+<p style={{ color: "#6b7280" }}>3 guests</p>
+// Right
+<p className="text-muted-foreground">3 guests</p>
+```
+
+> Literal colour in inline style. Use a colour token.
+
+It blocks. It only warns where the colour can be data: in an object, in a prop of your own component, and in an `svg` with three or more colours, which is often a logo. A colour in a mask is fine, because nobody sees it.
+
+### raw-size
+
+Finds sizes in brackets, in `px`, `rem`, `em` or `pt`, and line heights such as `leading-[1.1]`. Sizes outside the scale make a page look uneven, and compact mode cannot change them.
+
+```tsx
+// Wrong
+<section className="p-[18px]">Order</section>
+// Right
+<section className="p-4">Order</section>
+```
+
+> `18px` has a name on the scale: `p-4.5`.
+
+It blocks. When your design has a corner or a letter spacing close to it, or the same text size, the finding names that one. For a size that Tailwind has too, such as `text-[24px]`, it names the text style that comes closest, and says it when that one has another size. Percentages, `calc()` and screen units such as `h-[50vh]` are fine, because they describe layout. Tailwind's own steps, such as `p-4`, are fine too. They are multiples of the token `space.base`.
+
+### text-size
+
+Finds Tailwind's own text sizes, from `text-xs` to `text-5xl`. They stay the same when the type of your project changes. A text style sets the size, the weight and the line height together.
+
+```tsx
+// Wrong
+<p className="text-sm">3 guests</p>
+// Right
+<p className="text-body-sm">3 guests</p>
+```
+
+> Tailwind's own size, which stays the same when the type of this project changes. Use a text style. It sets weight and line height too.
+
+It warns, and suggests the style that comes closest. When that one has another size it says both, as in `text-title-md` has 18px here, and this has 24px. The weight and the line height can change as well, so look at the result. It only speaks up when your project has that style. A size that your own theme defines, such as `--text-sm`, is not Tailwind's any more and is fine. A weight on its own, such as `font-medium`, is fine.
+
+### font-missing
+
+Finds a font in your tokens that no file in the app loads. The browser then shows another font, and the page looks almost right, so it is easy to miss.
+
+```text
+Wrong
+design/tokens/semantic.json names Inter, and no file loads it
+
+Right
+import "@fontsource/inter/400.css";
+```
+
+> Nothing in this app loads Inter, so people see another font. Import it, for example from `@fontsource/inter`.
+
+It warns. It looks for a Fontsource package, `next/font`, a rule `@font-face`, and a link to Google Fonts or Adobe Fonts. Fonts that come with most computers, such as Arial, need nothing. A variable font from Fontsource has its own name: `@fontsource-variable/inter` gives you `Inter Variable`, so your tokens have to say that. Import each weight you use, because the check does not look at weights.
+
+### private-token
+
+Finds a raw colour of the design used directly. The raw colours are in `design/tokens/primitive.json`, and only other tokens may point to them. `brand-700` says which colour it is, but not what it is for, so it cannot change in dark mode.
+
+```tsx
+// Wrong
+<div className="bg-brand-700">Order</div>
+// Right
+<div className="bg-primary">Order</div>
+```
+
+> A raw value. Components use the names that say what a colour is for. These have the same value: `primary`, `chart-1`, `ring`.
+
+It blocks. Only for projects set up with `npx trueline init`.
+
+### token-override
+
+Finds a line in a stylesheet that gives a token another value. People then see something that the tokens, `DESIGN.md` and the contrast checks know nothing about.
+
+```css
+/* Wrong */
+:root {
+  --radius-card: 0;
+}
+/* Right: change radius.card in design/tokens, and use another name for an exception */
+:root {
+  --radius-ticket: 0;
+}
+```
+
+> `--radius-card` comes from design/tokens, and this line replaces it. Change the token and run `npx trueline sync`, or use another name here.
+
+It blocks. It only warns when the line has no effect, because the file that Trueline writes comes after it. That is how you notice that a stylesheet shared by several apps has changed. A block for one part of the page, such as `.guest`, can give a token any value.
+
+Some variables stay in your stylesheet when you add Trueline to an app, because a token cannot say exactly the same. `design/trueline.json` lists them under `keep`. For these it warns when the stylesheet and the token have different values. Agents and other platforms read the token, so give both the same one.
+
+### unknown-token
+
+Finds a class or variable that nothing defines. Tailwind says nothing about a wrong name, so the text just gets no colour. Agents invent names easily.
+
+```tsx
+// Wrong
+<p className="text-muted-foregruond">3 guests</p>
+// Right
+<p className="text-muted-foreground">3 guests</p>
+```
+
+> This class does not exist, so it does nothing. The nearest name is `text-muted-foreground`.
+
+It blocks. With Tailwind 3 it also finds what came with Tailwind 4, such as `shadow-xs`, `aria-invalid:` and `bg-(--sold)`. Components from the web often have these. It says what to write in Tailwind 3. It also finds steps that Tailwind 3 does not have, such as `p-13` and `bg-white/8`, and an opacity on a colour that cannot have one. `bg-primary/50` does nothing when the config has `primary: "var(--primary)"`.
+
+Some plugins and settings can add any name: a plugin that Trueline does not know, `@config` or a prefix in Tailwind 4, and code that makes a part of the theme in Tailwind 3. Then `check` cannot know every class. It says so in its summary, and in `unchecked` in the JSON. Variables such as `var(--sold)` are always checked, in stylesheets too. There a browser skips the whole line, so `font-family: "Rubik", var(--font-text)` does not even show Rubik.
+
+Classes without a token are not checked. A typing mistake in one of those, such as `justify-betwen`, is not found, and neither is one in front of the colon, as in `hovr:bg-primary`.
+
+A variable can be set anywhere in the app: in a script, in a `.scss` file, in a stylesheet in `public`, or by a package that your code imports. When that package is not installed, a name that starts like it, such as `--swiper-` for `swiper`, only warns. A variable can also come from a stylesheet that your main one imports, such as the tokens of another package. When that file is not there, unknown variables only warn.
+
+### token-syntax
+
+Finds a token in brackets in a class that can take a colour, such as `bg-[var(--primary)]`. It does not find sizes and corners, such as `p-[var(--spacing-inset-lg)]`.
+
+```tsx
+// Wrong
+<p className="text-[var(--muted-foreground)]">3 guests</p>
+// Right
+<p className="text-muted-foreground">3 guests</p>
+```
+
+> This is already a token. Give it a class name so it reads like the others.
+
+It warns. `npx trueline check --fix` changes these for you when the class exists and always shows the same. Otherwise it only suggests the class. That depends on how your theme names the colour:
+
+| Your theme | The class in your code | What `--fix` does |
+|---|---|---|
+| `@theme { --color-moss: #0f766e }` | `bg-[var(--color-moss)]` | It writes `bg-moss` |
+| `@theme inline { --color-moss: #0f766e }` | `bg-[var(--color-moss)]` | It suggests `bg-moss`. That class has the value itself, so it does not follow the variable |
+| `@theme inline { --color-moss: var(--moss) }` | `bg-[var(--moss)]` | It writes `bg-moss` |
+| `@theme { --color-moss: var(--moss) }` | `bg-[var(--moss)]` | It writes `bg-moss`, unless a part of the page, such as `.night`, has another value for one of the two. The class keeps the value of the page |
+
+A variable that your code sets itself, as in `style={{ "--tone": color }}`, is not found: no class shows that value.
+
+### dynamic-class
+
+Finds class names put together while the app runs. Tailwind reads your code as text, so it may never make the class, and the check cannot see which colour it will be.
+
+```tsx
+// Wrong
+<span className={`bg-${status}`}>Paid</span>
+// Right
+<span className={status === "paid" ? "bg-success" : "bg-warning"}>Paid</span>
+```
+
+> Built at runtime, so it cannot be checked, and Tailwind may not generate it. List the full class names instead.
+
+It warns.
+
+### physical-direction
+
+Finds left and right in margins, padding, positions, borders, corners and text. In Arabic and Hebrew the page runs the other way, and these classes stay behind.
+
+```tsx
+// Wrong
+<p className="ml-4 text-left">Order</p>
+// Right
+<p className="ms-4 text-start">Order</p>
+```
+
+> Does not flip in right-to-left languages.
+
+It warns, and suggests the new class.
+
+## Components
+
+A [contract](/docs/contracts) is a file in `design/contracts` that says which options, states and colours a component has. These rules compare the component with it, so the two cannot drift apart. When you change a component on purpose, change its contract too.
+
+### contract-props
+
+Finds options, values and defaults that differ from the contract. In the contract of the button, `variant` is `primary` by default.
+
+```tsx
+// Wrong
+defaultVariants: { variant: "secondary", size: "md" }
+// Right
+defaultVariants: { variant: "primary", size: "md" }
+```
+
+> `variant` is `secondary` by default here and `primary` in the contract. Change it here, or in design/contracts/button.yaml if the change is intended.
+
+It blocks. It also finds a value that only one of the two has, such as `size: xs`.
+
+### contract-states
+
+Finds a state in the contract that no class or attribute shows. An input that looks the same when it cannot be changed leaves people guessing.
+
+```tsx
+// Wrong
+"border-input bg-field text-foreground"
+// Right
+"border-input bg-field text-foreground enabled:read-only:border-border enabled:read-only:bg-muted"
+```
+
+> The contract has the state `read-only`, but no class or attribute here shows it. Add one, such as a class with `read-only:`, or remove the state from design/contracts/input.yaml if the change is intended.
+
+It blocks. It only looks for a sign of the state in the code. Whether you can see it on the screen is for you to judge.
+
+### contract-tokens
+
+Finds colours that the contract does not list, and colours in the contract that nothing uses.
+
+```tsx
+// Wrong
+ghost: "text-ghost-foreground hover:bg-success-subtle hover:text-accent-foreground"
+// Right
+ghost: "text-ghost-foreground hover:bg-accent hover:text-accent-foreground"
+```
+
+> `color.status.success.bg` is not in the contract of button. Use a colour that is, or add the token to design/contracts/button.yaml if the change is intended.
+
+It blocks. The contract also says which colours must be readable on each other, so a colour that is not listed is one that nobody measures.
+
+### contract-missing
+
+Finds a component in your components folder that has no contract.
+
+```text
+Wrong
+src/components/ui/price-tag.tsx
+
+Right
+src/components/ui/price-tag.tsx
+design/contracts/price-tag.yaml
+```
+
+> This component has no contract, so nothing says what it should look like. Run `npx trueline new price-tag`, or write design/contracts/price-tag.yaml.
+
+It warns. The folder is set in `design/trueline.json`.
+
+## Accessibility
+
+These rules check a part of WCAG 2.2, the standard for accessible web content. Passing them does not make an app accessible. [Accessibility](/docs/accessibility) says what is left for a person.
+
+### contrast-text
+
+Measures text against its background: 4.5:1, or 3:1 for large text. Low contrast is hard to read in sunlight, on a poor screen, and for many people all the time.
+
+Text is large from 24 px, and from 18.66 px when it is bold. When a text style grows with the screen, its smallest size counts.
+
+```tsx
+// Wrong
+<p className="bg-inverse text-foreground">Sold out</p>
+// Right
+<p className="bg-inverse text-inverse-foreground">Sold out</p>
+```
+
+> Text contrast is 1.10:1 in light mode and needs 4.5:1.
+
+It measures two things: classes that set both colours on one element, and the pairs of colours in your tokens and contracts. A pair that fails in the tokens is reported in the token file, with colours that would pass:
+
+```text
+design/tokens/semantic.json:57:7  contrast-text  color.text.muted on color.surface.sunken (light)
+      Contrast is 2.35:1 and needs 4.5:1. (WCAG 1.4.3 AA)
+      option: Darken the background, #383838 oklch(0.341 0.000 0.0) gives 4.52:1
+      option: Darken the foreground, #707070 oklch(0.545 0.000 0.0) gives 4.50:1
+```
+
+It blocks. It only warns in a mode that nothing in the app turns on. Text with `aria-hidden="true"` counts too, because people still see it. A control that is always `disabled` is not measured, because WCAG asks for no contrast there. Text whose background is set on another element is not measured here.
+
+### contrast-ui
+
+Measures icons, focus rings and the edges of controls, which need 3:1.
+
+```tsx
+// Wrong
+<button aria-label="Close" className="bg-warning text-warning-border"><X /></button>
+// Right
+<button aria-label="Close" className="bg-warning text-warning-foreground"><X /></button>
+```
+
+> Icon contrast is 1.26:1 in light mode and needs 3:1.
+
+It blocks for buttons and links. It warns for an icon anywhere else, which may be decoration, and for the edge of a field, which only needs 3:1 when nothing else shows where the field is.
+
+### image-alt
+
+Finds images without `alt`. A screen reader may then read out the file name.
+
+```tsx
+// Wrong
+<img src="/map.png" />
+// Right
+<img src="/map.png" alt="The way from the station to the hall" />
+```
+
+> Add `alt`. Use an empty one if the image is decoration.
+
+It blocks. An image with an `aria-label`, with `role="presentation"` or with `aria-hidden="true"` is fine without `alt`. For an `Image` from a package that Trueline does not know it warns. An icon with the name `Image`, such as the one of Lucide, is no image. Whether the words describe the picture is for a person to judge.
+
+### control-name
+
+Finds buttons and links with only an icon in them. A screen reader says "button" and nothing more.
+
+```tsx
+// Wrong
+<button onClick={remove}><Trash /></button>
+// Right
+<button aria-label="Remove ticket" onClick={remove}><Trash /></button>
+```
+
+> Only contains an icon, so screen readers cannot say what it does. Add `aria-label`.
+
+It blocks.
+
+### field-label
+
+Finds inputs, selects and text areas without a label. A placeholder does not count.
+
+```tsx
+// Wrong
+<input placeholder="Email" />
+// Right
+<label>Email <input /></label>
+```
+
+> A placeholder is not a label: it disappears while typing. Add a label or `aria-label`.
+
+It also finds shadcn's `SelectTrigger`, `Checkbox`, `Switch` and `Slider`. A select says which value is chosen, and not what it is for.
+
+It blocks. It warns when the field has an `id` that no label in the same file points to, because the label can be in another file. It also warns for a control in a part of your app that has a title, such as `<SettingRow title="Refunds">`, because that part can make a label of it. With Trueline's components, put the input and a `FieldLabel` in a [Field](/components/field). The label then reaches Trueline's own controls. A plain `<input>` there blocks, and a control of your own gives a warning, until [a `FieldControl` holds it](/docs/components#your-own-input-in-a-field). The fields of Headless UI, React Aria, Radix and Base UI connect the label of the same package too.
+
+### static-click
+
+Finds `onClick` on elements that are not controls, such as a `div`. Nobody can reach them with a keyboard.
+
+```tsx
+// Wrong
+<div onClick={open}>Order 1042</div>
+// Right
+<button onClick={open}>Order 1042</button>
+```
+
+> Cannot be reached or used with a keyboard. Use a button or a link.
+
+It blocks. It warns when there is a control inside that may do the same, and for a backdrop, which needs a way to close with the keyboard. A `tab`, a `radio` or a `row` often leaves the keys to the element around it, such as a `tablist`. That is fine, unless the `tablist` is in the same file and handles no keys.
+
+### focus-removed
+
+Finds controls that hide the focus outline and put nothing in its place. People who use a keyboard then cannot see where they are.
+
+```tsx
+// Wrong
+<button className="outline-none">Save</button>
+// Right
+<button className="outline-none focus-visible:outline-solid focus-visible:outline-ring">Save</button>
+```
+
+> Hides the focus outline and shows nothing in its place. Add a `focus-visible:` style.
+
+It blocks. It warns for text fields, where the text cursor still shows. Another element can show the focus as well, with `group-focus-visible:` inside a `group` or `peer-focus-visible:` behind a `peer`. It also warns when a field with a mistake looks the same with and without focus. Tailwind puts `aria-invalid:` after `focus-visible:`, so a ring for mistakes hides the ring for focus:
+
+> With a mistake in it, this looks the same with and without keyboard focus, because `aria-invalid:` wins from `focus-visible:`. Add a class for both, such as `aria-invalid:focus-visible:ring-ring`.
+
+[Button](/components/button) and the other components have a focus ring already.
+
+### tab-order
+
+Finds a `tabIndex` above zero. It jumps ahead of everything else on the page, also of what comes before it.
+
+```tsx
+// Wrong
+<div tabIndex={2}>Order 1042</div>
+// Right
+<div tabIndex={0}>Order 1042</div>
+```
+
+> A positive tabIndex moves this ahead of everything else on the page.
+
+It blocks.
+
+### target-size
+
+Finds buttons smaller than 24 by 24 px. They are hard to hit with a finger, or with a hand that shakes.
+
+```tsx
+// Wrong
+<button aria-label="Close" className="size-4"><X /></button>
+// Right
+<button aria-label="Close" className="size-6"><X /></button>
+```
+
+> Smaller than 24 by 24 px. Only allowed with enough space around it.
+
+It warns, and only when the classes set both the width and the height with a number, such as `size-4`.
+
+### reflow
+
+Finds a dialog in the middle of the screen that has no greatest height and does not scroll. The page behind it stands still, so on a small or zoomed screen nobody can reach its buttons.
+
+```tsx
+// Wrong
+<div className="fixed top-1/2 -translate-y-1/2 w-full">…</div>
+// Right
+<div className="fixed top-1/2 -translate-y-1/2 w-full max-h-dvh overflow-y-auto">…</div>
+```
+
+> When this is taller than the screen, its top and bottom cannot be reached, for example at 400% zoom. Add `max-h-dvh overflow-y-auto`.
+
+It warns. In a browser, the same rule finds [everything that is cut off](/docs/accessibility) on a screen 320 px wide.
+
+### small-text
+
+Finds text under 12 px when the size is in brackets, such as `text-[10px]`. WCAG has no minimum, but many people cannot read it.
+
+```tsx
+// Wrong
+<span className="text-[10px]">New</span>
+// Right
+<span className="text-caption-md">New</span>
+```
+
+> Text at 10 px is hard to read for many people. WCAG sets no minimum.
+
+It warns. The size in brackets is also a [raw-size](#raw-size), which blocks.
+
+### reduced-motion
+
+Finds an app with classes such as `animate-pulse` where nothing reacts to the setting for less movement. Movement makes some people dizzy or sick. A turning icon with `animate-spin` does not count, and an animation in a stylesheet is not seen.
+
+```tsx
+// Wrong
+<p className="animate-pulse">Loading</p>
+// Right
+<p className="animate-pulse motion-reduce:animate-none">Loading</p>
+```
+
+> Nothing in this app reacts to the reduced motion setting.
+
+It warns once for the whole app, and one place that reacts is enough to pass. After `npx trueline init` the generated stylesheet reacts already, so this rule stays quiet. Give your own animations `motion-reduce:animate-none`, because nothing in the plain check finds them then.
+
+## Design advice
+
+Good design has no standard, so these only warn. [Why these design rules](/docs/design-rules) says where each one comes from, and [how to turn one off](/docs/design-rules#turn-a-rule-off). With `--url` the check also measures them on a page that is running. There it finds three more: `line-length`, `main-action` and `heading-order`.
+
+### font-count
+
+Finds a design with more than two fonts in its text styles. A font for code does not count, and two widths of one font are one.
+
+> This design has 3 fonts, without the one for code. Use one for headings and one for text, or one for both.
+
+It warns.
+
+### thin-text
+
+Finds `font-thin` and `font-extralight`, and `font-light` on text under 24 px. It looks at your text styles too.
+
+```tsx
+// Wrong
+<p className="font-light">Doors open at 19:00</p>
+// Right
+<p>Doors open at 19:00</p>
+```
+
+> Letters this thin under 24 px are hard to read for many people. Use weight 400 or more.
+
+It warns.
+
+### body-size
+
+Finds a text style `body-md` under 16 px. That is the one for normal reading text. On a page it finds texts of 200 characters or more.
+
+> Normal reading text is 14 px here. Use at least 16 px, and a smaller style for tables and notes.
+
+It warns.
+
+## Files
+
+These rules look at the files in `design` and at what Trueline generates from them.
+
+### token-invalid
+
+Finds tokens that cannot be used, such as one that points to a token that is gone. Everything that uses it would break.
+
+```json
+// Wrong
+"muted": { "$value": "{primitive.neutral.650}" }
+// Right
+"muted": { "$value": "{primitive.neutral.600}" }
+```
+
+> This token cannot be used: points to primitive.neutral.650, which does not exist.
+
+A colour can say two things. The screen gets the `components`, and `hex` is for programs that read nothing else. When you change only `hex`, the check gives you the numbers that go with it:
+
+> This token cannot be used: `hex` is #2563eb, but `components` are #737373, and only those count. For #2563eb write `"components": [0.546, 0.215, 262.88]`.
+
+A rule about contrast with a mistake in it is found too, because nothing would measure that colour:
+
+> The contrast of this token cannot be measured: it has to be readable on color.surface.pagee, which does not exist.
+
+It blocks. The colours in the tokens are not measured until it is fixed. Classes that set both text and background still are.
+
+### contract-invalid
+
+Finds mistakes in a contract, such as a token, role or state that does not exist. A draft from `npx trueline new` counts as one until somebody writes what the component is for.
+
+```yaml
+# Wrong
+gap: space.inline.small
+# Right
+gap: space.inline.sm
+```
+
+> `space.inline.small` is not a token. Did you mean `space.inline.sm`?
+
+It blocks.
+
+### generated-edited
+
+Finds a generated file that someone changed by hand, such as `design/trueline.css`. The next `npx trueline sync` would undo the change.
+
+```text
+Wrong
+Change --border-width-thin in design/trueline.css
+
+Right
+Change border.width.thin in design/tokens/semantic.json, then run npx trueline sync
+```
+
+> Someone changed this file by hand, and the next `npx trueline sync` would undo that. Make the change in design/tokens, then run `npx trueline sync`.
+
+The copy of [a shared design](/docs/sharing) in `design/shared` counts too. Make the change in the shared design, or give the app a value of its own in `design/tokens`.
+
+It blocks.
+
+### generated-stale
+
+Finds a generated file that is missing, or older than the tokens. The app then shows the design from before the change.
+
+```bash
+# Right, after every change in design/tokens
+npx trueline sync
+```
+
+> This file no longer matches the tokens. Run `npx trueline sync`.
+
+It blocks. You also get this after an update of Trueline, when it generates something in another way, and when `design/trueline.json` names another [shared design](/docs/sharing) than the copy in `design/shared` comes from. If a file of yours has the name of a generated one, rename yours first. It only warns when a guide for agents is missing and git ignores it, such as everything in `.claude`.
+
+### exception-reason
+
+Finds an exception that does not say which rule it is for, or why. In a year nobody remembers. It also finds one with the name of a rule that does not exist, because that does nothing.
+
+```tsx
+// Wrong
+{/* trueline-allow raw-size */}
+<p className="w-[302px]">Ticket</p>
+// Right
+{/* trueline-allow raw-size: matches the printed ticket */}
+<p className="w-[302px]">Ticket</p>
+```
+
+> An exception needs a rule and a reason: `trueline-allow raw-size: matches the printed ticket`.
+
+It blocks, and the exception does not count until it has a reason. See [Exceptions](/docs/check#exceptions).
+
+## Words
+
+These rules read the text in your code: between tags, in attributes such as `label`, `title` and `alt`, and in the messages you give to `toast`, `alert` and `confirm`. They only run when there is a file `design/voice.yaml`, in the project or in [the shared design](/docs/sharing) it builds on. `npx trueline init` makes one with a short list to start from, and you decide what is in it:
+
+```yaml
+# sentence: Create new order. title: Create New Order. any: no check.
+case: sentence
+
+# Names of products and companies. They keep their capitals.
+names: [Acme Store]
+
+# Words to avoid anywhere in a text, and what to do instead.
+avoid:
+  Oops: Say what went wrong and what to do.
+
+# Words to avoid only when they are the whole text of a button or link.
+buttons:
+  Submit: Say what happens, such as "Send order".
+
+# warn or block
+level: warn
+```
+
+A word under `avoid` counts anywhere in a text, also in the middle of a sentence. A word under `buttons` only counts when the button or link says nothing else, so "Submit tax return" is fine. These rules do not read translation files.
+
+### voice-word
+
+Finds the words in `avoid` and `buttons`. "Submit" does not tell people what will happen.
+
+```tsx
+// Wrong
+<button>Submit</button>
+// Right
+<button>Send order</button>
+```
+
+> Avoid "Submit" here. Say what happens, such as "Send order".
+
+It warns, or blocks with `level: block`. The advice in the message is the text from your file.
+
+### voice-case
+
+Finds buttons, headings, labels and menu items that do not follow `case`. Mixed styles make a product look like it was made by strangers.
+
+```tsx
+// Wrong
+<h2>Create New Order</h2>
+// Right
+<h2>Create new order</h2>
+```
+
+> Use sentence case: a capital for the first word and for names. If a word here is a name, add it to `names` in design/voice.yaml.
+
+It warns, or blocks with `level: block`. It only speaks up when at least two words are wrong, and leaves text with letters outside English alone, because other languages have other habits. Put the names of your products in `names`, or "Pay with Acme Store" is reported too.

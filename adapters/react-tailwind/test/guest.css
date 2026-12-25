@@ -1,0 +1,36 @@
+/* An app with rules of its own that reach into every component. */
+@import "../lab/styles.css";
+@source "./guest.jsx";
+
+/* A plugin for forms can do this. */
+@layer base {
+  input,
+  textarea,
+  select {
+    border: 1px solid #6b7280;
+    background-color: #fffff0;
+    padding: 0.5rem 0.75rem;
+    color: #000080;
+  }
+}
+
+/* As in the stylesheet of shadcn. Base UI writes the attribute without a value. */
+@custom-variant data-selected {
+  &:where([data-selected="true"]) {
+    @slot;
+  }
+}
+
+@custom-variant data-disabled {
+  &:where([data-disabled="true"]),
+  &:where([data-disabled]:not([data-disabled="false"])) {
+    @slot;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid red;
+  outline-offset: 3px;
+  /* A ring of Tailwind is a part of `box-shadow`, and `shadow-none` leaves it there. */
+  @apply ring-5 ring-blue-700;
+}

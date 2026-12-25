@@ -1,0 +1,10 @@
+case: sentence
+names: [Harbour Pass, Vipps]
+avoid:
+  Oops: Say what went wrong and what to do.
+  Something went wrong: Say what failed and what to do.
+  Successfully:
+  Click here: Let the link say where it goes.
+buttons:
+  Submit: Say what happens, such as "Send order".
+level: block

@@ -1,0 +1,237 @@
+---
+title: Share a design
+description: Let several apps follow one design, in one repository or in many. Each app can still have values of its own.
+---
+
+Several apps can build on the same design. You change it in one place, and each app gets the change when you run `trueline sync` there.
+
+A shared design is a folder with `design/trueline.json` and `design/tokens.resolver.json` in it. That can be another app, a package in the same repository, or a repository that holds only the design. Apps share the values, the [modes](/docs/modes) and the [words](/docs/rules#words). Components and [contracts](/docs/contracts) stay in each app.
+
+## Make a shared design
+
+Run this in the app that has the design you want to share. Name a folder that is not there yet:
+
+```bash
+npx trueline share ../acme-design
+```
+
+```text
+The design of shop is in ../acme-design now, for other projects to build on. This project did not change.
+
+Next
+  1. Put ../acme-design in git, so everyone can get it.
+  2. Run `npx trueline extend ../acme-design` in every project that should use it, this one too. The path is from the folder of that project.
+
+After that, change the design there, and run `npx trueline sync` in the projects.
+
+A folder has no version, so two people can have two versions of it. For projects in other repositories, give the design a tag and name that: `npx trueline extend https://git.acme.com/acme-design.git#v1.0.0`.
+```
+
+Colours that are hard to read in the app are hard to read in the shared design too, also when the app has recorded them as known. `npx trueline check` in the new folder lists them. Fix them there, or record them with `npx trueline check --write-baseline`.
+
+You can skip this step and build on the app itself. Then every change of that app's design reaches the others too.
+
+## Use it in an app
+
+Commit your work first. Then look at what would happen, and do it:
+
+```bash
+npx trueline extend ../acme-design --dry-run
+npx trueline extend ../acme-design
+```
+
+```text
+This project builds on ../acme-design now.
+
+  180 tokens come from ../acme-design.
+  3 values of this project stay, because ../acme-design has something else:
+    color.marker: #9b61ea here, #1a4fb7 there
+    radius.card: 0.5rem here, 0.875rem there
+    color.surface.page in dark: #171717 here, #0a0a0a there
+  1 token of this project stays, because it is not in ../acme-design: custom.promo
+  Every value is the same as before, in all 16 combinations of modes.
+  The words come from ../acme-design too, so design/voice.yaml is not needed any more.
+  …
+```
+
+The app looks the same as before. What is equal comes from the shared design, and what differs stays in the app as a value of its own. Before it writes, Trueline compares every token in every combination of modes, and every variable in your stylesheet. If one would change, it writes nothing and says which.
+
+Two things can go, and the output names them: raw values that no token uses, and notes beside a token that is equal, such as a `$description` of your own. Put them in the shared design if they should stay.
+
+To let the app follow the shared design in more places, remove values of its own from `design/tokens` and run `npx trueline sync`. You can do that one by one, when somebody has looked at the difference.
+
+A range of colours, such as `primitive.brand`, stays whole or goes whole. When the app has its own, tokens from the shared design get their colours from that range. So take the range out of `design/tokens/primitive.json` too when the app should have the colours of the shared design.
+
+Or take the look of the shared design from the start:
+
+```bash
+npx trueline extend ../acme-design --replace
+```
+
+This changes how the app looks. Only tokens that the shared design does not have stay. `npx trueline diff HEAD` lists every value that changed. An app without a dark theme gets the shared one, and the output says what switches it on.
+
+A new app has no look to keep. Run `npx trueline init` in it first, and then `extend` with `--replace`.
+
+## Where the design can be
+
+| It is in | Write | A change arrives when you |
+|---|---|---|
+| A folder on your computer | `../acme-design` | Run `sync` |
+| A git repository | `https://git.acme.com/acme-design.git#v1.0.0` | Write the next tag in `design/trueline.json` and run `sync` |
+| An npm package | `@acme/design` | Update the package and run `sync` |
+
+- **A folder** starts with `./` or `../`, seen from the folder of the app. On a computer without that folder, `sync` uses the copy in the app and says so. A folder has no version. When two people have two versions of it, each `sync` puts back the one of that person. So use a folder in the same repository or when you work alone, and a tag or a package for a team.
+- **A git address** starts with `https://` or `ssh://`, or looks like `git@git.acme.com:acme-design.git#v1.0.0`. It ends with a tag. A branch does not work, because its design could change without anybody choosing that. Trueline runs the git on your computer, with the keys and passwords that git has saved. Git does not ask for a user name or password in the terminal then, so sign in with git once before. An address with a password in it is refused.
+- **An npm package** needs the folder `design` in it. Install it as you install other packages. Trueline reads it from `node_modules` and never contacts npm.
+
+The choice is one line in `design/trueline.json`, which you can also change by hand:
+
+```json
+"extends": ["https://git.acme.com/acme-design.git#v1.0.0"]
+```
+
+There can be more than one. A later one wins from an earlier one, so a design for a campaign goes last. A shared design can also build on another one.
+
+Only build on designs of people you trust. A shared design cannot add code or CSS rules to your app, but its descriptions and words end up in the files that your agents read.
+
+## The copy in your app
+
+`extend` and `sync` put a copy of the shared design in `design/shared`. Commit it with the rest. A colleague, a build or an agent then needs neither the shared design nor a network to work on the app.
+
+Do not edit the copy. The next `sync` would undo that, and `npx trueline check` blocks until it does. It says where the change belongs:
+
+```text
+  design/shared/acme-design/tokens/semantic.json:1:1  generated-edited  design/shared/acme-design/tokens/semantic.json
+        This file is a copy from the shared design ../acme-design. Someone changed it here, and the next `npx trueline sync` would undo that. Change it there, or give this app its own value in design/tokens, then run `npx trueline sync`.
+```
+
+## Give an app a value of its own
+
+Write the token in the app's `design/tokens/semantic.json`, with the same name as in the shared design. This gives one app smaller corners on its cards:
+
+```json
+{
+  "radius": {
+    "$type": "dimension",
+    "card": { "$value": { "value": 0.5, "unit": "rem" }, "$description": "Cards." }
+  }
+}
+```
+
+Then run `npx trueline sync`. To follow the shared design again, remove the token and run it again. A colour also needs that for [the range that it comes from](#use-it-in-an-app).
+
+Your value keeps the unit, the name in CSS and the contrast pairs of the shared token. Set the unit or the name to `null` to do without it. It does not keep `$description`, [`fluid` and `calc`](/docs/tokens#settings-for-css), so write those again.
+
+A value in `semantic.json` does not touch what the shared design says for dark or another mode. Give that mode its own value in a file of its own, and name the file in the app's `design/tokens.resolver.json`:
+
+```json
+{
+  "version": "2025-10-01",
+  "sets": {
+    "semantic": { "sources": [{ "$ref": "tokens/semantic.json" }] }
+  },
+  "modifiers": {
+    "theme": {
+      "contexts": { "dark": [{ "$ref": "tokens/modes/dark.json" }] }
+    }
+  },
+  "resolutionOrder": [
+    { "$ref": "#/sets/semantic" },
+    { "$ref": "#/modifiers/theme" }
+  ]
+}
+```
+
+`extend` writes this for you when the app has such a value already. If you forget to name the file, `sync` tells you which line is missing.
+
+Sometimes the shared design has one value for a mode where the app has two. An example is a line colour for more contrast that is the same in light and dark there, and not in the app. Then `extend` keeps both under `primitive.own` in the app, one in `semantic.json` and one in `modes/dark.json`, and the file for more contrast refers to them. When you change that colour in the app later, change it under `primitive.own` too.
+
+The app can have a mode that the shared design does not have, as in [Add a mode of your own](/docs/modes#add-a-mode-of-your-own). It counts last, so it wins from every shared mode. To let a shared mode win from it, such as more contrast, name that one after it in the `resolutionOrder` of the app.
+
+The words are different. A `design/voice.yaml` in the app replaces the shared one as a whole.
+
+## Change the shared design
+
+Make the change in the shared design, not in an app. `check`, `diff` and `restyle` work in its folder too. For a design in git, commit the change and add the next tag.
+
+Then get the change in each app:
+
+```bash
+npx trueline sync
+```
+
+```text
+design/shared/acme-design is out of date, and is copied again from ../acme-design
+DESIGN.md is out of date, and is written again
+design/trueline.css is out of date, and is written again
+
+2 files written.
+```
+
+And see what it means for that app:
+
+```bash
+npx trueline diff
+```
+
+```text
+Design changes since HEAD (6d89202)
+
+1 token changed. Every pair of colours has enough contrast.
+
+Sizes and space
+  radius.control
+    all  0.5rem  0.375rem  25% smaller
+```
+
+The app in this example has its own corners on cards, so a change to `radius.card` in the shared design does not reach it.
+
+When the shared design drops a token, `sync` names it. `npx trueline check` then finds the code that still uses it.
+
+## A project without React
+
+An app in Java, Swift, Kotlin or Dart can follow a shared design as well. It needs the `trueline` program and git, and no Node.js. On a computer without Node.js, take the file `bin/trueline` out of the npm package for your system, such as `trueline-linux-x64`, and put it in a folder of your `PATH`. In a folder without a design, name the format and the folder for its files:
+
+```bash
+trueline extend https://git.acme.com/acme-design.git#v1.0.0 \
+  --to javafx --folder src/main/java
+```
+
+```text
+This project follows https://git.acme.com/acme-design.git#v1.0.0 now, with 2 files for JavaFX:
+    src/main/java/trueline/Trueline.java
+    src/main/java/trueline/trueline.css
+  …
+```
+
+`trueline export --list` shows the formats, and [Other platforms](/docs/export) how to use the files. For JavaFX the folder is the one where your packages start. The stylesheet has to end up next to the compiled class, so let your build copy it there.
+
+`sync`, `check` and `diff` work as they do in a web app. `check` measures the contrast of the tokens and looks at the generated files. It does not read Java, Swift, Kotlin or Dart.
+
+## In a build
+
+```bash
+npx trueline sync --check
+```
+
+This never uses the network and changes nothing. It ends with code 1 when the copy is missing, was edited, or is not the one that `design/trueline.json` names. When the folder or the package is there, it compares the copy with that as well.
+
+It cannot see that somebody moved a tag in git. `sync` says so when it has to copy the design again.
+
+## When it stops
+
+Nothing is written in any of these cases.
+
+| It says | What to do |
+|---|---|
+| the usual theme is dark here and light in the shared design | The two designs are written the other way around, so Trueline cannot compare them. With `--replace` the app takes the shared values, and dark stays its usual theme |
+| this project cannot keep these values, because another mode wins in the shared design | Both designs change the token in two modes, and each lets another mode win. Give the modes the same order in `resolutionOrder`, in `design/tokens.resolver.json` here and there, or use `--replace` |
+| names in the stylesheet of this app would get the value of the shared design | The shared design has a token with a name that Tailwind or your own CSS uses too, such as `--text-sm`. Add the names it lists to `keep`, under `targets` in `design/trueline.json`, with those of the same text style that your own stylesheet sets. In an app on Tailwind 3, give their classes the values they have now in `theme.extend` in the config instead. Or use `--replace` |
+| two tokens cannot have one name in CSS and different values | It lists them. When two mean the same, rename one, so that both designs use one name. When they do not, give one [another name in CSS](/docs/tokens#settings-for-css), and use that in your code too. With `--replace` you can also remove the one of the app |
+| `--Brand Blue` cannot be a name in CSS | Such a name has only letters, digits, `-` and `_`. Rename the token in the shared design, or give it a name with `css` |
+| design/tokens.resolver.json names a file that is not in the design folder | Copy the file to `design/tokens` and name the copy. Another project may use the old one, so `extend` leaves it alone |
+| this project builds on ../acme-design already | Run `npx trueline sync`. To take more shared values, remove those of the app from `design/tokens` first |
+| there is no design here yet | Run `npx trueline init` first, or use `--to` for another platform |
+| there is no tag called `v1.1.0` | Push the tag of the shared design, and check the name |
+| git left a conflict in design/lock.json | Two branches changed the design. Keep either side, such as with `git checkout --theirs design/lock.json`, and run `npx trueline sync`. Run `npx trueline add` with the names of components that a branch added |
+| design/shared is a link, and Trueline does not write through links there | Remove the link. Trueline only writes in the repository where you run it |

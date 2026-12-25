@@ -1,0 +1,13 @@
+@import "tailwindcss";
+@theme {
+  --color-brand: #0f766e;
+  --text-display-lg: 3.5625rem;
+  --text-title-lg: 1.375rem;
+  --text-title-md: 1rem;
+  --text-body-lg: 1rem;
+  --text-body-md: 0.875rem;
+  --text-body-sm: 0.75rem;
+  --text-label-lg: 0.875rem;
+  --text-label-md: 0.75rem;
+  --text-caption: 0.75rem;
+}

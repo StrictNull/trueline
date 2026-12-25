@@ -1,0 +1,64 @@
+contract: 1
+name: accordion
+summary: Headings that open and close the text below them, such as common questions. Use plain headings when people need to read all of it.
+category: display
+
+parts:
+  root: { required: true }
+  item: { required: true }
+  trigger: { required: true, note: A button inside a heading. }
+  icon: { required: true, note: An arrow that turns over when the item opens. }
+  panel: { required: true }
+
+props:
+  multiple: { type: boolean, default: false, description: Lets several items be open at the same time. }
+  disabled: { type: boolean, default: false, description: For the whole accordion or one item. }
+  heading-level: { type: number, default: 3, description: "For a trigger. The level that fits the page, from 2 to 6." }
+
+states: [rest, hover, focus, disabled, open, closed]
+
+tokens:
+  item:
+    border: color.border.default
+    border-width: border.width.thin
+  trigger:
+    color: color.text.default
+    text: type.label.md
+    min-height: size.control.lg
+    padding: space.inset.sm
+    gap: space.inline.md
+    radius: radius.control
+    opacity: { disabled: opacity.disabled }
+    focus-ring: color.focus.ring
+  icon:
+    color: color.text.muted
+    icon-size: size.icon.md
+    transition: motion.transition.overlay
+  panel:
+    color: color.text.muted
+    text: type.body.sm
+    padding: space.stack.md
+    max-width: size.container.reading
+
+accessibility:
+  role: button
+  name: { required: true, from: trigger }
+  keys: { Enter: toggle, Space: toggle }
+  focus: { visible: true, order: natural }
+  target: { min: size.target.min, touch: size.target.touch }
+  contrast:
+    - { part: trigger, on: color.surface.page, min: 4.5 }
+    - { part: panel, on: color.surface.page, min: 4.5 }
+    - { part: icon, on: color.surface.page, min: 3 }
+    - { part: focus-ring, on: color.surface.page, min: 3 }
+  open: Every trigger says whether its panel is open.
+
+guidance:
+  do:
+    - Write headings that make sense on their own, such as "Can I get my money back?".
+    - Open the first item when people often need it.
+    - Set the heading level that fits the page.
+  avoid:
+    - Hiding an error, a price or something else people must see.
+    - An accordion with one item inside another accordion.
+    - Buttons and links in the heading.

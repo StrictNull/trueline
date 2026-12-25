@@ -1,0 +1,6 @@
+/* The guides in this folder name classes that are only examples. */
+@source not "../design";
+
+@theme {
+  --color-faint: #dddddd;
+}

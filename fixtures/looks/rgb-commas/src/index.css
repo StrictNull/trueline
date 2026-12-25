@@ -1,0 +1,7 @@
+@import "tailwindcss";
+:root {
+  --brand: #3b82f6;
+  --brand-rgb: 59, 130, 246;
+  --ink: 24 24 27;
+}
+.glow { box-shadow: 0 0 20px rgba(var(--brand-rgb), 0.5); color: rgb(var(--ink) / 0.8); background: var(--brand); }

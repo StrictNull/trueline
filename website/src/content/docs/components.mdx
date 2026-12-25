@@ -1,0 +1,378 @@
+---
+title: Building components
+description: How to add a component, change one, and make a new one that fits with the rest.
+---
+
+This page shows how to get a ready-made component, change it, and build your own so that it looks and works like the others.
+
+```bash
+npx trueline add button
+```
+
+```text
+Added: button
+Components are in src/components/ui, contracts and examples in design.
+
+Install what they need:
+  npm install @base-ui/react class-variance-authority clsx lucide-react tailwind-merge
+```
+
+```tsx
+import { Button } from "@/components/ui/button";
+
+<Button variant="secondary">Cancel</Button>
+```
+
+If your project has no `@/` alias, use a relative path. `add` writes the imports inside the component the way your project does. If a token has another name in your project, such as `bg-ui-accent` instead of `bg-accent`, the copy uses that.
+
+## Add a component
+
+`npx trueline add --list` shows all of them with what they are for. You can also [look at them here](/components). Add several at once with `npx trueline add dialog field input`. The components they are made of come along, and so do those that their examples show. `npx trueline add field` also gives you a button, a checkbox, an input and a switch. When you have one of those yourself, yours stays, [as the next part says](#next-to-components-you-have).
+
+A component that only comes along brings nothing more. `npx trueline add radio-group` also gives you a field, without its example, because that one shows components you may not want.
+
+Each one is three files:
+
+| File | What it is |
+|---|---|
+| `src/components/ui/button.tsx` | The component |
+| `design/contracts/button.yaml` | The [contract](/docs/contracts): what it is, for agents and the check |
+| `design/examples/button.tsx` | How it is used |
+
+The files are copies and belong to your project. There is no package to update, and nothing changes behind your back.
+
+Your linter reads them too. A few follow a pattern that linters do not know, such as the table in the date picker that works with arrow keys. If yours stops on them, leave the folders out instead of changing the components. In `biome.json`:
+
+```json
+"overrides": [
+  { "includes": ["src/components/ui/**", "design/examples/**"], "linter": { "enabled": false } }
+]
+```
+
+## Next to components you have
+
+Your own components stay, also when they come from shadcn and use Radix UI. The new ones get their keyboard and focus behaviour from Base UI, and both can be on the same page. A select, menu or calendar also works inside a dialog that you have, and a Radix select inside a new dialog. Escape closes one of them at a time.
+
+`add` leaves a file alone when your project has one with that name. To replace your own button with this one, commit first and run `npx trueline add button --overwrite`. Its props can have other names than yours, so the places that use it need a look too.
+
+An app that has no Base UI yet downloads more code with the first of these components. The next ones share most of it.
+
+### Parts of a component
+
+A dialog has a button in it, and it uses options that your own button may not have. So when you have a button, the dialog brings another one for itself:
+
+```text
+Added: dialog
+Components are in src/components/ui, contracts and examples in design.
+Beside your own button: src/components/ui/trueline/button.tsx, because dialog needs options that yours may not have. Your pages keep using yours.
+The example of dialog is left out, because it shows Trueline's button, and this project has its own.
+```
+
+Only the components from Trueline use what is in the `trueline` folder. It has no contract and no example, because those would be about your own button. If you replace your button later, add the dialog again too. It then uses the new one.
+
+### Your own input in a field
+
+The controls from Trueline find the field they are in. Any other control needs a `FieldControl` around it. Then the label, the description and the error belong to it:
+
+```tsx
+import { Form } from "@base-ui/react/form";
+import { Field, FieldControl, FieldError, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+
+<Form>
+  <Field name="email">
+    <FieldLabel>E-mail</FieldLabel>
+    <FieldControl render={<Input type="email" required />} />
+    <FieldError />
+  </Field>
+  <button type="submit">Send</button>
+</Form>
+```
+
+The control has to pass its props on to the element, `ref` too. The input and the textarea of shadcn do that.
+
+Use `Form` from Base UI around the fields. In a plain `<form>` the browser shows a message of its own, and `FieldError` stays empty.
+
+## Change a component
+
+| What you want | What to do |
+|---|---|
+| Another colour, size or corner everywhere | Change the [token](/docs/tokens). The component stays as it is |
+| Something else in one place | Pass `className`. It wins over the component's own classes. For a state, start it as the component does, such as `data-selected:bg-muted` for a chosen row |
+| A change in every button | Edit `src/components/ui/button.tsx` |
+| A new option, colour or state | Edit the component and its contract |
+
+Here is a new variant, `quiet`, from start to finish.
+
+**1. The tokens.** The contract says a button uses `color.action.{variant}.bg` and so on, so the new variant needs the same set, in `design/tokens/semantic.json` under `color.action`:
+
+```json
+"quiet": {
+  "bg": { "$value": "{primitive.brand.50}", "$description": "A soft main action, for a page with many of them." },
+  "bg-hover": { "$value": "{primitive.brand.100}" },
+  "bg-pressed": { "$value": "{primitive.brand.200}" },
+  "fg": { "$value": "{primitive.brand.800}" },
+  "fg-hover": { "$value": "{color.action.quiet.fg}" },
+  "border": { "$value": "{color.action.quiet.bg}" }
+}
+```
+
+**2. The contract.** Add the value in `design/contracts/button.yaml`:
+
+```yaml
+variant: { values: [primary, secondary, ghost, danger, quiet], default: primary, description: One primary per screen or dialog. }
+```
+
+**3. The component.** Add the classes in `src/components/ui/button.tsx`:
+
+```tsx
+quiet: [
+  "border-quiet-border bg-quiet text-quiet-foreground hover:bg-quiet-hover hover:text-quiet-hover-foreground",
+  "active:bg-quiet-pressed active:text-quiet-hover-foreground",
+],
+```
+
+**4. Sync and check:** `npx trueline sync`, then `npx trueline check`. The contract already asks for 4.5:1 between the label and the button, so the new variant is measured in every mode too. If a dark theme needs other values, add them in `design/tokens/modes/dark.json`.
+
+If you forget a step, the check tells you which:
+
+```text
+src/components/ui/button.tsx:20:7  contract-props  variant: quiet
+      The contract lets `variant` be `quiet`, but the component does not. Add it, or remove it from design/contracts/button.yaml if the change is intended.
+```
+
+## Update a component
+
+A new version of Trueline can have a better version of a component. Run `add` again to get it. A component you never touched is replaced. One you changed is left alone:
+
+```text
+Not added, because this project has its own version:
+  button (design/contracts/button.yaml, src/components/ui/button.tsx)
+Use --overwrite to replace your version. Commit it first, so you can compare.
+```
+
+To take the new version and keep your change:
+
+1. Commit your version.
+2. Run `npx trueline add button --overwrite`. It replaces the component, the contract and the example.
+3. Look at `git diff`, and put your own lines back.
+4. Run `npx trueline check`.
+
+Trueline does not merge the two versions for you.
+
+## Make a new one
+
+```bash
+npx trueline new event-link
+```
+
+This writes a draft contract and prints a brief. An agent can start from the brief, and so can you: it has the closest ready-made components, the rules and every token with its class. Finish the contract first, then write the component from it. [Contracts](/docs/contracts#write-one-for-your-own-component) goes through that part.
+
+Look at the closest components before you build. Often one of them does the job with a `className` or a new variant.
+
+## The conventions
+
+Ready-made components follow these. The check sees some of them, such as the colours, the states and the options. The rest is up to you and your agent.
+
+### Structure
+
+- Export functions by name. There is no default export.
+- The root has `data-slot="event-link"`, and most parts have one too, such as `data-slot="event-link-date"`, with the part name from the contract.
+- Pass everything you do not use on to the root, so `id`, `onClick` and `aria-label` work.
+- Accept `className` and merge it last: `cn(eventLinkVariants({ size }), className)`. `cn` is in `src/lib/trueline.ts` and knows your token names, so the last class wins.
+- Add `"use client"` when the file uses hooks, event handlers or Base UI.
+- Put no fixed text in a component, because nobody could translate it. A name that must exist, such as for a close button, is a prop with an English default.
+
+### Behaviour
+
+Focus, keyboard and roles come from [Base UI](https://base-ui.com). Use it for everything that opens, selects or toggles, and do not rebuild that by hand. Things without behaviour, such as a card, are plain elements.
+
+### Variants
+
+Options with fixed values go through `cva`, from the package `class-variance-authority`. It picks classes by option. The names and defaults are the same as in the contract:
+
+```tsx
+const eventLinkVariants = cva("flex items-center rounded-card", {
+  variants: {
+    size: { sm: "p-inset-sm text-label-sm", md: "p-inset-md text-label-md" },
+  },
+  defaultVariants: { size: "md" },
+});
+```
+
+Write class names in full. Tailwind reads the file as text, so a class put together from pieces, such as `` `bg-${status}` ``, gets no styles.
+
+### Text
+
+Use one text style, such as `text-label-md`. It sets the font, size, weight, letter spacing and line height, so `text-sm font-medium leading-5` is never needed. [Text styles](/docs/tokens#text-styles) lists them.
+
+### Focus
+
+Everything that can have focus gets this line:
+
+```text
+outline-none focus-visible:outline-focus focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid
+```
+
+It is an outline and not a shadow, because Windows removes shadows in high contrast mode. Fields use `focus-visible:outline-offset-0`.
+
+### States
+
+Every state in the contract has a class, such as `hover:`, `active:`, `data-disabled:` or `aria-invalid:`. Do not show a state by colour alone. A checked box has a tick, and an invalid field has a message.
+
+Colour changes get `transition-control`, and things that open get `transition-overlay`. Both stop by themselves for people who want less motion. Something that loops also needs `motion-reduce:animate-none`.
+
+### Size
+
+Controls get their height from `h-control-sm`, `h-control-md` or `h-control-lg`, and `pointer-coarse:min-h-target-touch` so they are easy to hit on a touch screen. Plain layout classes such as `flex`, `grid`, `w-full`, `gap-2` and `mt-4` are fine.
+
+### Icons
+
+Icons come from `lucide-react`, in `size-icon-sm`, `size-icon-md` or `size-icon-lg`. An icon next to text gets `aria-hidden`. A button with only an icon needs a name:
+
+```tsx
+<Button iconOnly aria-label="Delete order">
+  <Trash2 aria-hidden />
+</Button>
+```
+
+### Left and right
+
+Write start and end, so the layout turns around in languages that read from right to left.
+
+| Write | Not |
+|---|---|
+| `ms-4`, `me-4` | `ml-4`, `mr-4` |
+| `ps-4`, `pe-4` | `pl-4`, `pr-4` |
+| `start-0`, `end-0` | `left-0`, `right-0` |
+| `text-start` | `text-left` |
+| `border-e-thin` | `border-r` |
+
+Icons that point somewhere get `rtl:-scale-x-100`. Wrap a right-to-left app in `<DirectionProvider direction="rtl">` from `@base-ui/react/direction-provider`. Without it the arrow keys go the wrong way.
+
+## A complete example
+
+A link to one event, for a list. First the contract, in `design/contracts/event-link.yaml`:
+
+```yaml
+contract: 1
+name: event-link
+summary: One event in a list, as a link to its page. Use a card when it needs a picture or a button.
+category: navigation
+
+parts:
+  root: { required: true }
+  title: { required: true }
+  date: { required: true }
+  arrow: { required: true, note: Decoration. The title already says where the link goes. }
+
+props:
+  size: { values: [sm, md], default: md, description: "Small for a sidebar, medium for a page." }
+
+states: [rest, hover, focus, pressed]
+
+tokens:
+  root:
+    background: { rest: color.surface.raised, pressed: color.surface.sunken }
+    border: { rest: color.border.default, hover: color.border.strong }
+    border-width: border.width.thin
+    radius: radius.card
+    padding: "space.inset.{size}"
+    gap: space.inline.md
+    transition: motion.transition.control
+    focus-ring: color.focus.ring
+  title:
+    color: color.text.on-raised
+    text: "type.label.{size}"
+  date:
+    color: color.text.muted
+    text: type.body.sm
+  arrow:
+    color: color.text.muted
+    icon-size: size.icon.md
+
+accessibility:
+  role: link
+  name: { required: true, from: title }
+  keys: { Enter: activate }
+  focus: { visible: true, order: natural }
+  target: { min: size.target.min, touch: size.target.touch }
+  contrast:
+    - { part: title, on: root, min: 4.5, states: [rest, pressed] }
+    - { part: date, on: root, min: 4.5, states: [rest, pressed] }
+    - { part: focus-ring, on: color.surface.page, min: 3 }
+
+guidance:
+  do:
+    - Use the name of the event as the title.
+  avoid:
+    - Putting a button inside. Use a card.
+```
+
+Then the component, in `src/components/ui/event-link.tsx`:
+
+```tsx
+import { type VariantProps, cva } from "class-variance-authority";
+import { ChevronRight } from "lucide-react";
+import type { ComponentProps } from "react";
+import { cn } from "../../lib/trueline";
+
+const eventLinkVariants = cva(
+  [
+    "flex items-center gap-inline-md rounded-card border border-thin border-border bg-card text-card-foreground transition-control",
+    "hover:border-border-strong active:bg-muted pointer-coarse:min-h-target-touch",
+    "outline-none focus-visible:outline-focus focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid",
+  ],
+  {
+    variants: {
+      size: {
+        sm: "p-inset-sm text-label-sm",
+        md: "p-inset-md text-label-md",
+      },
+    },
+    defaultVariants: { size: "md" },
+  },
+);
+
+export type EventLinkProps = Omit<ComponentProps<"a">, "title"> &
+  VariantProps<typeof eventLinkVariants> & {
+    title: string;
+    date: string;
+  };
+
+export function EventLink({ title, date, size, className, ...props }: EventLinkProps) {
+  return (
+    <a data-slot="event-link" className={cn(eventLinkVariants({ size }), className)} {...props}>
+      <span data-slot="event-link-title">{title}</span>
+      <span data-slot="event-link-date" className="ms-auto text-body-sm text-muted-foreground">
+        {date}
+      </span>
+      <ChevronRight data-slot="event-link-arrow" aria-hidden className="size-icon-md shrink-0 text-muted-foreground rtl:-scale-x-100" />
+    </a>
+  );
+}
+```
+
+And an example with real words, in `design/examples/event-link.tsx`:
+
+```tsx
+import { EventLink, type EventLinkProps } from "../../src/components/ui/event-link";
+
+/** One event in a list. */
+export default function Example(props: Partial<EventLinkProps>) {
+  return <EventLink href="/events/42" title="Midsummer concert" date="20 June" {...props} />;
+}
+```
+
+```bash
+npx trueline check
+```
+
+```text
+.  (19 files, Tailwind 4, themes: light, dark, contrast-more, contrast-more-dark, enforced)
+  0 blocking
+
+Not checked, needs a person: meaningful alt text, focus order, clear labels and errors, screen reader experience, captions.
+```
+
+The last line is there on purpose. Try the component with the keyboard, on a phone and with a screen reader before you call it done. [Accessibility](/docs/accessibility) says how.

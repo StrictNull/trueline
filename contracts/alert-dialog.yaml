@@ -1,0 +1,69 @@
+contract: 1
+name: alert-dialog
+summary: Asks before an action that cannot be undone. When it can be undone, do it at once and show a toast with an undo button.
+category: overlays
+
+parts:
+  root: { required: true }
+  backdrop: { required: true, note: Covers the page behind. Pressing it does nothing. }
+  trigger: { required: false, note: Usually a button. Gets focus back when the dialog closes. }
+  title: { required: true, note: The question. }
+  description: { required: true, note: What is lost. }
+  footer: { required: true }
+  cancel: { required: true, note: The safe choice. A secondary button that starts with focus. }
+  action: { required: true, note: Does it. A danger button that comes after the safe one. }
+
+states: [closed, open, focus]
+
+tokens:
+  root:
+    background: color.surface.overlay
+    color: color.text.on-overlay
+    border: color.border.default
+    border-width: border.width.thin
+    radius: radius.overlay
+    shadow: shadow.modal
+    max-width: size.container.form
+    padding: space.inset.card
+    gap: space.stack.sm
+    layer: layer.modal
+    transition: motion.transition.overlay
+    focus-ring: color.focus.ring
+  backdrop:
+    background: color.surface.scrim
+    transition: motion.transition.overlay
+  title:
+    color: color.text.on-overlay
+    text: type.title.md
+  description:
+    color: color.text.muted
+    text: type.body.sm
+  footer:
+    gap: space.inline.md
+
+accessibility:
+  role: alertdialog
+  name: { required: true, from: title }
+  keys: { Escape: close, Tab: next, Shift+Tab: previous }
+  focus:
+    visible: true
+    starts-on: cancel
+    stays-inside: true
+    returns-to: trigger
+  contrast:
+    - { part: title, on: root, min: 4.5 }
+    - { part: description, on: root, min: 4.5 }
+    - { part: focus-ring, on: root, min: 3 }
+  page-behind:
+    scrolls: false
+    readable: false
+
+guidance:
+  do:
+    - Ask a question in the title that names the thing, such as "Delete Summer festival?".
+    - Say what is lost and what stays.
+    - Answer the question on both buttons, such as "Keep event" and "Delete event".
+  avoid:
+    - Buttons that say "Yes", "No" or "OK".
+    - Asking about something that can be undone. People learn to press the button without reading.
+    - Asking twice.

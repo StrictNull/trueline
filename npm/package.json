@@ -1,0 +1,13 @@
+{
+  "name": "trueline-npm",
+  "private": true,
+  "type": "module",
+  "description": "Builds the npm packages. README.md says how.",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "typescript": "^6.0.3"
+  }
+}

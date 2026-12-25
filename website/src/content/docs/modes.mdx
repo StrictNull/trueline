@@ -1,0 +1,243 @@
+---
+title: Themes and other modes
+description: Light and dark, more contrast, compact and reduced motion, how they combine, and how to add a brand.
+---
+import { Button } from "@/components/ui/button";
+
+This page shows how to turn on dark, more contrast, compact and reduced motion, for the whole page or one part of it, and how to add a mode of your own.
+
+A mode is another set of values for the same [tokens](/docs/tokens). A component uses `bg-card` and never asks which mode it is in. The colour behind the name changes.
+
+```tsx
+<html className="dark" data-density="compact">
+```
+
+## The modes you get
+
+| Mode | Turn it on with | What changes |
+|---|---|---|
+| Light | `class="light"`, or nothing | |
+| Dark | `class="dark"` | Colours |
+| More contrast | `data-contrast="more"` | Quiet text, links and lines get the strongest colour |
+| Compact | `data-density="compact"` | Height of controls, padding and distances |
+| Reduced motion | `data-motion="reduced"` | All durations become 0 |
+
+They combine freely. A page can be dark, compact and have more contrast at the same time.
+
+More contrast and reduced motion are also settings in the operating system. Someone who has turned them on there gets them in your app without any code. Dark does not follow the system until you [add a few lines](#follow-the-system).
+
+Colours that came from a theme your app already had stay as they are with more contrast, because `init` changes nothing you can see. To make them stronger too, give the same tokens a value in `design/tokens/modes/more-contrast.json`, such as `color.text.muted`, and run `npx trueline sync`.
+
+## Follow the system
+
+Dark is a class, so your app decides when to set it. The [theme switch](/components/theme-switch) does that for you. It uses what a person chose earlier, and else the setting of their system. If your app chooses its theme with an attribute, such as `data-theme`, the switch that you add sets that one. If your code already keeps `light` or `dark` in `localStorage`, the switch uses the same name for it, so nobody has to choose again. If your app does something else, such as a class with another name, `add` says what to change:
+
+```sh
+npx trueline add theme-switch
+```
+
+Put the switch where people look for settings, such as the header:
+
+```tsx
+import { ThemeSwitch } from "./components/ui/theme-switch";
+
+<ThemeSwitch variant="icon" />;
+```
+
+React starts after the first paint, so a small script in the head has to set the theme before that. Otherwise the page flashes in the wrong one. With server rendering, put `<ThemeScript />` from the same file in the head, and `suppressHydrationWarning` on `<html>`. Without it, copy the text of `themeScript` from that file to a `<script>` in the head of `index.html`.
+
+Until something in the app turns dark on, `npx trueline check` writes `dark (not turned on yet)`, and contrast problems in dark are warnings instead of errors.
+
+## One part of the page
+
+The same classes and attributes work on any element. A part that changes theme also needs its own background and text colour, because it would otherwise inherit the ones from the page.
+
+```tsx
+<div className="dark">
+  <section className="light bg-background text-foreground">…</section>
+</div>
+```
+
+A light part on a dark page works, and so does the other way around:
+
+<div className="mt-6 grid overflow-hidden rounded-card border border-thin border-border sm:grid-cols-2">
+  {["light", "dark"].map((outer) => (
+    <div key={outer} className={`${outer} flex flex-col gap-stack-md bg-background p-inset-card text-foreground`}>
+      <span className="text-label-md">{outer === "light" ? "Light" : "Dark"}</span>
+      <div className={`${outer === "light" ? "dark" : "light"} flex flex-col items-start gap-stack-md rounded-card border border-thin border-border bg-background p-inset-card text-foreground`}>
+        <span className="text-body-sm text-muted-foreground">{outer === "light" ? "Dark inside light" : "Light inside dark"}</span>
+        <Button size="sm">Save changes</Button>
+      </div>
+    </div>
+  ))}
+</div>
+
+Four things to know:
+
+- **Dialogs, menus, selects and tooltips open at the end of `<body>`,** outside your part of the page. Give the popup the same class or attribute, such as `<DialogContent className="dark">`. A tooltip takes only the class.
+- **Tailwind's `dark:` does not see a light part.** It applies to everything inside `.dark`. Use token classes, which do get it right.
+- **Scrollbars and native controls** follow `color-scheme`. In a new project `init` sets it for the page, `.dark` and `.light`. An app that had a theme of its own keeps its own lines. If yours has no `.light { color-scheme: light; }`, add it before you put a light part on a dark page.
+- **You cannot turn more contrast off again** for one part, because there is no `data-contrast="standard"`. Density and motion do have a way back: `data-density="comfortable"` and `data-motion="full"`. Think twice before the last one. On a part of the page it also overrides someone who asked their system for less motion.
+
+## How a mode is made
+
+`design/tokens.resolver.json` says which files there are and when they apply. Each entry under `modifiers` is one choice, such as theme or density.
+
+```json
+"modifiers": {
+  "theme": {
+    "contexts": { "light": [], "dark": [{ "$ref": "tokens/modes/dark.json" }] },
+    "default": "light"
+  },
+  "density": {
+    "contexts": { "comfortable": [], "compact": [{ "$ref": "tokens/modes/compact.json" }] },
+    "default": "comfortable"
+  }
+}
+```
+
+A mode's file only has the tokens that change. Everything else, descriptions and contrast pairs included, comes from `semantic.json`. A token with [`fluid` or `calc`](/docs/tokens#settings-for-css) needs it again in the mode's file. To change how compact looks, edit `design/tokens/modes/compact.json` and run `npx trueline sync`.
+
+An app that had one theme when you ran `init` has no `theme` there. To give it a dark one:
+
+1. Make `design/tokens/modes/dark.json`. Start with the colours of the page and the text, such as `color.surface.page` and `color.text.default`.
+2. Run `npx trueline sync`. It says which two lines the resolver file needs. Add them, and run it again.
+3. Run `npx trueline check`. It lists what is still hard to read in dark.
+
+## Add a mode of your own
+
+A second brand is a good example. The festival brand has a purple button with round ends.
+
+**1. Write the values** in `design/tokens/modes/festival.json`:
+
+```json
+{
+  "color": {
+    "$type": "color",
+    "action": {
+      "primary": {
+        "bg": { "$value": "{primitive.violet.600}" },
+        "bg-hover": { "$value": "{primitive.violet.700}" },
+        "bg-pressed": { "$value": "{primitive.violet.800}" },
+        "border": { "$value": "{primitive.violet.500}" }
+      }
+    },
+    "marker": { "$value": "{primitive.violet.500}" }
+  },
+  "radius": {
+    "$type": "dimension",
+    "control": { "$value": { "value": 1.375, "unit": "rem" } }
+  }
+}
+```
+
+`border` is the edge of the button, and `marker` is the colour that shows what is chosen, such as a ticked checkbox. Both are one step lighter than the button, so they can also be seen on the dark page.
+
+**2. Add the choice** to `modifiers` in `design/tokens.resolver.json`:
+
+```json
+"brand": {
+  "contexts": { "main": [], "festival": [{ "$ref": "tokens/modes/festival.json" }] },
+  "default": "main"
+}
+```
+
+**3. Say when it applies,** by adding it to `resolutionOrder` in the same file. Later entries win, so it goes after the theme:
+
+```json
+"resolutionOrder": [
+  { "$ref": "#/sets/primitive" },
+  { "$ref": "#/sets/semantic" },
+  { "$ref": "#/modifiers/theme" },
+  { "$ref": "#/modifiers/brand" },
+  { "$ref": "#/modifiers/contrast" },
+  { "$ref": "#/modifiers/density" },
+  { "$ref": "#/modifiers/motion" }
+]
+```
+
+**4. Run `npx trueline sync`.** The name of the modifier becomes an attribute, and `trueline.css` now has:
+
+```css
+[data-brand="festival"], .light:where([data-brand="festival"] *), .dark:where([data-brand="festival"] *) {
+  --marker: oklch(0.62 0.2 300);
+  --primary: oklch(0.53 0.232 300);
+  --primary-border: oklch(0.62 0.2 300);
+  --primary-hover: oklch(0.46 0.201 300);
+  --primary-pressed: oklch(0.4 0.175 300);
+  --radius-control: 1.375rem;
+  --sidebar-primary: var(--primary);
+}
+```
+
+The last two selectors are for a light or dark part inside a festival page. When two modes set the same variable, the later one in `resolutionOrder` wins, also when they are on different elements, as long as themes are not nested three deep.
+
+**5. Use it,** on `<html>` or on a part of the page:
+
+```tsx
+<section data-brand="festival">
+  <Button>Buy tickets</Button>
+</section>
+```
+
+The class in the component is still `bg-primary`.
+
+A part of a festival page cannot go back to `main`, because dark changes some of the same colours. Put `data-brand` on the parts that need it instead of on `<html>`. With more than one brand, give all of them the same tokens. In a festival part of a winter page, a colour that only winter changes stays the winter one.
+
+### When two modes disagree
+
+Leave out the `border` line above, and `sync` stops:
+
+```text
+trueline: the tokens have a problem
+  --primary-border: with festival and standard and comfortable and full and dark the tokens say oklch(0.62 0.168 262), but the browser would show oklch(0.53 0.232 300). Use a reference to another token instead of a fixed value in one of these modes
+  …
+```
+
+The dark theme sets that border to a fixed blue, and the brand changes the button it belongs to. Trueline compares every combination of modes with what the browser will show, and writes nothing when they differ. The fix is to set the token in the later mode too, as in step 1.
+
+### A brand with its own dark colours
+
+In the example the button has the same purple in light and dark. When a brand needs other colours in dark, make it two more themes instead of a modifier of its own:
+
+```json
+"theme": {
+  "contexts": {
+    "light": [],
+    "dark": [{ "$ref": "tokens/modes/dark.json" }],
+    "festival": [{ "$ref": "tokens/modes/festival.json" }],
+    "festival-dark": [{ "$ref": "tokens/modes/dark.json" }, { "$ref": "tokens/modes/festival-dark.json" }]
+  },
+  "default": "light"
+}
+```
+
+These become `[data-theme="festival"]` and `[data-theme="festival-dark"]`. For the dark one, write `class="dark" data-theme="festival-dark"`, so `dark:` classes and `color-scheme` follow as well. On a part of the page, write `class="light" data-theme="festival"` for the light one. Without `light`, a dark page around it would show through.
+
+## How contrast is measured
+
+Every [contrast pair](/docs/tokens#contrast-pairs) is measured in every combination of modes. Four choices of two make 16. With the brand it is 32, and you do nothing extra for it.
+
+```bash
+npx trueline tokens design/tokens.resolver.json
+```
+
+```text
+main, standard, comfortable, full, light: 261 tokens, 92 pairs measured, 0 failing
+main, standard, comfortable, full, dark: 261 tokens, 92 pairs measured, 0 failing
+festival, standard, comfortable, full, light: 261 tokens, 92 pairs measured, 0 failing
+festival, standard, comfortable, full, dark: 261 tokens, 92 pairs measured, 0 failing
+main, more, comfortable, full, light: 261 tokens, 92 pairs measured, 0 failing
+…
+```
+
+`npx trueline check` measures the same pairs, and the ones from your [contracts](/docs/contracts), and blocks when one fails. Its first line names the modes it looked at:
+
+```text
+.  (17 files, Tailwind 4, themes: light, dark, brand-festival, brand-festival-dark, contrast-more, contrast-more-dark, enforced)
+  0 blocking
+```
+
+A colour that fails in several modes is reported once for each theme, with the worst pair. Run the check again after a repair, because another mode can have a problem of its own.
+
+This covers colours that Trueline knows belong together. Text on a photo or a gradient still needs a person.

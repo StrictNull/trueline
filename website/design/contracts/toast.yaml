@@ -1,0 +1,73 @@
+contract: 1
+name: toast
+summary: Says in a few words how something went, on top of the page. Use a callout for a message that has to stay, and an alert dialog for a question.
+category: feedback
+
+parts:
+  root: { required: true, note: One message. The newest is at the bottom. Three show at once. }
+  region: { required: true, note: "Holds the messages, once per app. Screen readers can find it." }
+  icon: { required: true, note: One for each status. }
+  title: { required: true, note: What happened. }
+  description: { required: false }
+  action: { required: false, note: "A small secondary button, such as undo. Closes the toast." }
+  close: { required: true, note: A small ghost button with only an icon. }
+
+props:
+  status: { values: [info, success, warning, danger], default: info }
+  timeout: { type: number, default: 8000, description: "Milliseconds before it leaves. With an action or the status danger it stays until it is closed, unless you set a time." }
+  label: { type: text, default: Notifications, description: Name of the region. Translate it. }
+  close-label: { type: text, default: Close, description: Name of the close button. Translate it. }
+
+states: [closed, open, focus]
+
+tokens:
+  root:
+    background: color.surface.overlay
+    color: color.text.on-overlay
+    border: color.border.default
+    border-width: border.width.thin
+    radius: radius.overlay
+    shadow: shadow.overlay
+    padding: space.inset.sm
+    gap: space.inline.sm
+    transition: motion.transition.overlay
+    focus-ring: color.focus.ring
+  region:
+    gap: space.inline.md
+    layer: layer.toast
+  icon:
+    color: "color.status.{status}.fg"
+    icon-size: size.icon.md
+  title:
+    color: color.text.on-overlay
+    text: type.label.md
+  description:
+    color: color.text.muted
+    text: type.body.sm
+
+accessibility:
+  role: status
+  name: { required: true, from: title }
+  keys: { Escape: close, Tab: next, Shift+Tab: previous }
+  focus:
+    visible: true
+    moves-by-itself: false
+    note: F6 moves focus to the messages and back.
+  contrast:
+    - { part: title, on: root, min: 4.5 }
+    - { part: description, on: root, min: 4.5 }
+    - { part: icon, on: root, min: 3 }
+    - { part: focus-ring, on: root, min: 3 }
+    - { part: focus-ring, on: color.surface.page, min: 3 }
+  announce: When the screen reader has finished what it is saying.
+  time: The clock stops while the pointer or focus is on a message, and while the window is in the background.
+
+guidance:
+  do:
+    - Use the words of the button that was pressed. "Publish" gives "Event published".
+    - Offer an undo instead of asking first.
+    - Say in the title whether it worked. The colour and the icon only repeat it.
+  avoid:
+    - Errors in a form. Show them next to the field.
+    - Anything people need later. Write it on the page too.
+    - A toast for something people can already see.

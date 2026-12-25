@@ -1,0 +1,119 @@
+contract: 1
+name: combobox
+summary: Searches a list and chooses one or several from it. Good for more than 15 choices. Use a select for fewer.
+category: forms
+
+parts:
+  root: { required: true, note: "One box around the chosen values, the search text and the buttons." }
+  input: { required: true }
+  placeholder: { required: false, shown-when: empty }
+  toggle: { required: true, note: Opens the whole list. }
+  clear: { required: false, note: Removes the choice. Shown when there is one. }
+  chip: { required: false, note: One chosen value when several are allowed. }
+  chip-remove: { required: false, note: "24 px high on every screen, because chips stand close together. Backspace does the same." }
+  popup: { required: true, shown-when: open }
+  item: { required: true }
+  item-indicator: { required: true, shown-when: selected, note: A tick beside a chosen option. }
+  empty: { required: true, shown-when: empty, note: Says that nothing matches the search. }
+
+props:
+  size: { values: [sm, md, lg], default: md, description: Same heights as the button. }
+  multiple: { type: boolean, default: false, description: Every choice becomes a chip. }
+  open-label: { type: text, default: Show options, description: Name of the button that opens the list. }
+  clear-label: { type: text, default: Clear, description: Name of the button that removes the choice. }
+  clearable: { type: boolean, default: true, description: Turn it off when there always has to be a choice. }
+  remove-label: { type: text, default: Remove, description: Read before the text of the chip. }
+  disabled: { type: boolean, default: false }
+  read-only: { type: boolean, default: false, description: Hides the buttons. }
+
+states: [rest, hover, focus, open, selected, empty, disabled, invalid, read-only]
+
+tokens:
+  root:
+    background: { rest: color.surface.field, read-only: color.surface.sunken }
+    border: { rest: color.border.control, invalid: color.status.danger.solid, read-only: color.border.default }
+    border-width: border.width.thin
+    min-height: "size.control.{size}"
+    padding: "space.inset.{size}"
+    radius: radius.control
+    opacity: { disabled: opacity.disabled }
+    transition: motion.transition.control
+    focus-ring: color.focus.ring
+  input:
+    color: color.text.default
+    text: "type.label.{size}"
+  placeholder:
+    color: color.text.muted
+  toggle:
+    color: { rest: color.text.muted, hover: color.text.default }
+    icon-size: "size.icon.{size}"
+    transition: motion.transition.control
+  clear:
+    color: { rest: color.text.muted, hover: color.text.default }
+    icon-size: "size.icon.{size}"
+    transition: motion.transition.control
+  chip:
+    background: { rest: color.surface.sunken, read-only: color.surface.field }
+    color: color.text.default
+    min-height: size.target.min
+    text: "type.label.{size}"
+    focus-ring: color.focus.ring
+  chip-remove:
+    color: { rest: color.text.muted, hover: color.text.default }
+    height: size.target.min
+    icon-size: size.icon.sm
+    transition: motion.transition.control
+  popup:
+    background: color.surface.overlay
+    color: color.text.on-overlay
+    border: color.border.default
+    border-width: border.width.thin
+    radius: radius.overlay
+    shadow: shadow.overlay
+    transition: motion.transition.overlay
+    layer: layer.dropdown
+  item:
+    background: { rest: color.surface.overlay, hover: color.action.ghost.bg-hover, focus: color.action.ghost.bg-hover }
+    color: { rest: color.text.on-overlay, hover: color.action.ghost.fg-hover, focus: color.action.ghost.fg-hover }
+    text: type.body.sm
+    min-height: size.control.sm
+    gap: space.inline.md
+    opacity: { disabled: opacity.disabled }
+  item-indicator:
+    icon-size: size.icon.md
+  empty:
+    color: color.text.muted
+    text: type.body.sm
+    padding: space.inset.md
+
+accessibility:
+  role: combobox
+  name:
+    required: true
+    from: label
+    note: The label comes from the field around it.
+  keys: { ArrowDown: open, ArrowUp: open, Escape: close }
+  focus: { visible: true, order: One stop. Focus stays in the search text while the arrow keys move through the list. }
+  target: { min: size.target.min, touch: size.target.touch }
+  contrast:
+    - { part: input, on: root, min: 4.5, states: [rest, read-only] }
+    - { part: placeholder, on: root, min: 4.5, states: [rest, read-only] }
+    - { part: toggle, on: root, min: 3, states: [rest, hover] }
+    - { part: clear, on: root, min: 3, states: [rest, hover] }
+    - { part: chip, on: chip, min: 4.5, states: [rest, read-only] }
+    - { part: chip-remove, on: chip, min: 3, states: [rest, hover] }
+    - { part: item, on: item, min: 4.5, states: [rest, hover, focus] }
+    - { part: empty, on: popup, min: 4.5 }
+    - { part: root.border, on: color.surface.page, min: 3, states: [rest, invalid] }
+    - { part: focus-ring, on: color.surface.page, min: 3 }
+  chips: The left arrow key moves from the start of the search text to the chips. Backspace or Delete removes one.
+  escape: Closes the list and keeps what was chosen.
+
+guidance:
+  do:
+    - Say what people can search for, such as "Search by name".
+    - Say what to do when nothing matches.
+    - Allow several choices only when they mean the same kind of thing.
+  avoid:
+    - Using it for free text. People can only choose from the list.
+    - Using it for a handful of choices. Use a select or a radio group.

@@ -1,0 +1,4 @@
+[
+  {"name": "page"},
+  {"name": "customiser", "script": "document.documentElement.style.setProperty('--radius', '0rem')"}
+]

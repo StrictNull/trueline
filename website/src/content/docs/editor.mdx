@@ -1,0 +1,136 @@
+---
+title: The editor
+description: Adjust colour, type, shape and movement on real screens, and take the design with you as a short code.
+---
+
+The [editor](/editor) is a page on this website where you make a design by looking at it. You change a few choices, and the preview shows whole screens built with Trueline's own components. When you like it, take the code into your project:
+
+```bash
+npx trueline init --recipe 1-bffd400-r24
+```
+
+`1-bffd400-r24` is the whole design: a yellow brand colour and cards with a corner of 24 pixels. Everything it does not mention has its default. [Open it in the editor](/editor?r=1-bffd400-r24).
+
+The editor runs in your browser, with the same engine as the command line. You need no account, and nothing is stored on a server.
+
+## Make a design
+
+1. Pick the closest preset under "Start from", or press Shuffle for something new.
+2. Open a group, such as Colour or Type, and change what you like.
+3. Look at the other screens, and at the phone width.
+4. Read "What was adjusted for you". It says what the engine changed and why.
+5. Press "Use this design".
+
+The preview can show light and dark side by side, or the design before and after your last change. Drag the line between them. You can also switch on dark, more contrast, compact spacing and right to left, and see the preview as someone who is colour-blind does.
+
+The lock on a group keeps it when you shuffle. The space bar shuffles too, when no control has focus. Undo is Ctrl and Z, or Command and Z on a Mac.
+
+The presets are Ledger, Gazette, Poster, Pebble, Console and Civic. Each is a complete design for one kind of product. Ledger is for tools people use all day, and Civic is for public services, with large text and 7:1 contrast.
+
+## Share a link
+
+The address in the browser always holds the current design, so you can copy it at any time:
+
+```text
+/editor?r=1-bffd400-r24-dcompact
+```
+
+Whoever opens it sees the same design and can change it. Your version stays as it is, because the design is in the link and not on a server. That also means that there are no saved designs. Keep the link, or put the design in a project.
+
+## Take it into a project
+
+| You have | Do this |
+|---|---|
+| An app without Trueline or colours of its own | `npx trueline init --recipe <code>` |
+| An app without Trueline, with colours of its own | `npx trueline init`, then `npx trueline restyle <code>` |
+| An app that uses Trueline | `npx trueline restyle <code>` |
+| An app on another platform | Download the files under "Use this design", or see [Other platforms](/docs/export) |
+
+A preset name works as well as a code: `npx trueline restyle poster`. `init` keeps the look an app has, so colours in the app win over the code. `restyle` is the command that changes the look. See first what it would do:
+
+```bash
+npx trueline restyle 1-bffd400-r24 --dry-run
+```
+
+```text
+A dry run. Nothing was written.
+
+  Brand colour   #1a4fb7 to #ffd400
+  Text           Inter 16px, as before
+  Headings       Inter 600, as before
+  Card corners   14px to 24px
+  Button corners 8px to 14px
+  Density        comfortable, as before
+  Button height  40px, as before
+
+58 tokens changed.
+```
+
+Without `--dry-run` it rewrites the values in `design/tokens` and the generated files. Tokens and contrast pairs that you added yourself stay. After it, `npx trueline diff` lists every change since the last commit.
+
+Trueline does not load fonts. `init` and `restyle` name the fonts of the design, and print what to install and which lines to add to your app.
+
+## What the code means
+
+A code starts with the version, `1`. Then come parts with a dash between them: one or two letters for the choice, and its value. Only what differs from the default is written, so the default design is `1`. The order does not matter.
+
+| Part | Choice | Values | Default |
+|---|---|---|---|
+| `b` | Brand colour | `ffd400`, or OKLCH as `0.46_0.175_262` | `0.46_0.175_262` |
+| `a` | Second colour, for what is selected and for charts | As above | None |
+| `nh` | Hue of the greys | 0 to 360 | The hue of the brand |
+| `ns` | How tinted the greys are | 0 to 1 | 0 |
+| `m` | Main button | `brand`, `ink` | `brand` |
+| `s` | Page behind the cards | `flat`, `layered`, `tinted` | `flat` |
+| `r` | Corner of a card, in pixels | 0 to 24 | 14 |
+| `p` | Round buttons and fields | `0`, `1` | `0` |
+| `d` | Space | `compact`, `comfortable`, `spacious` | `comfortable` |
+| `tb` | Size of normal text, in pixels | 14 to 20 | 16 |
+| `tr` | How fast the sizes of headings grow. Normal text stays the same | 1.05 to 1.5 | 1.25 |
+| `tw` | Weight of headings | 400 to 900, in hundreds | 600 |
+| `ft` | Font for text | A name, with `_` for a space. Empty for the system font | `Inter` |
+| `fh` | Font for headings | A name, with `_` for a space | The font for text |
+| `fc` | Font for code | A name, with `_` for a space | The system font |
+| `lw` | Width of lines, in pixels | 1 to 4 | 1 |
+| `l` | Lines | `faint`, `normal`, `strong`, `ink` | `normal` |
+| `e` | Shadow | `none`, `soft`, `crisp`, `hard` | `soft` |
+| `v` | Movement | `none`, `calm`, `quick`, `springy` | `quick` |
+| `c` | Lowest contrast of text | `standard` for 4.5:1, `high` for 7:1 | `standard` |
+
+So `1-b0b4f9e-r10-tb18-chigh` is a blue brand, 10 pixel corners, 18 pixel text and high contrast. An agent can write a code by hand. A mistake stops with the reason:
+
+```text
+trueline: `radius` is 999. Use a number from 0 to 24
+```
+
+The letters are never given a new meaning, so old links keep working.
+
+## What the engine decides
+
+You make about twenty choices, and a design has a few hundred values. The engine works out the rest. It keeps your brand colour exactly as you gave it when every screen can show it, and moves the things around it when they would be hard to read. The editor lists those moves under "What was adjusted for you", and `restyle` prints the same list:
+
+```text
+Good to know
+  White text on #ffd400 would be 1.4:1, so the text on your brand colour is dark.
+  #ffd400 is hard to see on the page, at 1.4:1, so buttons get a darker edge, and marks get that colour too.
+  Links and the focus ring use a darker step, because the brand colour itself is 1.4:1 on the page.
+  The colour for warnings moved a little, to stay different from your brand colour.
+```
+
+| It decides | Why |
+|---|---|
+| Light or dark text on the brand colour | The text has to reach 4.5:1, or 7:1 if you asked for it |
+| A lighter or darker step of the brand for buttons, links and the focus ring | The brand colour may be hard to see on the page, most often in dark mode |
+| An edge around the main button | Lines, icons and focus rings need 3:1 |
+| Different colours for errors, warnings, success and information | They should not look like your brand, and people who do not see red and green have to be able to tell them apart too |
+| Eight chart colours that start with the brand | Neighbours have to be easy to tell apart, also when you are colour-blind |
+| Smaller corners on small things | A button inside a card looks right with a smaller corner than the card. Round buttons stop at a size where a text area is not an oval |
+| No text under 12 pixels | Smaller text is hard to read |
+
+The engine measures contrast in every mode, but only for the colour pairs it knows. It cannot see how you combine colours in your own screens. [The check](/docs/check) reads your code for that.
+
+## What it cannot do yet
+
+- Change one token by itself. Do that in `design/tokens/semantic.json`, as [Tokens](/docs/tokens#change-a-value) shows. A later `restyle` replaces the values it sets.
+- Open the design of an existing project. It starts from a code or from the default.
+- Change components. They are [files in your project](/docs/components).

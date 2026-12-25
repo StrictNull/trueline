@@ -1,0 +1,70 @@
+contract: 1
+name: field
+summary: Gives a control its label, description and error. Put every control in a form inside one.
+category: forms
+
+parts:
+  root: { required: true }
+  label: { required: true, note: Takes the text colour of the surface it stands on. Pressing it moves to the control. }
+  mark: { required: false, note: "A word after the label, such as Optional or Required." }
+  control: { required: false, note: "Around a control from elsewhere, so that the label, the description and the error belong to it." }
+  text: { required: false, note: "Stacks label, description and error when the field is horizontal." }
+  description: { required: false, note: "Stays readable when the field is disabled, because it often says why." }
+  error: { required: false, note: Shown only while the control has an error. The control gets the red edge. }
+  error-icon: { required: false, note: Shown with the error. }
+  item: { required: false, note: "One choice in a group, with a label and a description of its own." }
+
+props:
+  orientation: { values: [vertical, horizontal], default: vertical, description: Horizontal is for a checkbox or a switch beside its label. }
+  disabled: { type: boolean, default: false, description: Also turns off the control inside. }
+
+states: [rest, disabled]
+
+tokens:
+  root:
+    gap: space.stack.sm
+  label:
+    text: type.label.md
+    gap: space.inline.sm
+    opacity: { disabled: opacity.disabled }
+  mark:
+    color: color.text.muted
+    text: type.caption.md
+  description:
+    color: color.text.muted
+    text: type.body.sm
+  error:
+    color: color.status.danger.fg
+    text: type.body.sm
+    gap: space.inline.sm
+    transition: motion.transition.overlay
+  error-icon:
+    color: color.status.danger.fg
+    icon-size: size.icon.md
+  item:
+    gap: space.inline.md
+
+accessibility:
+  role: none
+  name:
+    required: true
+    from: label
+    note: The control gets its name from the label.
+  contrast:
+    - { part: description, on: color.surface.page, min: 4.5 }
+    - { part: mark, on: color.surface.page, min: 4.5 }
+    - { part: error, on: color.surface.page, min: 4.5 }
+    - { part: error-icon, on: color.surface.page, min: 3 }
+  description: The control is described by the description, and by the error while it is shown.
+  error: The first control with an error gets focus when the form is sent.
+
+guidance:
+  do:
+    - Write labels as nouns, such as "Event name".
+    - Say in an error what is wrong and how to fix it.
+    - Mark the optional fields when most are required, and the required ones when most are optional.
+    - Put a control that is not from Trueline, such as an input the app had already, in the control part. The other controls connect by themselves.
+  avoid:
+    - Using the placeholder as the label. It disappears when people type.
+    - Showing an error with a red edge only.
+    - Marking required fields with a star that nothing explains.

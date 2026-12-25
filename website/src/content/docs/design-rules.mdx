@@ -1,0 +1,154 @@
+---
+title: Why these design rules
+description: The design advice in Trueline, where each rule comes from, how strong the evidence is, and when to break it.
+---
+
+Accessibility has a standard. Good design does not, so tools mostly stay silent about it. An agent without advice can pick a third font, four sizes of grey text and three main buttons, and each choice looks fine alone.
+
+This paper explains the advice that Trueline gives instead. For each rule it says who recommends it, what they wrote, what Trueline does with it, and when you should ignore it.
+
+## In short
+
+| Rule | In the check | Rests on |
+|---|---|---|
+| [At most two fonts](#at-most-two-fonts) | `font-count` | Guidelines |
+| [No thin letters](#no-thin-letters) | `thin-text` | Guidelines |
+| [Reading text of 16 px or more](#reading-text-of-16-px-or-more) | `body-size` | A study, guidelines |
+| [Lines of 45 to 75 characters](#lines-of-45-to-75-characters) | `line-length` | WCAG at level AAA, guidelines |
+| [One main button](#one-main-button) | `main-action` | Guidelines |
+| [Headings in order](#headings-in-order) | `heading-order` | A survey, guidelines |
+| [Advice without a check](#advice-without-a-check) | None. Agents read it | Guidelines |
+
+## How we chose
+
+We read what design teams and usability researchers publish themselves. Everything quoted here comes from a page that we opened, and the words are on it. Six rules can be measured and have at least two sources, so the check looks for them. The rest needs judgement, or has one source, so only the guide for agents has it.
+
+Not all evidence is equal, so we name the kind:
+
+- **A study** measured people. We could open one, about text size.
+- **A survey** asked people what they do.
+- **WCAG** is an accessibility standard. Where we lean on it here, it is level AAA, which most laws do not ask for.
+- **Guidelines** are what experienced teams decided for their own products. They can agree with each other because they are right, or because they read the same books.
+
+**These rules warn and never block.** A page that breaks one can still be a good page. [Contrast and names for screen readers](/docs/accessibility) do block, because there people are shut out.
+
+## At most two fonts
+
+Use one font for headings and one for text, or one for both. A font for code comes on top.
+
+- Matthew Butterick: "Most documents can tolerate a second font. Few can tolerate a third." ([Practical Typography](https://practicaltypography.com/mixing-fonts.html))
+- Apple: "Minimize the number of typefaces you use, even in a highly customized interface." ([Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/typography))
+- Nielsen Norman Group gives no number, and says that one font can be enough: "A design that uses a single typeface with multiple weights can look professional and well-balanced." ([Pairing typefaces](https://www.nngroup.com/articles/pairing-typefaces/))
+
+**What the check does:** counts the fonts in your text styles, and the fonts that people see on a page. It leaves out fonts for code and icons, and takes two widths of one font as one.
+
+**When to break it:** a brand with three fonts in its brand book, or a page that shows fonts, such as a font shop.
+
+## No thin letters
+
+Use weight 400 or more. Light letters, weight 300, are fine from 24 px.
+
+- Apple: "In general, avoid light font weights." ([Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/typography))
+- IBM disagrees in part: "We suggest using IBM Plex Light, Regular, and SemiBold for digital experiences." ([Carbon](https://carbondesignsystem.com/elements/typography/overview/))
+
+That is why light letters are allowed when they are large. The limit of 24 px is our own choice. WCAG calls text large from the same size.
+
+**What the check does:** finds weights below 300 at any size, and weight 300 below 24 px.
+
+**When to break it:** a font that is drawn heavier than its number says.
+
+## Reading text of 16 px or more
+
+Text that people read from start to end needs at least 16 px. Labels, tables and notes can be smaller.
+
+- U.S. Web Design System: "For most text, including body copy, use at least an effective size of 16px" ([Typography](https://designsystem.digital.gov/components/typography/))
+- Matthew Butterick: "On the web, the optimal size is 15–25 pixels." ([Point size](https://practicaltypography.com/point-size.html))
+- Rello, Pielot and Marcos followed the eyes of 104 people who read Wikipedia at sizes from 10 to 26 points. Readability "increased significantly with font size", and people answered more questions right at 18 and 26. They advise "size 18 or larger" for websites with a lot of text. ([Make It Big!, 2016](https://pielot.org/pubs/Rello2016-Fontsize.pdf))
+
+The study asks for more than we do. It used one font on one kind of page, so we took the lower number that guidelines agree on. For long articles, go larger.
+
+**What the check does:** warns when the text style `body-md` is under 16 px, and when a text of 200 characters or more on a page is.
+
+**When to break it:** a dense tool for people who use it all day, where they scan more than they read.
+
+## Lines of 45 to 75 characters
+
+When a line is too long, the eye loses the start of the next one. When it is too short, it jumps too often.
+
+- U.S. Web Design System: "Most lines of text should be 45–90 characters." It aims for 66 in long texts. ([Typography](https://designsystem.digital.gov/components/typography/))
+- GOV.UK: "This would usually mean no more than 75 characters per line." ([Layout](https://design-system.service.gov.uk/styles/layout/))
+- Baymard Institute: "The optimal line length for body text is 50–75 characters" ([Line length](https://baymard.com/blog/line-length-readability)). It builds on a book by the typographer Emil Ruder, not on a test of its own.
+- WCAG 1.4.8, level AAA: "Width is no more than 80 characters or glyphs (40 if CJK)." ([Understanding 1.4.8](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html))
+
+**What the check does:** warns above 80 characters, or 40 in Chinese, Japanese and Korean, in texts of three lines or more. It does not warn about short lines, because a narrow card needs them.
+
+**When to break it:** tables, code and legal text beside its notes.
+
+## One main button
+
+Give the strongest button to the one thing people should do. Everything else gets a quieter look.
+
+- GOV.UK: "Having more than one main call to action reduces their impact, and makes it harder for users to know what to do next." ([Button](https://design-system.service.gov.uk/components/button/))
+- Atlassian: "Only include one primary button or call to action (CTA) in a page or area." ([Button](https://atlassian.design/components/button/usage))
+- IBM: "Each page should have only one primary button." It does not count those in a header, dialog or side panel. ([Carbon](https://carbondesignsystem.com/components/button/usage/))
+- Apple allows two: "Keep the number of prominent buttons to one or two per view." ([Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons))
+
+**What the check does:** finds two buttons with different words in your main colour, less than one screen apart. The same button at every row counts as one. Headers, side bars and footers do not count, and a dialog is a place of its own.
+
+**When to break it:** two choices that are truly equal, such as "Buy" and "Rent".
+
+## Headings in order
+
+Give a page one title, `h1`, and never skip a level on the way down. A heading that looks too large needs another text style, not another level.
+
+- WebAIM asked 1,539 people who use screen readers. To find something on a long page, 71.6% go through the headings first, and 88.8% find heading levels very or somewhat useful. The group was not picked at random. ([Survey 10](https://webaim.org/projects/screenreadersurvey10/))
+- W3C: "Skipping heading ranks can be confusing and should be avoided where possible". Going back up more than one level is fine. ([Headings](https://www.w3.org/WAI/tutorials/page-structure/headings/))
+- Atlassian: "Only use one h1 per page (usually the page title) and don't skip a level" ([Typography](https://atlassian.design/foundations/typography))
+- Deque lists it as a best practice, and not as a failure of WCAG. So do we. ([axe rules](https://dequeuniversity.com/rules/axe/4.10/heading-order))
+
+**What the check does:** finds a page without an `h1`, with more than one, or with a skipped level.
+
+**When to break it:** a part of the page that comes from somewhere else, such as an article that people wrote in an editor.
+
+## Advice without a check
+
+A program cannot judge these well, so they only stand in the guide that agents read.
+
+| Advice | Who says so |
+|---|---|
+| Few sizes on one page, with clear steps between them | Nielsen Norman Group: ["no more than 3 different sizes"](https://www.nngroup.com/articles/principles-visual-design/). Massimo Vignelli: ["one or two type sizes at the most"](https://www.rit.edu/vignellicenter/sites/rit.edu.vignellicenter/files/documents/The%20Vignelli%20Canon.pdf) |
+| Mostly calm colours, and one accent for what matters | Nielsen Norman Group: ["Use 60% for the dominant color, 30% for the secondary color, and 10% towards an accent color."](https://www.nngroup.com/articles/color-enhance-design/) |
+| Spacing from one scale | [Atlassian](https://atlassian.design/foundations/spacing) builds on 8 px, and [IBM](https://carbondesignsystem.com/elements/spacing/overview/) on multiples of 2, 4 and 8 |
+| More space above a heading than below it | [U.S. Web Design System](https://designsystem.digital.gov/components/typography/): at least 1.5 times as much |
+| Text starts at the left. Only short pieces are centred | [Butterick](https://practicaltypography.com/centered-text.html): "Whole text blocks should not be centered." |
+| No long text in capitals | [U.S. Web Design System](https://designsystem.digital.gov/components/typography/): "Avoid long sections of uppercase text." |
+| Line height of about 1.5 in long texts | [U.S. Web Design System](https://designsystem.digital.gov/components/typography/) and [WCAG 1.4.8](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html). The [study above](https://pielot.org/pubs/Rello2016-Fontsize.pdf) only found that 0.8 and 1.8 seem to be worse |
+| Short motion, and none on what people do often | Nielsen Norman Group: [100 to 500 ms for most](https://www.nngroup.com/articles/animation-duration/). Apple: ["Make motion optional."](https://developer.apple.com/design/human-interface-guidelines/motion) |
+| Pictures that show the real thing | Nielsen Norman Group: ["users ignore stock photos of generic people"](https://www.nngroup.com/articles/photos-as-web-content/) |
+| At most five slides in a carousel, and none that move alone on a phone | [Nielsen Norman Group](https://www.nngroup.com/articles/designing-effective-carousels/) |
+
+## Turn a rule off
+
+When your brand does it another way on purpose, write the reason in `design/trueline.json`:
+
+```json
+{
+  "allow": {
+    "font-count": "The brand book has a third font for prices."
+  }
+}
+```
+
+That only works for the six rules on this page. For one place in the code or on a page, use [an exception](/docs/check#exceptions).
+
+## What this does not show
+
+- **Most of it is advice, not proof.** Only the rule about text size rests on a study that we could open.
+- **Our limits are choices.** Three lines, 200 characters and 24 px keep the check quiet about things that are fine. Nobody measured them.
+- **Following all of it does not make a good design.** It removes common mistakes. The idea is still yours.
+- **We could not read everything.** Studies about line length were behind a wall, and the pages of Google Material did not open for us.
+- **Nobody here endorses Trueline.** We quote what these teams published. They have no part in Trueline.
+
+Our own pages follow these rules too. The names that roll by on the front page can be paused, and stand still when your device asks for less movement.
+
+All pages were read in December 2026.

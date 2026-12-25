@@ -1,0 +1,16 @@
+[package]
+name = "trueline-project"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+trueline-tokens.workspace = true
+trueline-export.workspace = true
+trueline-native.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

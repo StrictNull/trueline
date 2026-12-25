@@ -1,0 +1,4 @@
+[
+  {"name": "light"},
+  {"name": "os dark", "media": {"prefers-color-scheme": "dark"}}
+]

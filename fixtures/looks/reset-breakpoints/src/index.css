@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-tablet: 40rem;
+  --breakpoint-desktop: 64rem;
+  --color-ink: #18181b;
+  --radius-*: initial;
+  --radius-box: 10px;
+  --radius-md: 6px;
+}

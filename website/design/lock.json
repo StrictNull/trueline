@@ -1,0 +1,331 @@
+{
+  "components": {
+    "accordion": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/accordion.yaml": "22cab17bd82914fb",
+        "design/examples/accordion.tsx": "de95f89191a99e0e",
+        "src/components/ui/accordion.tsx": "7d26a06109775e91"
+      }
+    },
+    "alert-dialog": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/alert-dialog.yaml": "065c8db4e30a0def",
+        "design/examples/alert-dialog.tsx": "af88eecbfd05cbf0",
+        "src/components/ui/alert-dialog.tsx": "b3afeb5ae824a8f7"
+      }
+    },
+    "avatar": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/avatar.yaml": "075f07fa55df2118",
+        "design/examples/avatar.tsx": "28cbd1854a349f3a",
+        "src/components/ui/avatar.tsx": "0dc3b1bef1600819"
+      }
+    },
+    "badge": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/badge.yaml": "5795a6703ce935b0",
+        "design/examples/badge.tsx": "18a4930f59ae8da3",
+        "src/components/ui/badge.tsx": "04cb575abbe631c2"
+      }
+    },
+    "breadcrumb": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/breadcrumb.yaml": "722ece48bd9bba0d",
+        "design/examples/breadcrumb.tsx": "3adccee2584deafa",
+        "src/components/ui/breadcrumb.tsx": "c2ccf119ff85bc57"
+      }
+    },
+    "button": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/button.yaml": "81aa3be662d6a299",
+        "design/examples/button.tsx": "bb6d4866689b286d",
+        "src/components/ui/button.tsx": "e57c354bf4c71dae"
+      }
+    },
+    "callout": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/callout.yaml": "9c179dea1e42bb9b",
+        "design/examples/callout.tsx": "5f975af0e9f6b8a0",
+        "src/components/ui/callout.tsx": "61196c35618a8113"
+      }
+    },
+    "card": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/card.yaml": "6a4e8fc7030f7a48",
+        "design/examples/card.tsx": "6e1359a5a43df7db",
+        "src/components/ui/card.tsx": "f57e3b467a774f3e"
+      }
+    },
+    "checkbox": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/checkbox.yaml": "911c6c46e6853c38",
+        "design/examples/checkbox.tsx": "d83635ed689fae5c",
+        "src/components/ui/checkbox.tsx": "9cf6d35e91e2038a"
+      }
+    },
+    "combobox": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/combobox.yaml": "d49a2279a0ea191d",
+        "design/examples/combobox.tsx": "8cde62a3c74dd473",
+        "src/components/ui/combobox.tsx": "40d70315997ba54b"
+      }
+    },
+    "command": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/command.yaml": "4cb52f5e4b7dc9f5",
+        "design/examples/command.tsx": "3a4ffd92e4032e09",
+        "src/components/ui/command.tsx": "d1ef4e63c08dd8b2"
+      }
+    },
+    "date-picker": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/date-picker.yaml": "e79b3d2c4a3f6756",
+        "design/examples/date-picker.tsx": "6b54852aa36d2955",
+        "src/components/ui/date-picker.tsx": "8cf7fcfb392d97ea"
+      }
+    },
+    "dialog": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/dialog.yaml": "e10420888cb9d5dd",
+        "design/examples/dialog.tsx": "5be4cde018fd671e",
+        "src/components/ui/dialog.tsx": "605254d0e1c8d90c"
+      }
+    },
+    "empty-state": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/empty-state.yaml": "249ac4ada4277f99",
+        "design/examples/empty-state.tsx": "288b45ecdc4f3514",
+        "src/components/ui/empty-state.tsx": "d3a0457ab759be59"
+      }
+    },
+    "field": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/field.yaml": "83780126b056a421",
+        "design/examples/field.tsx": "98c65293531864fe",
+        "src/components/ui/field.tsx": "183d47b10a368f56"
+      }
+    },
+    "file-input": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/file-input.yaml": "8bea5652c1a4dfcf",
+        "design/examples/file-input.tsx": "a8ba810dcc7a3196",
+        "src/components/ui/file-input.tsx": "17c2525e32855f29"
+      }
+    },
+    "input": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/input.yaml": "902ab6094e0260b1",
+        "design/examples/input.tsx": "193f5e0f598f5dd6",
+        "src/components/ui/input.tsx": "78d263a91e437b01"
+      }
+    },
+    "kbd": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/kbd.yaml": "363f144e77fe0160",
+        "design/examples/kbd.tsx": "8a0537ab0b706e8a",
+        "src/components/ui/kbd.tsx": "9e38befca98c2230"
+      }
+    },
+    "link": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/link.yaml": "32e7987b9e490044",
+        "design/examples/link.tsx": "c4a1ab3f971b5be1",
+        "src/components/ui/link.tsx": "b4cc5e10ae19d855"
+      }
+    },
+    "menu": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/menu.yaml": "3c23c6bb57ecd638",
+        "design/examples/menu.tsx": "6e86f17f690e4a61",
+        "src/components/ui/menu.tsx": "10d557266eda7739"
+      }
+    },
+    "number-field": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/number-field.yaml": "9aaef8da2f7e236e",
+        "design/examples/number-field.tsx": "d425f0325ff9eef0",
+        "src/components/ui/number-field.tsx": "51415fdaba23bf7f"
+      }
+    },
+    "pagination": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/pagination.yaml": "2c8fec3ea28f9748",
+        "design/examples/pagination.tsx": "3e38e2b36287e49f",
+        "src/components/ui/pagination.tsx": "8c7b3a974d929a9f"
+      }
+    },
+    "popover": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/popover.yaml": "0dff4a08574a2fa2",
+        "design/examples/popover.tsx": "f7439360943beb93",
+        "src/components/ui/popover.tsx": "5825c586358e9eb1"
+      }
+    },
+    "progress": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/progress.yaml": "2c87f569ba34ad13",
+        "design/examples/progress.tsx": "78cae0886aaa523b",
+        "src/components/ui/progress.tsx": "11807c2d55d0a416"
+      }
+    },
+    "radio-group": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/radio-group.yaml": "8f3bd2706331090e",
+        "design/examples/radio-group.tsx": "6386e3f37e642728",
+        "src/components/ui/radio-group.tsx": "032d5a05d4c88a88"
+      }
+    },
+    "select": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/select.yaml": "af5d35fed9e5d7f1",
+        "design/examples/select.tsx": "7f088c6533d84650",
+        "src/components/ui/select.tsx": "a30d08eee3d63431"
+      }
+    },
+    "separator": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/separator.yaml": "67327d93678a9e41",
+        "design/examples/separator.tsx": "5c77cff6f37fbfa3",
+        "src/components/ui/separator.tsx": "dcc1d6e666d06587"
+      }
+    },
+    "sheet": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/sheet.yaml": "6b674d1754b3b2bf",
+        "design/examples/sheet.tsx": "62b85718bc094471",
+        "src/components/ui/sheet.tsx": "5fc0397f4cc1d8ec"
+      }
+    },
+    "sidebar": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/sidebar.yaml": "e81315cfcf58a9e1",
+        "design/examples/sidebar.tsx": "3fb0f588895e1dfc",
+        "src/components/ui/sidebar.tsx": "1c25e5ac6b55ddae"
+      }
+    },
+    "skeleton": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/skeleton.yaml": "86a237a01059cc7e",
+        "design/examples/skeleton.tsx": "11f42e2fb0757794",
+        "src/components/ui/skeleton.tsx": "1fd5a56322dfda15"
+      }
+    },
+    "slider": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/slider.yaml": "98521e0907404282",
+        "design/examples/slider.tsx": "204d290f3b017d7f",
+        "src/components/ui/slider.tsx": "e323d5dda21e4ea9"
+      }
+    },
+    "spinner": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/spinner.yaml": "1767ec77e9f3e81d",
+        "design/examples/spinner.tsx": "fbf3e2513f2b5b7a",
+        "src/components/ui/spinner.tsx": "0d7de9640f9f7dce"
+      }
+    },
+    "switch": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/switch.yaml": "f9770185fbe83917",
+        "design/examples/switch.tsx": "d773a1b4592e9a63",
+        "src/components/ui/switch.tsx": "27fffa11e03c7e4c"
+      }
+    },
+    "table": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/table.yaml": "9d4a6bb4f2c177bc",
+        "design/examples/table.tsx": "89dc97c10fc22e77",
+        "src/components/ui/table.tsx": "99e1abd60296c5f8"
+      }
+    },
+    "tabs": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/tabs.yaml": "78ffead0adec438d",
+        "design/examples/tabs.tsx": "bd9d4183da3311f7",
+        "src/components/ui/tabs.tsx": "160d8a367f9e13d0"
+      }
+    },
+    "textarea": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/textarea.yaml": "c24793f08dea8b34",
+        "design/examples/textarea.tsx": "ec1bec354e6c27ce",
+        "src/components/ui/textarea.tsx": "51152197de9b9522"
+      }
+    },
+    "theme-switch": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/theme-switch.yaml": "4f3d5002bbc669c0",
+        "design/examples/theme-switch.tsx": "023f3a9cd6ab89e3",
+        "src/components/ui/theme-switch.tsx": "fa12dd8be6f26008"
+      }
+    },
+    "toast": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/toast.yaml": "c0134098e773f491",
+        "design/examples/toast.tsx": "f5edcf2d957b2e73",
+        "src/components/ui/toast.tsx": "ba88c40c7d4d78db"
+      }
+    },
+    "toggle-group": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/toggle-group.yaml": "dff7d0fb3fd80d82",
+        "design/examples/toggle-group.tsx": "8b7569eacc8e4b8d",
+        "src/components/ui/toggle-group.tsx": "8509d1b96466a521"
+      }
+    },
+    "tooltip": {
+      "version": "0.1.0",
+      "files": {
+        "design/contracts/tooltip.yaml": "766a98651b3ea441",
+        "design/examples/tooltip.tsx": "8a11a9c495647772",
+        "src/components/ui/tooltip.tsx": "8170847d1115738d"
+      }
+    }
+  },
+  "version": "0.1.0",
+  "generated": {
+    ".claude/skills/trueline/SKILL.md": "62a4ded314a0ace2",
+    "DESIGN.md": "8698a19afa312d8c",
+    "src/lib/trueline.ts": "06ba0197034cf9cb",
+    "src/styles/trueline.css": "f1acf7710c7011f1"
+  }
+}

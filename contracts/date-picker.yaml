@@ -1,0 +1,123 @@
+contract: 1
+name: date-picker
+summary: Chooses one date, typed or picked in a calendar. The calendar can also stand alone on a page. Use a select for a few fixed dates.
+category: forms
+
+parts:
+  root: { required: true, note: One box around the date and the button. }
+  input: { required: true, note: "Takes the date in the format of the person's own country. Phones offer their own picker." }
+  trigger: { required: true, note: Opens the calendar. Left out when the field is read-only. }
+  popup: { required: true, shown-when: open }
+  calendar: { required: true, shown-when: open, note: One month. Always six weeks high so nothing moves when the month changes. }
+  heading: { required: true, note: The month and the year. Read out when it changes. }
+  weekday: { required: true, note: Short to look at and read out in full. }
+  day: { required: true, note: Today is bold with a line under it. A date that cannot be chosen is struck through. }
+
+props:
+  size: { values: [sm, md, lg], default: md, description: Same heights as the button. }
+  locale: { type: text, default: en, description: "The language of the page, such as nb-NO. Decides the names in the calendar and the first day of the week." }
+  open-label: { type: text, default: Choose date, description: Name of the button and of the calendar it opens. }
+  previous-label: { type: text, default: Previous month, description: Name of the button that goes back one month. }
+  next-label: { type: text, default: Next month, description: Name of the button that goes on one month. }
+  disabled: { type: boolean, default: false }
+  read-only: { type: boolean, default: false, description: Hides the button. }
+
+states: [rest, hover, focus, pressed, open, selected, disabled, invalid, read-only]
+
+tokens:
+  root:
+    background: { rest: color.surface.field, read-only: color.surface.sunken }
+    color: color.text.default
+    border: { rest: color.border.control, invalid: color.status.danger.solid, read-only: color.border.default }
+    border-width: border.width.thin
+    height: "size.control.{size}"
+    padding: "space.inset.{size}"
+    gap: space.inline.sm
+    radius: radius.control
+    text: "type.label.{size}"
+    opacity: { disabled: opacity.disabled }
+    transition: motion.transition.control
+    focus-ring: color.focus.ring
+  trigger:
+    background:
+      rest: color.action.ghost.bg
+      hover: color.action.ghost.bg-hover
+      pressed: color.action.ghost.bg-pressed
+    color: { rest: color.action.ghost.fg, hover: color.action.ghost.fg-hover, pressed: color.action.ghost.fg-hover }
+    icon-size: size.icon.sm
+    focus-ring: color.focus.ring
+  popup:
+    background: color.surface.overlay
+    color: color.text.on-overlay
+    border: color.border.default
+    border-width: border.width.thin
+    radius: radius.overlay
+    shadow: shadow.overlay
+    transition: motion.transition.overlay
+    layer: layer.dropdown
+  heading:
+    color: color.text.on-overlay
+    text: type.label.md
+  weekday:
+    color: color.text.muted
+    text: type.caption.md
+  day:
+    background:
+      rest: color.action.ghost.bg
+      hover: color.action.ghost.bg-hover
+      pressed: color.action.ghost.bg-pressed
+      selected: color.action.primary.bg
+    color:
+      rest: color.text.on-overlay
+      hover: color.action.ghost.fg-hover
+      pressed: color.action.ghost.fg-hover
+      selected: color.action.primary.fg
+      disabled: color.text.disabled
+    border: { selected: color.action.primary.border }
+    border-width: border.width.thin
+    height: size.control.md
+    radius: radius.control
+    text: type.label.md
+    focus-ring: color.focus.ring
+
+accessibility:
+  role: dialog
+  name:
+    required: true
+    from: open-label
+    note: The date gets its name from the field around it. The days are named by the month and the year.
+  keys:
+    Space: open
+    Escape: close
+    ArrowRight: next
+    ArrowLeft: previous
+  focus:
+    visible: true
+    starts-on: the chosen day, or today
+    stays-inside: false
+    returns-to: trigger
+    order: One stop for all the days. The arrow keys move between them.
+  target: { min: size.target.min, touch: size.target.touch }
+  contrast:
+    - { part: root, on: root, min: 4.5, states: [rest, read-only] }
+    - { part: trigger, on: root, min: 3 }
+    - { part: heading, on: popup, min: 4.5 }
+    - { part: weekday, on: popup, min: 4.5 }
+    - { part: day, on: popup, min: 4.5 }
+    - { part: day, on: day, min: 4.5, states: [hover, selected] }
+    - { part: root.border, on: color.surface.page, min: 3, states: [rest, invalid] }
+    - { part: focus-ring, on: color.surface.page, min: 3 }
+    - { part: focus-ring, on: popup, min: 3 }
+  days: "Up and down move a week, Home and End to the ends of the week, Page Up and Page Down a month, and with Shift a year. Enter and Space choose."
+  unavailable: Dates that cannot be chosen can still be reached and are announced as unavailable.
+  today: Announced as the current date.
+
+guidance:
+  do:
+    - Say in the description which dates are possible, and set the first and the last one.
+    - Give the calendar the same language as the page.
+    - Check a typed date as well. Single dates that are refused in the calendar can still be typed.
+  avoid:
+    - Using it for a date of birth or an expiry date without room to type. Many months back is a long way.
+    - A placeholder that explains the format. The browser shows it in the person's own.
+    - Using it for a period. Use two fields, one for each end.

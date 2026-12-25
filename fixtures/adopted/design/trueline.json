@@ -1,0 +1,6 @@
+{
+  "name": "adopted",
+  "targets": [
+    { "adapter": "react-tailwind", "components": "src/components/ui", "css": "src/styles/trueline.css", "helper": "src/lib/trueline.ts" }
+  ]
+}

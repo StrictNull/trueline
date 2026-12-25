@@ -1,0 +1,72 @@
+contract: 1
+name: radio-group
+summary: Chooses one of a few options that are all visible. Good for 2 to 5. Use a select for more.
+category: forms
+
+parts:
+  root: { required: true }
+  control: { required: true, note: The round button. Its label stands beside it. }
+  indicator: { required: true, shown-when: checked, note: The dot. }
+  card: { required: false, note: Gives an option room for a description. Every part of the card can be pressed. }
+  card-description: { required: false }
+
+props:
+  disabled: { type: boolean, default: false }
+  required: { type: boolean, default: false }
+
+states: [rest, hover, focus, checked, disabled, invalid]
+
+tokens:
+  control:
+    background: { rest: color.surface.field, checked: color.action.primary.bg }
+    border: { rest: color.border.control, checked: color.action.primary.border, invalid: color.status.danger.solid }
+    border-width: border.width.thin
+    height: size.icon.md
+    width: size.icon.md
+    radius: radius.full
+    opacity: { disabled: opacity.disabled }
+    transition: motion.transition.control
+    focus-ring: color.focus.ring
+  indicator:
+    color: color.action.primary.fg
+    transition: motion.transition.overlay
+  card:
+    background: { rest: color.surface.field, hover: color.surface.sunken, checked: color.surface.selected }
+    color: { rest: color.text.default, checked: color.text.on-selected }
+    border: { rest: color.border.control, checked: color.marker, disabled: color.border.default }
+    border-width: border.width.thin
+    padding: space.inset.md
+    gap: space.inline.md
+    radius: radius.control
+    transition: motion.transition.control
+    focus-ring: color.focus.ring
+  card-description:
+    color: { rest: color.text.muted, checked: color.text.on-selected }
+
+accessibility:
+  role: radiogroup
+  name:
+    required: true
+    from: label
+    note: The group is named by the field around it, and every option by its own label.
+  keys: { ArrowDown: next, ArrowRight: next, ArrowUp: previous, ArrowLeft: previous, Space: select }
+  focus: { visible: true, order: One stop for the whole group. Arrow keys move inside it. }
+  target: { min: size.target.min }
+  contrast:
+    - { part: indicator, on: control, min: 3, states: [checked] }
+    - { part: control.border, on: color.surface.page, min: 3, states: [rest, checked, invalid] }
+    - { part: control.border, on: card, min: 3, states: [checked] }
+    - { part: card.border, on: color.surface.page, min: 3, states: [rest, checked] }
+    - { part: card.border, on: card, min: 3, states: [checked] }
+    - { part: card, on: card, min: 4.5, states: [rest, hover, checked] }
+    - { part: card-description, on: card, min: 4.5, states: [rest, hover, checked] }
+    - { part: focus-ring, on: color.surface.page, min: 3 }
+
+guidance:
+  do:
+    - Choose the safest or most common option from the start.
+    - Use cards when people need a description to choose.
+    - Put the options below each other, so they are easy to compare.
+  avoid:
+    - Leaving out the choice for people who want none of them. Add an option such as "None".
+    - Mixing cards and plain options in one group.

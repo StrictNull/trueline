@@ -1,0 +1,26 @@
+/* Pictures and page shrink by the same factor, so size gives nothing away. */
+.platform-screen {
+  width: 480px;
+  height: 400px;
+  zoom: 0.78;
+}
+@media (width >= 48rem) {
+  .platform-screen {
+    zoom: 0.74;
+  }
+}
+@media (width >= 64rem) {
+  .platform-screen {
+    zoom: 0.68;
+  }
+}
+@media (width >= 80rem) {
+  .platform-screen {
+    zoom: 0.86;
+  }
+}
+@media (width >= 90rem) {
+  .platform-screen {
+    zoom: 0.96;
+  }
+}

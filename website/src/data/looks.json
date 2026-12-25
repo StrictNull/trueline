@@ -1,0 +1,60 @@
+[
+  {
+    "name": "ledger",
+    "title": "Ledger",
+    "description": "For tools people use all day: small steps, tight tables and no decoration.",
+    "code": "1-b0f766e-nh230-ns0.35-mink-slayered-r6-dcompact-tb14-tr1.2-ecrisp",
+    "fonts": [
+      "Inter"
+    ]
+  },
+  {
+    "name": "poster",
+    "title": "Poster",
+    "description": "For small brands that want to be remembered: thick black lines, hard shadows and one loud colour.",
+    "code": "1-bffd400-aff5c8a-r4-tr1.333-tw800-ftSpace_Grotesk-fhBricolage_Grotesque-fcSpace_Mono-lw2-link-ehard",
+    "fonts": [
+      "Space Grotesk",
+      "Bricolage Grotesque",
+      "Space Mono"
+    ]
+  },
+  {
+    "name": "pebble",
+    "title": "Pebble",
+    "description": "For apps people open on the sofa: round shapes, soft colour and a little bounce.",
+    "code": "1-b7c4dff-aff8a5b-ns0.5-stinted-r24-p1-dspacious-tw700-ftNunito-lfaint-vspringy",
+    "fonts": [
+      "Nunito"
+    ]
+  },
+  {
+    "name": "gazette",
+    "title": "Gazette",
+    "description": "For magazines, newsletters and anything meant to be read: serif headings, warm paper and plenty of room.",
+    "code": "1-b9f2b1f-nh85-ns0.8-mink-slayered-r0-dspacious-tb18-tr1.333-tw500-ftSource_Sans_3-fhNewsreader-lstrong-enone-vcalm",
+    "fonts": [
+      "Source Sans 3",
+      "Newsreader"
+    ]
+  },
+  {
+    "name": "console",
+    "title": "Console",
+    "description": "For developer tools: monospaced headings, cool greys and a signal green. Made for dark mode first.",
+    "code": "1-b3ddc84-nh260-ns0.6-r8-dcompact-tb15-tr1.2-tw500-ftGeist-fhGeist_Mono-fcGeist_Mono-enone",
+    "fonts": [
+      "Geist",
+      "Geist Mono"
+    ]
+  },
+  {
+    "name": "civic",
+    "title": "Civic",
+    "description": "For public services, health and banks: large text, strong contrast and nothing that moves.",
+    "code": "1-b0b4f9e-nh250-ns0.2-slayered-r10-dspacious-tb18-tr1.2-tw700-ftAtkinson_Hyperlegible_Next-lw1.5-lstrong-enone-vnone-chigh",
+    "fonts": [
+      "Atkinson Hyperlegible Next"
+    ]
+  }
+]

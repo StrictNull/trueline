@@ -1,0 +1,1198 @@
+[
+  {
+    "foreground": "color.action.danger.fg",
+    "background": "color.action.danger.bg",
+    "color": "--destructive-foreground",
+    "on": "--destructive",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 7.84,
+      "dark-standard": 6.92,
+      "light-more": 7.84,
+      "dark-more": 6.92
+    }
+  },
+  {
+    "foreground": "color.action.danger.fg-hover",
+    "background": "color.action.danger.bg-hover",
+    "color": "--destructive-hover-foreground",
+    "on": "--destructive-hover",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 9.99,
+      "dark-standard": 9.75,
+      "light-more": 9.99,
+      "dark-more": 9.75
+    }
+  },
+  {
+    "foreground": "color.action.danger.fg-hover",
+    "background": "color.action.danger.bg-pressed",
+    "color": "--destructive-hover-foreground",
+    "on": "--destructive-pressed",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 12.48,
+      "dark-standard": 12.78,
+      "light-more": 12.48,
+      "dark-more": 12.78
+    }
+  },
+  {
+    "foreground": "color.action.ghost.fg",
+    "background": "color.action.ghost.bg",
+    "color": "--ghost-foreground",
+    "on": "--ghost",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 19.31,
+      "dark-standard": 18.33,
+      "light-more": 19.31,
+      "dark-more": 18.33
+    }
+  },
+  {
+    "foreground": "color.action.ghost.fg",
+    "background": "color.surface.page",
+    "color": "--ghost-foreground",
+    "on": "--background",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 19.31,
+      "dark-standard": 18.33,
+      "light-more": 19.31,
+      "dark-more": 18.33
+    }
+  },
+  {
+    "foreground": "color.action.ghost.fg",
+    "background": "color.surface.field",
+    "color": "--ghost-foreground",
+    "on": "--field",
+    "min": 3,
+    "ratio": {
+      "light-standard": 19.31,
+      "dark-standard": 16.68,
+      "light-more": 19.31,
+      "dark-more": 16.68
+    }
+  },
+  {
+    "foreground": "color.action.ghost.fg-hover",
+    "background": "color.action.ghost.bg-hover",
+    "color": "--accent-foreground",
+    "on": "--accent",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 16.79,
+      "dark-standard": 14.13,
+      "light-more": 16.79,
+      "dark-more": 14.13
+    }
+  },
+  {
+    "foreground": "color.action.ghost.fg-hover",
+    "background": "color.action.ghost.bg-pressed",
+    "color": "--accent-foreground",
+    "on": "--accent-pressed",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 14.55,
+      "dark-standard": 10.34,
+      "light-more": 14.55,
+      "dark-more": 10.34
+    }
+  },
+  {
+    "foreground": "color.action.primary.border",
+    "background": "color.surface.page",
+    "color": "--primary-border",
+    "on": "--background",
+    "min": 3,
+    "ratio": {
+      "light-standard": 7.48,
+      "dark-standard": 4.07,
+      "light-more": 7.48,
+      "dark-more": 4.07
+    }
+  },
+  {
+    "foreground": "color.action.primary.border",
+    "background": "color.surface.raised",
+    "color": "--primary-border",
+    "on": "--card",
+    "min": 3,
+    "ratio": {
+      "light-standard": 7.48,
+      "dark-standard": 3.71,
+      "light-more": 7.48,
+      "dark-more": 3.71
+    }
+  },
+  {
+    "foreground": "color.action.primary.border",
+    "background": "color.surface.sunken",
+    "color": "--primary-border",
+    "on": "--muted",
+    "min": 3,
+    "ratio": {
+      "light-standard": 6.5,
+      "dark-standard": 3.14,
+      "light-more": 6.5,
+      "dark-more": 3.14
+    }
+  },
+  {
+    "foreground": "color.action.primary.border",
+    "background": "color.surface.selected",
+    "color": "--primary-border",
+    "on": "--selected",
+    "min": 3,
+    "ratio": {
+      "light-standard": 6.37,
+      "dark-standard": 3.13,
+      "light-more": 6.37,
+      "dark-more": 3.13
+    }
+  },
+  {
+    "foreground": "color.action.primary.fg",
+    "background": "color.action.primary.bg",
+    "color": "--primary-foreground",
+    "on": "--primary",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 7.48,
+      "dark-standard": 7.48,
+      "light-more": 7.48,
+      "dark-more": 7.48
+    }
+  },
+  {
+    "foreground": "color.action.primary.fg-hover",
+    "background": "color.action.primary.bg-hover",
+    "color": "--primary-hover-foreground",
+    "on": "--primary-hover",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 9.78,
+      "dark-standard": 4.73,
+      "light-more": 9.78,
+      "dark-more": 4.73
+    }
+  },
+  {
+    "foreground": "color.action.primary.fg-hover",
+    "background": "color.action.primary.bg-pressed",
+    "color": "--primary-hover-foreground",
+    "on": "--primary-pressed",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 12.23,
+      "dark-standard": 9.78,
+      "light-more": 12.23,
+      "dark-more": 9.78
+    }
+  },
+  {
+    "foreground": "color.action.secondary.fg",
+    "background": "color.action.secondary.bg",
+    "color": "--secondary-foreground",
+    "on": "--secondary",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 17.57,
+      "dark-standard": 16.68,
+      "light-more": 17.57,
+      "dark-more": 16.68
+    }
+  },
+  {
+    "foreground": "color.action.secondary.fg-hover",
+    "background": "color.action.secondary.bg-hover",
+    "color": "--secondary-hover-foreground",
+    "on": "--secondary-hover",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 15.28,
+      "dark-standard": 14.13,
+      "light-more": 15.28,
+      "dark-more": 14.13
+    }
+  },
+  {
+    "foreground": "color.action.secondary.fg-hover",
+    "background": "color.action.secondary.bg-pressed",
+    "color": "--secondary-hover-foreground",
+    "on": "--secondary-pressed",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 13.24,
+      "dark-standard": 10.34,
+      "light-more": 13.24,
+      "dark-more": 10.34
+    }
+  },
+  {
+    "foreground": "color.border.control",
+    "background": "color.surface.page",
+    "color": "--input",
+    "on": "--background",
+    "min": 3,
+    "ratio": {
+      "light-standard": 4.96,
+      "dark-standard": 7.22,
+      "light-more": 19.31,
+      "dark-more": 18.33
+    }
+  },
+  {
+    "foreground": "color.border.control",
+    "background": "color.surface.raised",
+    "color": "--input",
+    "on": "--card",
+    "min": 3,
+    "ratio": {
+      "light-standard": 4.96,
+      "dark-standard": 6.57,
+      "light-more": 19.31,
+      "dark-more": 16.68
+    }
+  },
+  {
+    "foreground": "color.border.control",
+    "background": "color.surface.field",
+    "color": "--input",
+    "on": "--field",
+    "min": 3,
+    "ratio": {
+      "light-standard": 4.96,
+      "dark-standard": 6.57,
+      "light-more": 19.31,
+      "dark-more": 16.68
+    }
+  },
+  {
+    "foreground": "color.border.strong",
+    "background": "color.surface.page",
+    "color": "--border-strong",
+    "on": "--background",
+    "min": 3,
+    "ratio": {
+      "light-standard": 4.96,
+      "dark-standard": 7.22,
+      "light-more": 19.31,
+      "dark-more": 18.33
+    }
+  },
+  {
+    "foreground": "color.border.strong",
+    "background": "color.surface.raised",
+    "color": "--border-strong",
+    "on": "--card",
+    "min": 3,
+    "ratio": {
+      "light-standard": 4.96,
+      "dark-standard": 6.57,
+      "light-more": 19.31,
+      "dark-more": 16.68
+    }
+  },
+  {
+    "foreground": "color.border.strong",
+    "background": "color.surface.overlay",
+    "color": "--border-strong",
+    "on": "--popover",
+    "min": 3,
+    "ratio": {
+      "light-standard": 4.96,
+      "dark-standard": 6.57,
+      "light-more": 19.31,
+      "dark-more": 16.68
+    }
+  },
+  {
+    "foreground": "color.chart.axis",
+    "background": "color.surface.page",
+    "color": "--chart-axis",
+    "on": "--background",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 7.61,
+      "dark-standard": 12.01,
+      "light-more": 7.61,
+      "dark-more": 12.01
+    }
+  },
+  {
+    "foreground": "color.chart.axis",
+    "background": "color.surface.raised",
+    "color": "--chart-axis",
+    "on": "--card",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 7.61,
+      "dark-standard": 10.93,
+      "light-more": 7.61,
+      "dark-more": 10.93
+    }
+  },
+  {
+    "foreground": "color.focus.ring",
+    "background": "color.surface.page",
+    "color": "--ring",
+    "on": "--background",
+    "min": 3,
+    "ratio": {
+      "light-standard": 7.48,
+      "dark-standard": 10.64,
+      "light-more": 7.48,
+      "dark-more": 10.64
+    }
+  },
+  {
+    "foreground": "color.focus.ring",
+    "background": "color.surface.raised",
+    "color": "--ring",
+    "on": "--card",
+    "min": 3,
+    "ratio": {
+      "light-standard": 7.48,
+      "dark-standard": 9.68,
+      "light-more": 7.48,
+      "dark-more": 9.68
+    }
+  },
+  {
+    "foreground": "color.focus.ring",
+    "background": "color.surface.sunken",
+    "color": "--ring",
+    "on": "--muted",
+    "min": 3,
+    "ratio": {
+      "light-standard": 6.5,
+      "dark-standard": 8.2,
+      "light-more": 6.5,
+      "dark-more": 8.2
+    }
+  },
+  {
+    "foreground": "color.focus.ring",
+    "background": "color.surface.overlay",
+    "color": "--ring",
+    "on": "--popover",
+    "min": 3,
+    "ratio": {
+      "light-standard": 7.48,
+      "dark-standard": 9.68,
+      "light-more": 7.48,
+      "dark-more": 9.68
+    }
+  },
+  {
+    "foreground": "color.focus.ring",
+    "background": "color.action.ghost.bg-hover",
+    "color": "--ring",
+    "on": "--accent",
+    "min": 3,
+    "ratio": {
+      "light-standard": 6.5,
+      "dark-standard": 8.2,
+      "light-more": 6.5,
+      "dark-more": 8.2
+    }
+  },
+  {
+    "foreground": "color.focus.ring",
+    "background": "color.status.danger.bg",
+    "color": "--ring",
+    "on": "--danger-subtle",
+    "min": 3,
+    "ratio": {
+      "light-standard": 6.84,
+      "dark-standard": 8.86,
+      "light-more": 6.84,
+      "dark-more": 8.86
+    }
+  },
+  {
+    "foreground": "color.focus.ring",
+    "background": "color.surface.selected",
+    "color": "--ring",
+    "on": "--selected",
+    "min": 3,
+    "ratio": {
+      "light-standard": 6.37,
+      "dark-standard": 8.18,
+      "light-more": 6.37,
+      "dark-more": 8.18
+    }
+  },
+  {
+    "foreground": "color.marker",
+    "background": "color.surface.page",
+    "color": "--marker",
+    "on": "--background",
+    "min": 3,
+    "ratio": {
+      "light-standard": 7.48,
+      "dark-standard": 7.1,
+      "light-more": 7.48,
+      "dark-more": 7.1
+    }
+  },
+  {
+    "foreground": "color.marker",
+    "background": "color.surface.raised",
+    "color": "--marker",
+    "on": "--card",
+    "min": 3,
+    "ratio": {
+      "light-standard": 7.48,
+      "dark-standard": 6.46,
+      "light-more": 7.48,
+      "dark-more": 6.46
+    }
+  },
+  {
+    "foreground": "color.marker",
+    "background": "color.surface.sunken",
+    "color": "--marker",
+    "on": "--muted",
+    "min": 3,
+    "ratio": {
+      "light-standard": 6.5,
+      "dark-standard": 5.47,
+      "light-more": 6.5,
+      "dark-more": 5.47
+    }
+  },
+  {
+    "foreground": "color.marker",
+    "background": "color.surface.overlay",
+    "color": "--marker",
+    "on": "--popover",
+    "min": 3,
+    "ratio": {
+      "light-standard": 7.48,
+      "dark-standard": 6.46,
+      "light-more": 7.48,
+      "dark-more": 6.46
+    }
+  },
+  {
+    "foreground": "color.marker",
+    "background": "color.surface.selected",
+    "color": "--marker",
+    "on": "--selected",
+    "min": 3,
+    "ratio": {
+      "light-standard": 6.37,
+      "dark-standard": 5.45,
+      "light-more": 6.37,
+      "dark-more": 5.45
+    }
+  },
+  {
+    "foreground": "color.marker",
+    "background": "color.sidebar.bg",
+    "color": "--marker",
+    "on": "--sidebar",
+    "min": 3,
+    "ratio": {
+      "light-standard": 7.1,
+      "dark-standard": 6.46,
+      "light-more": 7.1,
+      "dark-more": 6.46
+    }
+  },
+  {
+    "foreground": "color.marker",
+    "background": "color.sidebar.accent",
+    "color": "--marker",
+    "on": "--sidebar-accent",
+    "min": 3,
+    "ratio": {
+      "light-standard": 5.64,
+      "dark-standard": 5.47,
+      "light-more": 5.64,
+      "dark-more": 5.47
+    }
+  },
+  {
+    "foreground": "color.selection.fg",
+    "background": "color.selection.bg",
+    "color": "--selection-foreground",
+    "on": "--selection",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 13.86,
+      "dark-standard": 11.61,
+      "light-more": 13.86,
+      "dark-more": 11.61
+    }
+  },
+  {
+    "foreground": "color.sidebar.accent-fg",
+    "background": "color.sidebar.accent",
+    "color": "--sidebar-accent-foreground",
+    "on": "--sidebar-accent",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 14.55,
+      "dark-standard": 14.13,
+      "light-more": 14.55,
+      "dark-more": 14.13
+    }
+  },
+  {
+    "foreground": "color.sidebar.fg",
+    "background": "color.sidebar.bg",
+    "color": "--sidebar-foreground",
+    "on": "--sidebar",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 18.33,
+      "dark-standard": 16.68,
+      "light-more": 18.33,
+      "dark-more": 16.68
+    }
+  },
+  {
+    "foreground": "color.sidebar.primary-fg",
+    "background": "color.sidebar.primary",
+    "color": "--sidebar-primary-foreground",
+    "on": "--sidebar-primary",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 7.48,
+      "dark-standard": 7.48,
+      "light-more": 7.48,
+      "dark-more": 7.48
+    }
+  },
+  {
+    "foreground": "color.sidebar.ring",
+    "background": "color.sidebar.bg",
+    "color": "--sidebar-ring",
+    "on": "--sidebar",
+    "min": 3,
+    "ratio": {
+      "light-standard": 7.1,
+      "dark-standard": 9.68,
+      "light-more": 7.1,
+      "dark-more": 9.68
+    }
+  },
+  {
+    "foreground": "color.status.danger.fg",
+    "background": "color.status.danger.bg",
+    "color": "--danger-subtle-foreground",
+    "on": "--danger-subtle",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 9.14,
+      "dark-standard": 10.65,
+      "light-more": 9.14,
+      "dark-more": 10.65
+    }
+  },
+  {
+    "foreground": "color.status.danger.fg",
+    "background": "color.surface.page",
+    "color": "--danger-subtle-foreground",
+    "on": "--background",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 9.99,
+      "dark-standard": 12.78,
+      "light-more": 9.99,
+      "dark-more": 12.78
+    }
+  },
+  {
+    "foreground": "color.status.danger.fg",
+    "background": "color.surface.raised",
+    "color": "--danger-subtle-foreground",
+    "on": "--card",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 9.99,
+      "dark-standard": 11.63,
+      "light-more": 9.99,
+      "dark-more": 11.63
+    }
+  },
+  {
+    "foreground": "color.status.danger.fg",
+    "background": "color.surface.overlay",
+    "color": "--danger-subtle-foreground",
+    "on": "--popover",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 9.99,
+      "dark-standard": 11.63,
+      "light-more": 9.99,
+      "dark-more": 11.63
+    }
+  },
+  {
+    "foreground": "color.status.danger.on-solid",
+    "background": "color.status.danger.solid",
+    "color": "--danger-foreground",
+    "on": "--danger",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 7.84,
+      "dark-standard": 6.92,
+      "light-more": 7.84,
+      "dark-more": 6.92
+    }
+  },
+  {
+    "foreground": "color.status.danger.solid",
+    "background": "color.surface.page",
+    "color": "--danger",
+    "on": "--background",
+    "min": 3,
+    "ratio": {
+      "light-standard": 7.84,
+      "dark-standard": 6.92,
+      "light-more": 7.84,
+      "dark-more": 6.92
+    }
+  },
+  {
+    "foreground": "color.status.danger.solid",
+    "background": "color.surface.raised",
+    "color": "--danger",
+    "on": "--card",
+    "min": 3,
+    "ratio": {
+      "light-standard": 7.84,
+      "dark-standard": 6.3,
+      "light-more": 7.84,
+      "dark-more": 6.3
+    }
+  },
+  {
+    "foreground": "color.status.info.fg",
+    "background": "color.status.info.bg",
+    "color": "--info-subtle-foreground",
+    "on": "--info-subtle",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 8.44,
+      "dark-standard": 11.15,
+      "light-more": 8.44,
+      "dark-more": 11.15
+    }
+  },
+  {
+    "foreground": "color.status.info.fg",
+    "background": "color.surface.page",
+    "color": "--info-subtle-foreground",
+    "on": "--background",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 9.06,
+      "dark-standard": 13.94,
+      "light-more": 9.06,
+      "dark-more": 13.94
+    }
+  },
+  {
+    "foreground": "color.status.info.fg",
+    "background": "color.surface.raised",
+    "color": "--info-subtle-foreground",
+    "on": "--card",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 9.06,
+      "dark-standard": 12.68,
+      "light-more": 9.06,
+      "dark-more": 12.68
+    }
+  },
+  {
+    "foreground": "color.status.info.fg",
+    "background": "color.surface.overlay",
+    "color": "--info-subtle-foreground",
+    "on": "--popover",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 9.06,
+      "dark-standard": 12.68,
+      "light-more": 9.06,
+      "dark-more": 12.68
+    }
+  },
+  {
+    "foreground": "color.status.info.on-solid",
+    "background": "color.status.info.solid",
+    "color": "--info-foreground",
+    "on": "--info",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 6.99,
+      "dark-standard": 7.87,
+      "light-more": 6.99,
+      "dark-more": 7.87
+    }
+  },
+  {
+    "foreground": "color.status.success.fg",
+    "background": "color.status.success.bg",
+    "color": "--success-subtle-foreground",
+    "on": "--success-subtle",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 8.08,
+      "dark-standard": 11.14,
+      "light-more": 8.08,
+      "dark-more": 11.14
+    }
+  },
+  {
+    "foreground": "color.status.success.fg",
+    "background": "color.surface.page",
+    "color": "--success-subtle-foreground",
+    "on": "--background",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 8.64,
+      "dark-standard": 14.22,
+      "light-more": 8.64,
+      "dark-more": 14.22
+    }
+  },
+  {
+    "foreground": "color.status.success.fg",
+    "background": "color.surface.raised",
+    "color": "--success-subtle-foreground",
+    "on": "--card",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 8.64,
+      "dark-standard": 12.94,
+      "light-more": 8.64,
+      "dark-more": 12.94
+    }
+  },
+  {
+    "foreground": "color.status.success.fg",
+    "background": "color.surface.overlay",
+    "color": "--success-subtle-foreground",
+    "on": "--popover",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 8.64,
+      "dark-standard": 12.94,
+      "light-more": 8.64,
+      "dark-more": 12.94
+    }
+  },
+  {
+    "foreground": "color.status.success.on-solid",
+    "background": "color.status.success.solid",
+    "color": "--success-foreground",
+    "on": "--success",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 6.61,
+      "dark-standard": 8.24,
+      "light-more": 6.61,
+      "dark-more": 8.24
+    }
+  },
+  {
+    "foreground": "color.status.warning.fg",
+    "background": "color.status.warning.bg",
+    "color": "--warning-subtle-foreground",
+    "on": "--warning-subtle",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 8.68,
+      "dark-standard": 11.18,
+      "light-more": 8.68,
+      "dark-more": 11.18
+    }
+  },
+  {
+    "foreground": "color.status.warning.fg",
+    "background": "color.surface.page",
+    "color": "--warning-subtle-foreground",
+    "on": "--background",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 9.34,
+      "dark-standard": 13.8,
+      "light-more": 9.34,
+      "dark-more": 13.8
+    }
+  },
+  {
+    "foreground": "color.status.warning.fg",
+    "background": "color.surface.raised",
+    "color": "--warning-subtle-foreground",
+    "on": "--card",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 9.34,
+      "dark-standard": 12.56,
+      "light-more": 9.34,
+      "dark-more": 12.56
+    }
+  },
+  {
+    "foreground": "color.status.warning.fg",
+    "background": "color.surface.overlay",
+    "color": "--warning-subtle-foreground",
+    "on": "--popover",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 9.34,
+      "dark-standard": 12.56,
+      "light-more": 9.34,
+      "dark-more": 12.56
+    }
+  },
+  {
+    "foreground": "color.status.warning.on-solid",
+    "background": "color.status.warning.solid",
+    "color": "--warning-foreground",
+    "on": "--warning",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 7.24,
+      "dark-standard": 7.63,
+      "light-more": 7.24,
+      "dark-more": 7.63
+    }
+  },
+  {
+    "foreground": "color.text.default",
+    "background": "color.surface.page",
+    "color": "--foreground",
+    "on": "--background",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 19.31,
+      "dark-standard": 18.33,
+      "light-more": 19.31,
+      "dark-more": 18.33
+    }
+  },
+  {
+    "foreground": "color.text.default",
+    "background": "color.surface.field",
+    "color": "--foreground",
+    "on": "--field",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 19.31,
+      "dark-standard": 16.68,
+      "light-more": 19.31,
+      "dark-more": 16.68
+    }
+  },
+  {
+    "foreground": "color.text.default",
+    "background": "color.surface.raised",
+    "color": "--foreground",
+    "on": "--card",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 19.31,
+      "dark-standard": 16.68,
+      "light-more": 19.31,
+      "dark-more": 16.68
+    }
+  },
+  {
+    "foreground": "color.text.default",
+    "background": "color.surface.sunken",
+    "color": "--foreground",
+    "on": "--muted",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 16.79,
+      "dark-standard": 14.13,
+      "light-more": 16.79,
+      "dark-more": 14.13
+    }
+  },
+  {
+    "foreground": "color.text.link",
+    "background": "color.surface.page",
+    "color": "--link",
+    "on": "--background",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 7.48,
+      "dark-standard": 10.64,
+      "light-more": 19.31,
+      "dark-more": 18.33
+    }
+  },
+  {
+    "foreground": "color.text.link",
+    "background": "color.surface.raised",
+    "color": "--link",
+    "on": "--card",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 7.48,
+      "dark-standard": 9.68,
+      "light-more": 19.31,
+      "dark-more": 16.68
+    }
+  },
+  {
+    "foreground": "color.text.link",
+    "background": "color.surface.overlay",
+    "color": "--link",
+    "on": "--popover",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 7.48,
+      "dark-standard": 9.68,
+      "light-more": 19.31,
+      "dark-more": 16.68
+    }
+  },
+  {
+    "foreground": "color.text.link",
+    "background": "color.surface.sunken",
+    "color": "--link",
+    "on": "--muted",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 6.5,
+      "dark-standard": 8.2,
+      "light-more": 16.79,
+      "dark-more": 14.13
+    }
+  },
+  {
+    "foreground": "color.text.link",
+    "background": "color.surface.selected",
+    "color": "--link",
+    "on": "--selected",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 6.37,
+      "dark-standard": 8.18,
+      "light-more": 16.43,
+      "dark-more": 14.09
+    }
+  },
+  {
+    "foreground": "color.text.link-visited",
+    "background": "color.surface.page",
+    "color": "--link-visited",
+    "on": "--background",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 7.67,
+      "dark-standard": 10.59,
+      "light-more": 7.67,
+      "dark-more": 10.59
+    }
+  },
+  {
+    "foreground": "color.text.link-visited",
+    "background": "color.surface.raised",
+    "color": "--link-visited",
+    "on": "--card",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 7.67,
+      "dark-standard": 9.64,
+      "light-more": 7.67,
+      "dark-more": 9.64
+    }
+  },
+  {
+    "foreground": "color.text.link-visited",
+    "background": "color.surface.overlay",
+    "color": "--link-visited",
+    "on": "--popover",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 7.67,
+      "dark-standard": 9.64,
+      "light-more": 7.67,
+      "dark-more": 9.64
+    }
+  },
+  {
+    "foreground": "color.text.link-visited",
+    "background": "color.surface.sunken",
+    "color": "--link-visited",
+    "on": "--muted",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 6.67,
+      "dark-standard": 8.16,
+      "light-more": 6.67,
+      "dark-more": 8.16
+    }
+  },
+  {
+    "foreground": "color.text.link-visited",
+    "background": "color.surface.selected",
+    "color": "--link-visited",
+    "on": "--selected",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 6.53,
+      "dark-standard": 8.14,
+      "light-more": 6.53,
+      "dark-more": 8.14
+    }
+  },
+  {
+    "foreground": "color.text.muted",
+    "background": "color.surface.page",
+    "color": "--muted-foreground",
+    "on": "--background",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 7.61,
+      "dark-standard": 12.01,
+      "light-more": 19.31,
+      "dark-more": 18.33
+    }
+  },
+  {
+    "foreground": "color.text.muted",
+    "background": "color.surface.sunken",
+    "color": "--muted-foreground",
+    "on": "--muted",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 6.62,
+      "dark-standard": 9.26,
+      "light-more": 16.79,
+      "dark-more": 14.13
+    }
+  },
+  {
+    "foreground": "color.text.muted",
+    "background": "color.surface.raised",
+    "color": "--muted-foreground",
+    "on": "--card",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 7.61,
+      "dark-standard": 10.93,
+      "light-more": 19.31,
+      "dark-more": 16.68
+    }
+  },
+  {
+    "foreground": "color.text.muted",
+    "background": "color.surface.field",
+    "color": "--muted-foreground",
+    "on": "--field",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 7.61,
+      "dark-standard": 10.93,
+      "light-more": 19.31,
+      "dark-more": 16.68
+    }
+  },
+  {
+    "foreground": "color.text.muted",
+    "background": "color.surface.overlay",
+    "color": "--muted-foreground",
+    "on": "--popover",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 7.61,
+      "dark-standard": 10.93,
+      "light-more": 19.31,
+      "dark-more": 16.68
+    }
+  },
+  {
+    "foreground": "color.text.muted",
+    "background": "color.sidebar.bg",
+    "color": "--muted-foreground",
+    "on": "--sidebar",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 7.23,
+      "dark-standard": 10.93,
+      "light-more": 18.33,
+      "dark-more": 16.68
+    }
+  },
+  {
+    "foreground": "color.text.on-inverse",
+    "background": "color.surface.inverse",
+    "color": "--inverse-foreground",
+    "on": "--inverse",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 16.68,
+      "dark-standard": 16.79,
+      "light-more": 16.68,
+      "dark-more": 16.79
+    }
+  },
+  {
+    "foreground": "color.text.on-overlay",
+    "background": "color.surface.overlay",
+    "color": "--popover-foreground",
+    "on": "--popover",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 19.31,
+      "dark-standard": 16.68,
+      "light-more": 19.31,
+      "dark-more": 16.68
+    }
+  },
+  {
+    "foreground": "color.text.on-raised",
+    "background": "color.surface.raised",
+    "color": "--card-foreground",
+    "on": "--card",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 19.31,
+      "dark-standard": 16.68,
+      "light-more": 19.31,
+      "dark-more": 16.68
+    }
+  },
+  {
+    "foreground": "color.text.on-raised",
+    "background": "color.surface.sunken",
+    "color": "--card-foreground",
+    "on": "--muted",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 16.79,
+      "dark-standard": 14.13,
+      "light-more": 16.79,
+      "dark-more": 14.13
+    }
+  },
+  {
+    "foreground": "color.text.on-selected",
+    "background": "color.surface.selected",
+    "color": "--selected-foreground",
+    "on": "--selected",
+    "min": 4.5,
+    "ratio": {
+      "light-standard": 12.63,
+      "dark-standard": 12.63,
+      "light-more": 12.63,
+      "dark-more": 12.63
+    }
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "size": {
+    "$type": "dimension",
+    "control": {
+      "sm": { "$value": { "value": 1.75, "unit": "rem" } },
+      "md": { "$value": { "value": 2.25, "unit": "rem" }, "$description": "Buttons, inputs and selects." },
+      "lg": { "$value": { "value": 2.5, "unit": "rem" } }
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "inset": {
+      "sm": { "$value": { "value": 0.5, "unit": "rem" }, "$description": "Padding inside small controls." },
+      "md": { "$value": { "value": 0.75, "unit": "rem" }, "$description": "Padding inside controls." },
+      "lg": { "$value": { "value": 1, "unit": "rem" } },
+      "card": { "$value": { "value": 1, "unit": "rem" }, "$description": "Padding inside cards and dialogs." },
+      "cell": { "$value": { "value": 0.5, "unit": "rem" }, "$description": "Padding inside table cells." }
+    },
+    "stack": {
+      "sm": { "$value": { "value": 0.25, "unit": "rem" }, "$description": "Between a label and its field." },
+      "md": { "$value": { "value": 0.75, "unit": "rem" }, "$description": "Between fields." },
+      "lg": { "$value": { "value": 1.5, "unit": "rem" }, "$description": "Between groups." }
+    }
+  }
+}

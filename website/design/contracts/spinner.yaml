@@ -1,0 +1,41 @@
+contract: 1
+name: spinner
+summary: Shows that something is happening, for a short wait without a known end. A button has one of its own. Use progress when the end is known, and a skeleton while a page loads.
+category: feedback
+
+parts:
+  root: { required: true }
+  icon: { required: true }
+  label: { required: true, note: "Next to the icon, or for screen readers only." }
+
+props:
+  size: { values: [sm, md, lg], default: md }
+  label: { type: text, default: Loading, description: What is being waited for. Translate it. }
+
+states: [rest]
+
+tokens:
+  root:
+    gap: space.inline.sm
+  icon:
+    color: color.text.muted
+    icon-size: "size.icon.{size}"
+  label:
+    color: color.text.muted
+    text: "type.label.{size}"
+
+accessibility:
+  role: status
+  name: { required: true, from: label }
+  contrast:
+    - { part: label, on: color.surface.page, min: 4.5 }
+    - { part: icon, on: color.surface.page, min: 3 }
+  loading: The icon turns. With reduced motion it stands still, so show the words too when the wait can be long.
+
+guidance:
+  do:
+    - Say what is being waited for, such as "Checking tickets".
+    - Wait a moment before showing it, so quick answers do not flicker.
+  avoid:
+    - Several spinners at once. Use one for the whole area.
+    - A spinner for a wait of more than about ten seconds. Say how far along it is.

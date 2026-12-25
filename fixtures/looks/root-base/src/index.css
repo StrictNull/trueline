@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+:root {
+  --base: #fffaf3;
+  --surface: #fffaf3;
+  --overlay: #f2e9e1;
+  --text: #575279;
+  --love: #b4637a;
+}
+
+body { background: var(--base); color: var(--text); }

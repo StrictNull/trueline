@@ -1,0 +1,6 @@
+[
+  {"name": "light"},
+  {"name": "os dark", "media": {"prefers-color-scheme": "dark"}},
+  {"name": "with next/font", "body": "style='--font-geist-sans: Geist; --font-geist-mono: GeistMono'"},
+  {"name": "class=light os dark", "html": "class='light'", "media": {"prefers-color-scheme": "dark"}}
+]

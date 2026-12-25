@@ -1,0 +1,101 @@
+contract: 1
+name: table
+summary: Rows and columns to compare and look things up in, such as orders. Use cards when each thing has its own shape.
+category: display
+
+parts:
+  root: { required: true, note: Scrolls sideways when the table is wider than its place. }
+  caption: { required: true, note: Names the table. May be hidden from sight below a heading that says the same. }
+  header: { required: true }
+  head: { required: true, note: The name of a column. }
+  sort: { required: false, note: Turns the name of the column into a button that sorts by it. }
+  sort-icon: { required: false }
+  row: { required: true }
+  marker: { required: false, shown-when: selected, note: A line at the start of a chosen row. }
+  cell: { required: true }
+  footer: { required: false, note: Totals. }
+  scrollbar: { required: false, note: Always shown when there is more to see at the side. }
+
+props:
+  caption: { type: text, required: true }
+  caption-hidden: { type: boolean, default: false, description: Hides the caption from sight and still names the table. }
+  numeric: { type: boolean, default: false, description: "For a column and its cells. Ends at the same edge, with figures of equal width." }
+  sort: { type: text, default: "", description: "For a column: ascending, descending or none. Left out when the column cannot be sorted." }
+  selected: { type: boolean, default: false, description: For a row that is chosen or open. }
+
+states: [rest, hover, focus, pressed, selected]
+
+tokens:
+  root:
+    focus-ring: color.focus.ring
+    radius: radius.sm
+  caption:
+    color: color.text.default
+    text: type.heading.sm
+    padding: space.stack.sm
+  header:
+    background: color.action.ghost.bg
+    border: color.border.default
+    border-width: border.width.thin
+  head:
+    color: color.text.muted
+    text: type.label.sm
+    height: size.control.md
+    padding: space.inset.cell
+  sort:
+    background: { hover: color.action.ghost.bg-hover, pressed: color.action.ghost.bg-pressed }
+    color: { rest: color.text.muted, hover: color.action.ghost.fg-hover, pressed: color.action.ghost.fg-hover, selected: color.text.default }
+    min-height: size.control.sm
+    radius: radius.control
+    transition: motion.transition.control
+    focus-ring: color.focus.ring
+  sort-icon:
+    icon-size: size.icon.sm
+  row:
+    background: { hover: color.surface.sunken, selected: color.surface.selected }
+    border: color.border.default
+    border-width: border.width.thin
+    transition: motion.transition.control
+  marker:
+    border: color.marker
+    border-width: border.width.thick
+  cell:
+    color: { rest: color.text.default, selected: color.text.on-selected }
+    text: type.body.sm
+    padding: space.inset.cell
+  footer:
+    text: type.label.md
+    border: color.border.default
+    border-width: border.width.thin
+  scrollbar:
+    background: color.border.strong
+    radius: radius.full
+
+accessibility:
+  role: table
+  name: { required: true, from: caption }
+  keys: { Tab: next, Enter: activate, Space: activate }
+  focus: { visible: true, order: natural, note: "The table itself can be reached only when it scrolls. Then the arrow keys scroll it." }
+  target: { min: size.target.min, touch: size.target.touch }
+  contrast:
+    - { part: head, on: color.surface.page, min: 4.5 }
+    - { part: head, on: color.surface.raised, min: 4.5 }
+    - { part: cell, on: color.surface.page, min: 4.5 }
+    - { part: cell, on: row, min: 4.5, states: [hover, selected] }
+    - { part: sort, on: sort, min: 4.5, states: [hover, pressed] }
+    - { part: marker, on: color.surface.page, min: 3 }
+    - { part: scrollbar, on: color.surface.page, min: 3 }
+    - { part: focus-ring, on: color.surface.page, min: 3 }
+    - { part: focus-ring, on: row, min: 3, states: [hover, selected] }
+  sorting: The sorted column says which way it is sorted.
+  selected: A chosen row has a line as well as a tint. Tell screen readers with a checkbox in the row, or by marking the row as the current one.
+
+guidance:
+  do:
+    - Mark columns with amounts and counts as numeric.
+    - Put what people look for first, in the first column.
+    - Make the name in the first column the link to the details.
+  avoid:
+    - Using a table to place things on the page.
+    - Marking order numbers and phone numbers as numeric. They are names.
+    - Making a whole row react to a press with nothing in it that can have focus.

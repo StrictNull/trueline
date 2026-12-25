@@ -1,0 +1,341 @@
+---
+title: Add it to an app you have
+description: Bring Trueline into an app that already has a theme, without changing how it looks.
+---
+
+`trueline init` moves the colours and sizes your app has into token files, which are named values that code, people and agents share. The names and values stay the same, so the app keeps its look. It needs React and Tailwind, version 4.1 or later. An app on Tailwind 3 works too, and [With Tailwind 3](#with-tailwind-3) says what is different there.
+
+Commit your work first, so you can see and undo every change. Install your packages too. `init` reads the stylesheets that yours import from them, and stops when one is missing. Then try it without writing anything:
+
+```bash
+npx trueline init --dry-run
+npx trueline init
+```
+
+The output is shortened.
+
+```text
+Trueline is set up in shop.
+
+9 variables from your stylesheet moved to design/tokens. Every value is the same as before, in light and dark.
+Trueline finds 6 problems in the app. They are recorded in design/baseline.json, so only new ones count. `npx trueline check` shows the rest.
+
+Made
+  design/  (12 files: tokens, settings, words and room for contracts)
+  .claude/skills/trueline/SKILL.md
+  AGENTS.md
+  DESIGN.md
+
+Changed
+  src/styles.css
+
+Next
+  npm install --save-dev trueline      gives everyone who works here the same version
+  npx trueline add button field input  copies components. `npx trueline add --list` shows them all
+  npx trueline check                   finds what does not follow the design
+  design/tokens/semantic.json          is where you change a colour or a size. Run `npx trueline sync` after it
+```
+
+If you use Prettier or Biome, the list under "Next" also has the command that gives the new files your layout. When you have a script that formats all files, such as `npm run format`, it formats the rest of your code too. Trueline does not mind how its files are laid out, so run it when you like, or not at all. A file that your formatter gave tabs keeps them when Trueline writes it again. When your settings for Biome leave out your stylesheet, because Biome stops at Tailwind's own syntax, the output says how to leave out `design/trueline.css` too. When that is the first file in your app with this syntax, the output names the setting of Biome that allows it.
+
+When git ignores one of the new files, such as everything in `.claude`, the output says so. `git add --force` adds it anyway. If you leave it out, `check` only warns about it, and everyone who wants it runs `npx trueline sync`.
+
+## What it reads and what it changes
+
+| It reads | To find out |
+|---|---|
+| `package.json` | The name of the app, whether it uses React, and which version of Tailwind |
+| The stylesheet that imports Tailwind, and every stylesheet it imports, also from packages | Your variables in each theme |
+| The files behind `@config` and `@plugin`, if your stylesheet has such lines | The names they give to Tailwind. `init` does not run them |
+| `components.json`, if you use shadcn | Where components and helpers go |
+| `tsconfig.json`, and `imports` in `package.json` | Import aliases, such as `@/` and `#/` |
+| Your code, and that of other apps in the repository that import your stylesheet | Which names it uses, and what your colours, fonts, corners and sizes are for |
+| `AGENTS.md`, `CLAUDE.md`, `README.md`, and the comments in your code and your stylesheets | Lines that say where your colours are. They may be out of date now, so the output names them. `init` does not change them |
+
+| It changes | How |
+|---|---|
+| `design` | This new folder has the tokens, and `design/trueline.css`, which is made from them |
+| Your stylesheet | Variables that became tokens are taken out, and one line imports `design/trueline.css`. Your other CSS stays |
+| `src/lib/trueline.ts` | This new file has `cn`, which joins classes and knows the names of your tokens. It needs the packages `clsx` and `tailwind-merge`. Without them you get it with your first component |
+| `src/lib/utils.ts` | The standard `cn` of shadcn becomes a link to the new one, unless that would change how something looks. A `cn` of your own is left alone. If it uses `tailwind-merge`, you get a message about it |
+| `AGENTS.md` | A marked section is added at the end |
+| `DESIGN.md` and `.claude/skills/trueline/SKILL.md` | New files that tell agents about your design. They are made from the tokens |
+| `CLAUDE.md` | If you have one that does not mention `AGENTS.md`, it gets a line that includes it. If only a folder above in the same repository has one, the app gets its own. You can take the line out, and no command puts it back |
+
+Your components are not changed. `trueline add` does not replace them either: if you have a `button.tsx`, it tells you and leaves it. A component of yours without a contract gives the warning `contract-missing`. See [Contracts](/docs/contracts) for how to write one.
+
+A theme of your own, such as `.theme-blue`, comes along with light and dark when it changes the colour of the page or a colour that has a name of shadcn, such as `--primary`. It gets a file in `design/tokens/modes`. Any other one stays in your stylesheet, and the new names follow it, as the next section says.
+
+## What stays in your stylesheet
+
+Some values have no form that a token can have, such as `65ch` or a gradient. Those variables stay where they are and keep working. The output names them:
+
+```text
+2 variables stay in your stylesheet: --hero, --line-length. Tokens cannot say exactly the same.
+```
+
+A font from `next/font` stays too, because its variable only exists while the app runs. The token gets the name of the font, so that `DESIGN.md` and other platforms know it.
+
+Trueline has a token for some of what stays, such as `--font-sans`. `keep` in `design/trueline.json` lists those, and the generated stylesheet leaves them out, so your line is the only one. If you change such a line, change the token too. [`token-override`](/docs/rules#token-override) warns when the two differ.
+
+The line `@custom-variant dark` is in that list too when your stylesheet has it or your code uses `dark:`, so `dark:` keeps its meaning. It has no token.
+
+Something else can load the file with your variables without your main stylesheet: Storybook, a CSS module with `@reference`, a page of its own or another app in the repository. The variables are tokens then, and they also stay in that file. In your app the tokens win. `init` names the file and what loads it.
+
+Your stylesheet can also give a part of a page other colours, such as `.festival { --ink: #2255ff; }`. That stays, and the new names that point at `--ink` follow it there. `parts`, under `targets` in `design/trueline.json`, lists such selectors with those names, and the output of `init` names them. When you write another one later, add it there and run `npx trueline sync`:
+
+```json
+"parts": { ".festival": ["--foreground", "--border"] }
+```
+
+## Names your code uses already
+
+The tokens also have names that your theme did not have, such as `success` and `sticky`. If your code uses such a name, it keeps the meaning it had, and the token gets `ui-` in front:
+
+```text
+Your code uses names that your theme does not set: `text-destructive-foreground` (src/components/ui/button.tsx:15). They do what they did before. The tokens with such a name have `ui-` in front of it, as in `text-ui-destructive-foreground`.
+```
+
+This is a common one. Older shadcn components have `text-destructive-foreground` on red buttons, and many themes have no colour with that name. So the class does nothing, and the text has the colour of the page.
+
+Changing it to `text-ui-destructive-foreground` is often a good idea, because the text on red then gets readable. Do it in a commit of its own, so people can see that something changed.
+
+## What new components take from your code
+
+Some names say what a colour is for, such as `--primary`. A name such as `--color-plum` does not, so `init` also looks at how you use it. It looks for the background of your main button, the colours of lines, supporting text and focus, the fonts of text and headings, the size and weight of titles, the space between letters, the size of normal text, the edge of your pages, and the corners and sizes of buttons and cards. A component that you add later then looks like the ones you have. The output says what it found:
+
+```text
+New components follow what your code does. Correct it in design/tokens/semantic.json where it is wrong:
+  buttons are fully round
+  the main button is --color-plum (as in .btn-primary)
+  lines are --color-line (used 59 times)
+  the page is --color-milk (as in body)
+  headings have --font-display (as in h1)
+  corners of cards are --radius-2xl (used 14 times)
+  buttons are 44px high (as in your own)
+  the edge of a page is 20px (yours is 32px on a wide screen)
+  titles are 36px on pages and 20px on cards (as in your own)
+```
+
+Nothing you have now depends on it. If something is wrong, change it in `design/tokens/semantic.json` and run `npx trueline sync`.
+
+The colour of focus only comes from a rule for `:focus-visible` in your stylesheet. A ring that you write as classes, such as `focus-visible:ring-plum`, is not read. Change `color.focus.ring` yourself if new components need that colour.
+
+| The part in brackets | Means |
+|---|---|
+| as in `.btn-primary` | One rule in your stylesheet decided it |
+| as in body | The style of the page itself decided it |
+| as in your own | Your buttons have this height or corner, or most of your titles or pages have this size |
+| yours is 32px on a wide screen | A token has one value, and new pages get the one for a phone |
+| used 59 times | This is what your code does most. A component counts as often as it is used |
+
+Themes can differ. When your code uses another colour for something in dark mode, new components do too. The output then names `design/tokens/modes/dark.json`, where that value is.
+
+Sometimes your code does not say enough. The output tells you that as well, with what new components get: `no button stands out as the main one, so new ones are #1f2937`. That is the first thing to correct. Lines, supporting text, corners and heights can be open too: `nothing clear was found for lines (now #e5e7eb)`. Then you decide, or leave it as it is.
+
+Your app can also do something in two ways. Trueline has one token for it, so you hear about both:
+
+| It says | Because |
+|---|---|
+| the main button is --primary (on 8 of yours), but 13 of yours are --plum | Your button has two strong colours, and your code does not say which one is for the main action |
+| fields are 48px high, but new ones are like buttons | Buttons and fields share a height and a corner in Trueline |
+| dialogs are 32px round at the corners, but new ones are like menus | Dialogs and menus share a corner in Trueline |
+| dialogs have 24px of space inside, but new ones are like cards | Dialogs and cards share their padding in Trueline |
+| the edge of a page is 24px (as in your own), and your layout gives the pages in it 20px | A page inside that layout needs no edge of its own. The first number is for pages outside it |
+| your main button has --plum, so the token of --primary points at that one now | Both variables had the same colour. When you change the token of `--plum`, new components change along. In your stylesheet each keeps its own value, so code that sets one of them does not change the other |
+| most of your buttons are 32px, the small size | New ones have the usual size, unless you ask for `size="sm"` |
+| your buttons are in capitals, and new ones are not | No text style in Trueline has capitals. Put `uppercase` in your copy of the button if you want them |
+| titles above sections are small capitals of 11px, and new ones are not | The same, for titles |
+| titles have .poster, which also sets the shape of the letters, and new ones do not | A text style has no setting for that. Give new titles the class too |
+| normal text has a weight of 500 (as on the page) | New components have that weight for normal text too, in `font-regular` |
+| text in components is 13px (as on the page) | Most text in components has the style `text-body-sm`, so that one gets the size of your text. `text-body-md` stays at 16px, because a phone zooms in when someone taps a field with smaller text |
+| text in components is 12px (the page has 10px, and that is hard to read) | No text in Trueline is smaller than 12px |
+| titles are --ink, but new ones have the colour of the text | Titles and text share a colour in Trueline |
+| titles are 14px on cards, so that the text under them is not larger (yours are 13px) | A title in a new component is never smaller than the text under it |
+| no clear size was found for titles above sections (yours are 24px to 36px), so new ones have Trueline's own 24px | Your titles of one kind have many sizes. One large title on its own is not clear either, because it can be the top of a landing page |
+| text has Nunito (as on the page, and it is still written out there, so change it in both places) | The font is not in a variable, so the line in your stylesheet stays, and new components have it from the token. The colours of the page can be written out too |
+
+Dialogs, a sidebar, titles, selected text and the edges of fields can have another colour than the token for them. Cards and dialogs can also let the page through. Then the description of the token says so, and `DESIGN.md` too. The shadow of your cards is there as well. A colour that was made from another one says that as well: `Made from the colour of the button, so change both together.`
+
+A comment beside a variable becomes the description of its token. One above a group of variables goes to the first of them, with the names that it stood above.
+
+Your stylesheet can have a rule for `:focus-visible` that draws a ring with `box-shadow`. New components draw theirs with `outline`, so they would show both, and the output names that rule. To keep only yours, set `outline: 2px solid transparent` for `:focus-visible`, outside `@layer`. Windows removes shadows in high contrast mode and shows that outline instead. Two parts keep Trueline's outline. A field in a group, such as a search field with an icon, has it around the whole box. A tab has it inside, because the list of tabs cuts off what lies outside.
+
+A rule for every button, link or field, such as `button { background: none }`, wins from the classes of a component when it stands outside `@layer`. New components would then lose their background, their edge or their focus ring. The output names each of these rules and says what it sets. Move them to `@layer base`, and look at your own pages after that, because your own classes win from them then too.
+
+Your theme may leave gaps, for example the text on a red button. Trueline fills them with a colour that is readable on yours.
+
+The text styles only have weights that your app loads, when `init` can see which ones those are. If you load 400 and 700, a title that would be 600 gets 700.
+
+## Why nothing should look different
+
+Before it writes, `init` works out every variable in every mode, before and after. A mode is a version of the design, such as dark or more contrast. If one value would differ, it tries again and leaves that variable in your stylesheet. It only writes files when every value is the same.
+
+It also reads every word in your code that could be a class. That is how it finds a class that does nothing today and would start to do something.
+
+`init` compares variables and classes, not pictures. Open a few screens yourself before you merge.
+
+## With Tailwind 3
+
+In these apps the theme is in two places. The values are variables in your stylesheet, and `tailwind.config.js` gives each one a class. `init` reads both. It does not run the config.
+
+```text
+9 variables from your stylesheet and 16 names from tailwind.config.js moved to design/tokens. Every value is the same as before, in light and dark.
+1 name stays in tailwind.config.js: maxWidth.text. No token can have such a value.
+```
+
+| It changes | How |
+|---|---|
+| Your stylesheet | The variables are in a part of it, between `trueline:start` and `trueline:end`, where yours were. A colour is still three numbers, so `hsl(var(--primary))` works as before. There is no `design/trueline.css` |
+| `trueline.preset.cjs` | This new file has the class names |
+| `tailwind.config.js` | Names that are tokens now are taken out, and one line adds the preset. The rest of the file stays as it is |
+
+```tsx
+export default {
+  presets: [require("./trueline.preset.cjs")],
+  darkMode: ["class"],
+  // and the rest of what was there
+};
+```
+
+`init` only moves what is written out in the config. A spread such as `...colors`, a call and an imported list stay there. So does a value that no token can have, such as `65ch`, a name that a plugin can change, and a name that other code reads out of the config. A font with Tailwind's own fonts behind it, such as `["Inter", ...fontFamily.sans]`, does move. The output says which names stay and why, but it does not list what comes from a spread, a call or a list:
+
+```text
+3 names stay in tailwind.config.ts: borderRadius.lg, borderRadius.md, borderRadius.sm. `--radius` has another value on a part of the page.
+```
+
+What you put in `theme.extend` later wins from the preset.
+
+A plugin such as daisyUI brings colours of its own, and so can code in the config. `init` cannot see their names without running it. With a plugin, your own names stay where they are too. Every colour that Trueline adds gets `ui-` in front:
+
+```text
+Some classes are for tailwind.config.js and its plugins to decide: `bg-accent`, `bg-accent-foreground`, `bg-accent-pressed` and 82 more. The tokens with such a name have `ui-` in front of it, as in `bg-ui-accent`.
+```
+
+The classes in `AGENTS.md` have those names too, so an agent does not mix the two up.
+
+`cn` fits the version of `tailwind-merge` that you have. When you update that package, run `npx trueline sync`.
+
+Trueline's components need Tailwind 4, so `add`, `new` and `check --render` do not work in such an app. The other commands do.
+
+## When it stops
+
+Nothing is written in any of these cases, so you can fix the cause and run it again.
+
+| It says | What to do |
+|---|---|
+| this app uses Trueline already | Use `npx trueline sync` after a change in `design/tokens`, or `npx trueline restyle` for another design |
+| this app does not use Tailwind | Add Tailwind 4 first |
+| this app has Tailwind 4.0 | Update Tailwind and its plugin |
+| this app does not use React | There are no components for other web frameworks yet. [Other platforms](/docs/export) shows what you can export |
+| there is a design folder here already | Rename your folder. Trueline needs the name `design` |
+| no stylesheet imports Tailwind | Add `@import "tailwindcss";` to the main stylesheet. If that stylesheet is in another package of the repository, run `init` there |
+| no stylesheet of this folder loads Tailwind, but the package in apps/web has one that does | Run `init` in that folder. A folder with its own `package.json` is an app of its own |
+| no stylesheet of this folder loads Tailwind, but the one that this app uses is in ../../packages/ui | Run `init` in that folder. All apps that use its stylesheet share the tokens then, and `check` in the folder of an app knows their names |
+| src/index.scss loads Tailwind, and Trueline works with a .css file | Move the lines that load Tailwind and your variables to a `.css` file, and let the app import that one |
+| src/index.css is a link to ../theme/site.css, which is outside this app | Run `init` in the folder that has the file, or put the file itself in the app |
+| two stylesheets import Tailwind, and the tokens can only go into one | Load Tailwind in one of them only, and let that one import the other, so there is one place for the tokens. If they are two apps, run it in the folder of each |
+| this app puts `tw:` in front of its classes | The components cannot have a prefix yet. You can use `npx trueline check` without `init` |
+| src/index.css line 12 opens or closes something without its other half | A bracket, a quote or a comment has no end. Close it |
+| src/index.css is not saved as UTF-8 | Save the file as UTF-8 in your editor |
+| your stylesheets name files that are not here | Install your packages. If the file is gone for good, take out the line that names it |
+| src/index.css line 2 loads `./theme.css` with `url()` | Tailwind 4 does not read a file behind `url()`. Vite leaves such a line out when it stands below another import, and webpack does not. Write `@import "./theme.css";` when the app needs the file, or take the line out |
+| tailwind.config.ts gives names to Tailwind, and only running it tells what is in `theme.extend` | Move its theme to `@theme` in your stylesheet. The message names the part that `init` cannot read |
+| DESIGN.md exists already | Rename your file. The same goes for `src/lib/trueline.ts` |
+| AGENTS.md is not UTF-8 | Save it as UTF-8, because Trueline adds a section to it. The same goes for `CLAUDE.md` |
+| something would look different | `init` found no way around it. The message lists the names and what would change. You can use `npx trueline check` without `init` |
+
+With Tailwind 3 there are a few more. These are the most common ones. Every message says what to do:
+
+| It says | What to do |
+|---|---|
+| init needs 3.4.1 or later | Update Tailwind with the command in the message |
+| no .css file here has `@tailwind base;` in it | Add it to the main stylesheet. The tokens go into that file. If it is in another package of the repository, run `init` there |
+| there is no tailwind.config.js here | Make one. It can use a config from elsewhere, as in `presets: [require("../../tailwind.config.js")]` |
+| ../admin/tailwind.config.js takes its theme from tailwind.config.js here | That app would not have the variables of the tokens. Give it a config of its own |
+| tailwind.config.js cannot be changed safely | The message says which part is in the way. Write it out in that file, or move it to `theme.extend` |
+| tailwind.config.js has a `prefix` | `init` cannot set up an app with a `prefix` or a `separator` yet. You can use `npx trueline check` without `init`, but it cannot read classes with the prefix or the separator in them |
+| some colours are written as numbers that Trueline does not keep | They are numbers for `rgb()`. Write them for `hsl()`, such as `--primary: 24.6 95% 53.1%`, and change `rgb(var(--primary))` to `hsl(var(--primary))` in the config and in your code |
+| src/theme.css sets `--background`, and src/index.css does not import that file | Import it in the main stylesheet, so `init` can take its values over |
+| src/theme.ts imports tailwind.config.js | The config gets a `require`, and that breaks this import. Read the CSS variables of the theme there instead |
+| Tailwind leaves `.dark` out of the CSS today | No file mentions that class, so your dark colours never show. Add it to `safelist` in the config if you want them, or take them out |
+
+## The first check
+
+```bash
+npx trueline check
+```
+
+A baseline is the list of problems the app had on the first day. `init` writes it to `design/baseline.json`. Problems on the list are reported and do not stop anyone. Everything new blocks. The output is shortened.
+
+```text
+.  (2 files, Tailwind 4, themes: light, dark, contrast-more, contrast-more-dark, migrating)
+  known  src/components/cart.tsx:9:11  control-name  <button>
+        Only contains an icon, so screen readers cannot say what it does. Add `aria-label`. (WCAG 4.1.2 A)
+  0 blocking
+  6 known from before: contrast-text 3, control-name 1, palette-class 1, raw-size 1
+```
+
+Old accessibility problems are shown in full every time. The others are only counted. Commit the baseline with the rest. [Fixing old code](/docs/migration) is about making it shorter.
+
+You can also use the check before `init`. `npx trueline check --write-baseline` records what is there today. `init` writes the list again with everything that is there then, so fix what blocks before you run it.
+
+## Adding more from shadcn
+
+`npx shadcn add` keeps working. It looks for the colours of a component in your main stylesheet, and those are in the tokens now. So when a component comes with colours, such as `--sidebar`, shadcn writes its own defaults into your stylesheet, and they win over yours. Run `npx trueline check` after it. [`token-override`](/docs/rules#token-override) names those lines, and you can delete them.
+
+## Check every change
+
+Add Trueline to the project first, so everyone runs the same version:
+
+```bash
+npm install --save-dev trueline
+```
+
+### Before a commit
+
+`--changed` looks only at files that differ from the last commit, including new ones. Put this in `.git/hooks/pre-commit`, or in the hook tool you use:
+
+```bash
+#!/bin/sh
+npx trueline check --changed
+```
+
+Make the file executable with `chmod +x .git/hooks/pre-commit`. The check reads files as they are on disk, also the parts you have not staged.
+
+### In GitLab
+
+```yaml
+design:
+  image: node:24
+  script:
+    - npm ci
+    - npx trueline check
+```
+
+### In GitHub Actions
+
+```yaml
+name: Design
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npx trueline check
+```
+
+Do not use `--changed` there. A build starts from a clean copy, so nothing differs from the last commit and the check would find nothing.
+
+When the app is in a subfolder, name it: `npx trueline check apps/web`. You can name several.
+
+| Exit code | Meaning |
+|---|---|
+| 0 | Nothing blocks |
+| 1 | Something blocks |
+| 2 | Trueline could not run, and says why |

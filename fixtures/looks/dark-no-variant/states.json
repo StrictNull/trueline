@@ -1,0 +1,6 @@
+[
+  {"name": "light"},
+  {"name": "class=dark", "html": "class=\"dark\""},
+  {"name": "os dark", "media": {"prefers-color-scheme": "dark"}},
+  {"name": "class=dark, os dark", "html": "class=\"dark\"", "media": {"prefers-color-scheme": "dark"}}
+]

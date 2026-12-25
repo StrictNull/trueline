@@ -1,0 +1,47 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/martian-mono/wght.css";
+@import "./trueline.css";
+@import "./code.css";
+
+/* The wide cut of the same file, under its own name so a type token can ask for it. */
+@font-face {
+  font-family: "Archivo Expanded";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 125%;
+  src: url("@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2") format("woff2-variations");
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    accent-color: var(--primary);
+  }
+  .dark {
+    color-scheme: dark;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--selection);
+    color: var(--selection-foreground);
+  }
+}
+
+/* As wide as the page allows. The letters stand on the bottom edge of the page. */
+.footer-name {
+  font-size: min(19.4vw, 18.6rem);
+  letter-spacing: -0.035em;
+  line-height: 0.7;
+}
+.footer-mark {
+  width: 0.42em;
+  height: 0.9em;
+  margin-inline-start: auto;
+}

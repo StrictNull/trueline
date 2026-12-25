@@ -1,0 +1,62 @@
+contract: 1
+name: popover
+summary: A small panel next to the button that opened it, for a quick task or an explanation. Use a menu for a list of actions and a dialog when the rest of the page has to wait.
+category: overlays
+
+parts:
+  root: { required: true }
+  trigger: { required: true, note: Usually a button. Gets focus back when the popover closes. }
+  header: { required: false }
+  title: { required: true }
+  description: { required: false }
+  close: { required: false, note: Closes the popover. Usually a button that also saves. }
+
+props:
+  side: { values: [top, bottom, start, end], default: bottom, description: The side of the trigger it opens on. It moves to another side when there is no room. }
+  align: { values: [start, center, end], default: start, description: The edge of the trigger it lines up with. }
+
+states: [closed, open, focus]
+
+tokens:
+  root:
+    background: color.surface.overlay
+    color: color.text.on-overlay
+    border: color.border.default
+    border-width: border.width.thin
+    radius: radius.overlay
+    shadow: shadow.overlay
+    padding: space.inset.lg
+    gap: space.stack.md
+    layer: layer.dropdown
+    transition: motion.transition.overlay
+    focus-ring: color.focus.ring
+  title:
+    color: color.text.on-overlay
+    text: type.heading.sm
+  description:
+    color: color.text.muted
+    text: type.body.sm
+
+accessibility:
+  role: dialog
+  name: { required: true, from: title }
+  keys: { Escape: close, Tab: next, Shift+Tab: previous }
+  focus:
+    visible: true
+    starts-on: the first control in the content
+    stays-inside: false
+    returns-to: trigger
+  contrast:
+    - { part: title, on: root, min: 4.5 }
+    - { part: description, on: root, min: 4.5 }
+    - { part: focus-ring, on: root, min: 3 }
+    - { part: focus-ring, on: color.surface.page, min: 3 }
+  small-screens: Never wider or higher than the screen. Scrolls inside when the content is long.
+
+guidance:
+  do:
+    - Keep it to one thing, such as one field or one short explanation.
+    - Use it instead of a tooltip when the text matters. It also works on touch screens.
+  avoid:
+    - Long forms. Use a sheet.
+    - Opening it when the pointer passes over something.

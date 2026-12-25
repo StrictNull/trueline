@@ -1,0 +1,6 @@
+[
+  {"name": "light"},
+  {"name": "dark on html", "html": "data-theme=\"dark\""},
+  {"name": "dark on body", "body": "data-theme=\"dark\""},
+  {"name": "script sets the colour", "script": "document.documentElement.style.setProperty('--color-primary', '#be123c')"}
+]

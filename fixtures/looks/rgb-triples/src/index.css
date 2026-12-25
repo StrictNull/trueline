@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@custom-variant dark (&:is(.dark *));
+@theme inline {
+  --color-background: rgb(var(--background));
+  --color-foreground: rgb(var(--foreground));
+  --color-primary: rgb(var(--primary));
+  --color-border: rgb(var(--border));
+}
+@layer base {
+  :root {
+    --background: 255 255 255;
+    --foreground: 24 24 27;
+    --primary: 29 78 216;
+    --border: 228 228 231;
+  }
+  .dark {
+    --background: 9 9 11;
+    --foreground: 250 250 250;
+    --primary: 96 165 250;
+    --border: 39 39 42;
+  }
+}

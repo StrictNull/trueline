@@ -1,0 +1,35 @@
+contract: 1
+name: kbd
+summary: The name of a key on the keyboard, in help text or next to a command. Use one for each key.
+category: display
+
+parts:
+  root: { required: true }
+
+props:
+  label: { type: text, default: "", description: "What a symbol is called, such as Command. Read instead of the symbol." }
+
+states: [rest]
+
+tokens:
+  root:
+    background: color.surface.sunken
+    color: color.text.muted
+    border: color.border.default
+    border-width: border.width.thin
+    radius: radius.sm
+    text: type.caption.md
+
+accessibility:
+  role: none
+  name: { required: false, from: label, note: "A symbol needs a name, because many screen readers skip it." }
+  contrast:
+    - { part: root.color, on: root, min: 4.5 }
+
+guidance:
+  do:
+    - Write the key as it is printed on the keyboard, such as "Esc".
+    - Show the shortcut for the computer people are using.
+  avoid:
+    - Putting several keys in one box.
+    - Using it for code or for text that is not a key.

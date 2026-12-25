@@ -1,0 +1,13 @@
+import { Trash2 } from "lucide-react";
+
+export function Guest({ guest, open, remove }) {
+  return (
+    <div onClick={open} className="flex cursor-pointer gap-4">
+      <img src={guest.photo} className="size-10 rounded-full" />
+      <p>{guest.name}</p>
+      <button onClick={remove}>
+        <Trash2 className="size-4 text-[#e11d48]" />
+      </button>
+    </div>
+  );
+}

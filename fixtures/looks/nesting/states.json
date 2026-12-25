@@ -1,0 +1,6 @@
+[
+  {"name": "light"},
+  {"name": "dark", "html": "class=\"dark\""},
+  {"name": "blue", "body": "class=\"theme-blue\""},
+  {"name": "blue in dark", "html": "class=\"dark\"", "body": "class=\"theme-blue\""}
+]

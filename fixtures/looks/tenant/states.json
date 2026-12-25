@@ -1,0 +1,5 @@
+[
+  {"name": "no tenant"},
+  {"name": "tenant", "html": "style=\"--tenant-color: #be123c\""},
+  {"name": "tenant, dark", "html": "class=\"dark\" style=\"--tenant-color: #be123c\""}
+]

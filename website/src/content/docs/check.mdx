@@ -1,0 +1,298 @@
+---
+title: The check
+description: Find what does not follow the design, see what blocks and what warns, and run it on every change.
+---
+
+The check reads your code and tells you where it leaves the design, or where something is hard to use for people. Run it in the folder of your app:
+
+```bash
+npx trueline check
+```
+
+It works in any app with React and Tailwind, also before you run `npx trueline init`. It changes nothing unless you ask it to. The almost 190 files of this website take about half a second, so you can run it after every change.
+
+## Reading the output
+
+This is a small shop that has not been set up with Trueline. The output is shortened.
+
+```text
+.  (2 files, Tailwind 4, themes: light, dark, not adopted)
+  src/styles.css:16:3  contrast-text  --primary-foreground on --primary (light)
+        Contrast is 2.68:1 and needs 4.5:1. (WCAG 1.4.3 AA)
+        option: Darken the background, #ca4800 oklch(0.573 0.187 47.6) gives 4.52:1
+        option: Use dark text on the current background, #171717 oklch(0.205 0.000 0.0) gives 6.39:1
+  src/components/cart.tsx:5:20  raw-size  w-[37px]
+        `37px` is not on the scale. Use a size token.
+  src/components/cart.tsx:9:11  control-name  <button>
+        Only contains an icon, so screen readers cannot say what it does. Add `aria-label`. (WCAG 4.1.2 A)
+  4 blocking: contrast-text 1, control-name 1, palette-class 1, raw-size 1
+
+Not checked, needs a person: meaningful alt text, focus order, clear labels and errors, screen reader experience, captions.
+```
+
+The first line says what was read. Its last word is the phase of the app: `not adopted`, `migrating` or `enforced`. [Fixing old code](/docs/migration#the-list-of-old-problems) explains them. Then each finding has:
+
+1. The place, as file, line and column.
+2. The name of the rule. [Every rule](/docs/rules) has an example of each.
+3. What was found, and below it what is wrong and how to fix it.
+4. `use:` with a class to write instead, when there is one. "Same result" means nothing changes on the screen. "Suggestion" means you should look.
+5. `option:` with a colour that would pass, when contrast is too low. A person picks one, because it changes how the product looks.
+
+A theme marked "not turned on yet" is in the stylesheet, but nothing in the app shows it. Problems there only warn.
+
+## What blocks and what warns
+
+| Level | Meaning | Exit code |
+|---|---|---|
+| Block | Certain, and has to be fixed | 1 |
+| Warn | Can be right, so somebody should look | 0 |
+
+Warnings are only counted, so that they do not hide what blocks. Add `--warnings` to see them one by one.
+
+## New and existing
+
+An app that was there before Trueline can have hundreds of findings. You do not have to fix them first. Write them down once:
+
+```bash
+npx trueline check --write-baseline
+```
+
+This makes `design/baseline.json`, the baseline: a list of the findings that were there when you started. From then on those are "known from before" and do not block. Anything new does. The list has no line numbers, so code can move. When a file gets one more of the same problem, `check` asks git which line is new, and says so when it cannot be sure.
+
+```text
+  1 blocking: raw-size 1
+  3 known from before: contrast-text 1, control-name 1, palette-class 1
+  1 fixed since the baseline. Run with --write-baseline to lock that in.
+```
+
+The list can only get shorter. Moving code or renaming a file does not make an old finding new. Known accessibility problems stay in the output until they are fixed. [Fixing old code](/docs/migration) shows how to work through the list.
+
+## The options you need first
+
+| Option | What it does |
+|---|---|
+| `--changed` | Only files that differ from the last commit, including new ones. Needs git |
+| `--fix` | Replaces what looks and works the same |
+| `--warnings` | Lists warnings one by one |
+| `--rule raw-size,raw-color` | Only these rules, also those in the baseline |
+| `--render` | Also opens your components in a real browser. See [below](#in-a-real-browser) |
+| `--url <address>` | Also tests a page that is running. A page behind a sign-in needs [a session](#a-page-behind-a-sign-in) |
+| `--json` | Output for tools and agents |
+
+The rest are under [Every command](/docs/commands#check).
+
+### Only a part of your app
+
+Name files or folders to see only what is in them:
+
+```bash
+npx trueline check src/pages/orders.tsx src/components
+```
+
+## Only what you changed
+
+```bash
+npx trueline check --changed
+```
+
+In these files you see everything that blocks, and the warnings on lines that you changed. Warnings on other lines were there before you.
+
+A change in `design/tokens` can break any file. The list then also has what blocks in files that you did not touch. After a change in a stylesheet or in the Tailwind config, it also has classes elsewhere that lost their colour, their contrast or their focus ring. After a change in a contract, its component is checked too, and the pairs of colours that the contract asks for.
+
+### Let Trueline fix it
+
+```bash
+npx trueline check --fix
+```
+
+```text
+  fixed  src/list.tsx:1  p-[1rem] is now p-4
+  fixed  src/list.tsx:1  text-[var(--primary)] is now text-primary
+```
+
+It only changes classes in `className`, `cn()`, `cva()` and the like, and only when the result on the screen is the same. Everything else it leaves to you or your agent. In a project with its own spacing scale, `p-4` could be another size than `1rem`, so there you get a suggestion instead. The same goes for a class that you hand to a component, when that component does not use tailwind-merge: `p-[1rem]` wins from a `p-6` inside it, and `p-4` does not.
+
+When a fix changes the text of a finding that is in the baseline, the baseline is updated with it. A known finding does not become new because `--fix` rewrote it.
+
+## Exceptions
+
+Sometimes a value is right even though a rule says no. Write why, on the line above:
+
+```tsx
+{/* trueline-allow raw-size: matches the printed ticket */}
+<p className="w-[302px]">Ticket</p>
+```
+
+- It covers one line: its own, or the next line with code.
+- It covers the rules you name. Separate several with a comma.
+- Without a reason it does not count, and it blocks as [exception-reason](/docs/rules#exception-reason).
+- It works in code files and in your stylesheets, where the comment is `/* trueline-allow token-override: the ticket printer needs pure black */`. Token files, contracts and generated files have no exceptions.
+- [Design advice](/docs/design-rules#turn-a-rule-off) can be turned off for a whole project, with a reason in `design/trueline.json`.
+- What the browser finds needs [an exception in the page](#exceptions-in-the-page).
+
+List them all with `npx trueline check --exceptions`.
+
+## Run it on every change
+
+Put it in your pipeline, after the packages are installed:
+
+```yaml
+- run: npx trueline check
+```
+
+| Exit code | Meaning |
+|---|---|
+| 0 | Nothing blocks |
+| 1 | Something blocks |
+| 2 | The check could not run, such as with a wrong option or no `package.json` |
+
+## Output for tools and agents
+
+```bash
+npx trueline check --changed --json
+```
+
+One finding looks like this:
+
+```json
+{
+  "rule": "control-name",
+  "level": "block",
+  "status": "new",
+  "file": "src/components/cart.tsx",
+  "line": 9,
+  "column": 11,
+  "found": "<button>",
+  "message": "Only contains an icon, so screen readers cannot say what it does. Add `aria-label`.",
+  "wcag": "4.1.2 A",
+  "fix": { "by": "agent" }
+}
+```
+
+Findings are in `apps[].findings`. Fix those with `"status": "new"`, because they make the check fail. `status` is `existing` when the finding is in the baseline. Warnings have no `status`: the baseline only holds what blocks.
+
+`fix.by` says who can fix it:
+
+| Value | Who | What to do |
+|---|---|---|
+| `trueline` | Trueline | Run `--fix`. `fix.replace` gives the same result |
+| `agent` | An agent or a developer | Read the code and decide. `fix.replace` is a suggestion |
+| `person` | Someone who decides how the product looks | Show the choices in `fix.options` |
+
+## What is checked
+
+- **Code:** `.tsx`, `.jsx`, `.ts` and `.js`. Classes, inline styles, attributes and elements.
+- **Theme:** every pair of colours that belong together, in every theme.
+- **Design:** the files in `design` and those generated from them, once the project is set up.
+
+Left out are tests, stories such as `button.stories.tsx`, settings, type definitions, generated files such as `api.gen.ts`, everything git ignores, `node_modules`, and folders such as `dist` and `public` when they are directly in the folder of the app. A page in `src/routes/vendor` is checked. Further down, only the `.js` and `.css` files in a folder such as `dist` are left out, because programs write those. A folder inside with its own `package.json` is an app of its own. `--discover` checks all of them that have React and Tailwind in their `package.json`. Name the others yourself, as in `npx trueline check packages/ui`.
+
+It reads code and does not run it. A class that comes from a database or a text on a background from another file is not seen. When it cannot look up every class name, for example because of a plugin or a prefix, the summary says so. It also says when you name a path and nothing in it is checked, such as a test. `apps[].unchecked` has the same sentences, or `null` when there are none.
+
+`apps[].unreadable` lists the files that it could not open or understand. A file that is not saved as UTF-8 is checked, and `--fix` leaves it as it is.
+
+## In a real browser
+
+Some things only show when the page is drawn, such as whether focus is visible or a key works. The check can open your app in Chromium and try it. It is slower, so run it before you share your work and not after every change.
+
+### Install the browser
+
+It needs Node.js 22 or newer, two packages and a browser. You do this once:
+
+```bash
+npm install --save-dev playwright axe-core
+npx playwright install chromium
+```
+
+When something is missing, the check stops with exit code 2 and says what to run:
+
+```text
+trueline: the browser tests could not run. The browser is not installed. Run `npx playwright install chromium`.
+```
+
+### Your components
+
+```bash
+npx trueline check --render
+```
+
+This opens every component that has both a contract in `design/contracts` and an example in `design/examples`. It uses the Vite setup of your app, without the plugins that do more than build components, such as one that sets up a database. An app without Vite needs `npm install --save-dev vite @tailwindcss/vite`, only for this.
+
+With `--changed` it opens only the components you changed.
+
+### A page that is running
+
+Start your app, then give the address of a page:
+
+```bash
+npx trueline check --url http://localhost:5173/
+```
+
+Write `--url` more than once for more pages. The check waits until a page is quiet, for ten seconds at most. It does not fill in forms. You can use `--render` and `--url` together. On its own, `--url` also works in an app that is not set up with Trueline.
+
+When the address opens another page, the command stops with code 2 and says which one:
+
+```text
+trueline: the browser tests could not run. http://localhost:5173/orders: http://localhost:5173/sign-in opens instead. To test that page, give its address. For a page behind a sign-in, add a session with --session.
+```
+
+### A dialog on a page
+
+The check sees a page as it is at first. To test a dialog, a menu or a tab, name what opens it:
+
+```bash
+npx trueline check --url http://localhost:5173/orders --click "Refund"
+```
+
+Use the name that people see, or the `aria-label`. Part of it is enough. Write `--click` more than once to go further in. The page behind is tested too, so its problems can come along. A dialog that closes the page off hides many of them, so test the page without `--click` as well.
+
+### A page behind a sign-in
+
+Sign in once in a window that Playwright opens, and close it. Then give the file with the session to the check:
+
+```bash
+npx playwright open --save-storage=session.json http://localhost:5173/
+npx trueline check --url http://localhost:5173/orders --session session.json
+```
+
+The file holds the cookies and the local storage of whoever signed in. Anyone who has it can use that account, so sign in as a test user and keep the file out of git. An app that keeps its sign-in somewhere else in the browser, such as in session storage, does not work this way.
+
+### What was tested, and what was not
+
+```text
+  0 blocking
+  in a browser: 7 opened, 1645 things measured in 14 s
+  1 check skipped. --warnings says which, and why.
+```
+
+- **Skipped** means that the check could not judge something, such as text on a photo, or that no example shows a state.
+- **Not tested** comes before the name of a component that was not opened, and says why. Most often it has no example in `design/examples`. That does not make the command fail, so read this part too. An example that cannot be built, or that stops with an error, does: the finding `render-error` says why. So does an address that does not answer: the command stops with code 2.
+
+[Accessibility](/docs/accessibility#what-only-a-browser-shows) lists every rule, what blocks, and the limits.
+
+### Exceptions in the page
+
+Sometimes the browser finds something that is right as it is. Write the rule and the reason on the element:
+
+```tsx
+<div data-trueline-allow="contrast-text: The preview shows the colours a person chose.">
+  <Preview />
+</div>
+```
+
+It covers that rule for the element and everything inside it. Separate several rules with a comma. The exception is listed as skipped, with your reason, when you add `--warnings`. Without a reason it does not count.
+
+### In an app with a baseline
+
+What the browser finds cannot go into the baseline, so `--write-baseline` does not go together with `--render` or `--url`.
+
+There is one kind of old problem that it does recognise: two colours in your tokens that are too close, and that the baseline knows. Every component with these colours has the problem again. The check then says so once for each pair, and it does not block:
+
+```text
+  in a browser: 24 opened, 5210 things measured in 48 s
+  known from the tokens: color.text.muted on color.surface.sunken, seen in 9 places
+```
+
+Change the colour in the tokens, and all these places are right.
+
+A faint edge of a field, `color.border.control`, is treated in the same way in every app, also without a baseline. In the tokens it only warns, because WCAG asks for 3:1 only when nothing else shows where the field is.

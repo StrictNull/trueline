@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-line: var(--line);
+  --radius-md: var(--radius);
+}
+
+/* The theme replaces these. */
+:root {
+  --primary: #b91c1c;
+  --radius: 2px;
+}
+
+@import "./theme.css";
+@import "./wide.css" screen and (min-width: 1600px);
+
+/* And these replace the theme. */
+:root {
+  --line: #0f766e;
+}
+.dark {
+  --line: #5eead4;
+}

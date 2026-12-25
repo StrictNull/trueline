@@ -1,0 +1,33 @@
+{
+  "version": "2025-10-01",
+  "sets": {
+    "primitive": { "sources": [{ "$ref": "tokens/primitive.json" }] },
+    "semantic": { "sources": [{ "$ref": "tokens/semantic.json" }] }
+  },
+  "modifiers": {
+    "theme": {
+      "contexts": { "light": [], "dark": [{ "$ref": "tokens/modes/dark.json" }] },
+      "default": "light"
+    },
+    "contrast": {
+      "contexts": { "standard": [], "more": [{ "$ref": "tokens/modes/more-contrast.json" }] },
+      "default": "standard"
+    },
+    "density": {
+      "contexts": { "comfortable": [], "compact": [{ "$ref": "tokens/modes/compact.json" }] },
+      "default": "comfortable"
+    },
+    "motion": {
+      "contexts": { "full": [], "reduced": [{ "$ref": "tokens/modes/reduced-motion.json" }] },
+      "default": "full"
+    }
+  },
+  "resolutionOrder": [
+    { "$ref": "#/sets/primitive" },
+    { "$ref": "#/sets/semantic" },
+    { "$ref": "#/modifiers/theme" },
+    { "$ref": "#/modifiers/contrast" },
+    { "$ref": "#/modifiers/density" },
+    { "$ref": "#/modifiers/motion" }
+  ]
+}

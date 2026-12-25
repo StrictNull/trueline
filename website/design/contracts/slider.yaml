@@ -1,0 +1,78 @@
+contract: 1
+name: slider
+summary: Chooses a value, or a range, where the exact number matters less. Use a number field when it has to be exact.
+category: forms
+
+parts:
+  root: { required: true }
+  value: { required: true, note: The chosen value in words or numbers. Shares a line with the label. }
+  control: { required: true, note: The area that can be pressed and dragged. }
+  track: { required: true }
+  range: { required: true, note: The chosen part of the track. }
+  handle: { required: true, note: One for a value and two for a range. }
+
+props:
+  handle-names: { type: text, default: "Minimum, Maximum", description: What each handle sets. Used when there are two. }
+  disabled: { type: boolean, default: false }
+
+states: [rest, focus, disabled]
+
+tokens:
+  root:
+    gap: space.stack.sm
+  value:
+    color: color.text.muted
+    text: type.label.md
+  control:
+    height: size.target.min
+    opacity: { disabled: opacity.disabled }
+  track:
+    background: color.surface.sunken
+    border: color.border.default
+    border-width: border.width.thin
+    radius: radius.full
+  range:
+    background: color.marker
+    radius: radius.full
+  handle:
+    background: color.surface.field
+    border: color.marker
+    border-width: border.width.thick
+    height: size.icon.lg
+    width: size.icon.lg
+    radius: radius.full
+    shadow: shadow.raised
+    transition: motion.transition.control
+    focus-ring: color.focus.ring
+
+accessibility:
+  role: slider
+  name:
+    required: true
+    from: label
+    note: With two handles the label names the pair, and each handle says what it sets.
+  keys:
+    ArrowRight: increase
+    ArrowUp: increase
+    PageUp: increase
+    ArrowLeft: decrease
+    ArrowDown: decrease
+    PageDown: decrease
+    Home: first
+    End: last
+  focus: { visible: true, order: One stop for each handle. }
+  target: { min: size.target.min, touch: size.target.touch }
+  contrast:
+    - { part: value, on: color.surface.page, min: 4.5 }
+    - { part: range, on: color.surface.page, min: 3 }
+    - { part: range, on: track, min: 3 }
+    - { part: handle.border, on: color.surface.page, min: 3 }
+    - { part: focus-ring, on: color.surface.page, min: 3 }
+
+guidance:
+  do:
+    - Show the value with its unit, such as a currency or a percent sign.
+    - Use steps that people think in, such as 10 or 50.
+  avoid:
+    - Using it for a long scale with small steps. The right value is hard to hit.
+    - Using it when a few fixed choices are enough. Use a radio group.

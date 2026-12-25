@@ -1,0 +1,25 @@
+/* Code in the two inks of the site: names in blue, text in the normal colour, the rest quiet. */
+:root {
+  --code-foreground: var(--foreground);
+  --code-background: transparent;
+  --code-token-constant: var(--link);
+  --code-token-string: var(--success-subtle-foreground);
+  --code-token-string-expression: var(--success-subtle-foreground);
+  --code-token-comment: var(--muted-foreground);
+  --code-token-keyword: var(--link);
+  --code-token-parameter: var(--foreground);
+  --code-token-function: var(--foreground);
+  --code-token-punctuation: var(--muted-foreground);
+  --code-token-link: var(--link);
+}
+
+/* Code inside a sentence. A little smaller, because these letters are wide. */
+.code-inline {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+pre .code-inline {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}

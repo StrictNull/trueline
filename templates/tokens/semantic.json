@@ -1,0 +1,1164 @@
+{
+  "color": {
+    "$type": "color",
+    "surface": {
+      "page": {
+        "$value": "{primitive.neutral.0}",
+        "$description": "The page itself."
+      },
+      "raised": {
+        "$value": "{primitive.neutral.0}",
+        "$description": "Cards and panels."
+      },
+      "overlay": {
+        "$value": "{primitive.neutral.0}",
+        "$description": "Dialogs, menus and popovers."
+      },
+      "sunken": {
+        "$value": "{primitive.neutral.100}",
+        "$description": "Quiet areas inside a page or card."
+      },
+      "field": {
+        "$value": "{color.surface.page}",
+        "$description": "Fill of inputs, selects and checkboxes."
+      },
+      "selected": {
+        "$value": "{primitive.brand.100}",
+        "$description": "Chosen rows, options and tabs."
+      },
+      "inverse": {
+        "$value": "{primitive.neutral.900}",
+        "$description": "Opposite of the page, for tooltips."
+      },
+      "scrim": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0, 0, 0],
+          "alpha": 0.5
+        },
+        "$description": "Covers the page behind a dialog."
+      }
+    },
+    "text": {
+      "default": {
+        "$value": "{primitive.neutral.950}",
+        "$description": "Normal text.",
+        "$extensions": {
+          "dev.trueline": {
+            "contrast": [
+              { "on": "{color.surface.page}", "min": 4.5 },
+              { "on": "{color.surface.field}", "min": 4.5 },
+              { "on": "{color.surface.raised}", "min": 4.5 },
+              { "on": "{color.surface.sunken}", "min": 4.5 }
+            ]
+          }
+        }
+      },
+      "muted": {
+        "$value": "{primitive.neutral.600}",
+        "$description": "Supporting text.",
+        "$extensions": {
+          "dev.trueline": {
+            "contrast": [
+              { "on": "{color.surface.page}", "min": 4.5 },
+              { "on": "{color.surface.sunken}", "min": 4.5 },
+              { "on": "{color.surface.raised}", "min": 4.5 },
+              { "on": "{color.surface.field}", "min": 4.5 },
+              { "on": "{color.surface.overlay}", "min": 4.5 },
+              { "on": "{color.sidebar.bg}", "min": 4.5 }
+            ]
+          }
+        }
+      },
+      "on-raised": {
+        "$value": "{color.text.default}",
+        "$description": "Text on cards.",
+        "$extensions": {
+          "dev.trueline": {
+            "contrast": [
+              { "on": "{color.surface.raised}", "min": 4.5 },
+              { "on": "{color.surface.sunken}", "min": 4.5 }
+            ]
+          }
+        }
+      },
+      "on-overlay": {
+        "$value": "{color.text.default}",
+        "$description": "Text in dialogs and menus.",
+        "$extensions": {
+          "dev.trueline": {
+            "contrast": [{ "on": "{color.surface.overlay}", "min": 4.5 }]
+          }
+        }
+      },
+      "on-selected": {
+        "$value": "{primitive.brand.900}",
+        "$description": "Text on chosen rows.",
+        "$extensions": {
+          "dev.trueline": {
+            "contrast": [{ "on": "{color.surface.selected}", "min": 4.5 }]
+          }
+        }
+      },
+      "on-inverse": {
+        "$value": "{primitive.neutral.50}",
+        "$extensions": {
+          "dev.trueline": {
+            "contrast": [{ "on": "{color.surface.inverse}", "min": 4.5 }]
+          }
+        }
+      },
+      "disabled": {
+        "$value": "{primitive.neutral.400}",
+        "$description": "Only for controls that are disabled. WCAG has no minimum there."
+      },
+      "link": {
+        "$value": "{primitive.brand.700}",
+        "$description": "Links in running text. Underline them as well.",
+        "$extensions": {
+          "dev.trueline": {
+            "contrast": [
+              { "on": "{color.surface.page}", "min": 4.5 },
+              { "on": "{color.surface.raised}", "min": 4.5 },
+              { "on": "{color.surface.overlay}", "min": 4.5 },
+              { "on": "{color.surface.sunken}", "min": 4.5 },
+              { "on": "{color.surface.selected}", "min": 4.5 }
+            ]
+          }
+        }
+      },
+      "link-visited": {
+        "$value": "{primitive.violet.700}",
+        "$extensions": {
+          "dev.trueline": {
+            "contrast": [
+              { "on": "{color.surface.page}", "min": 4.5 },
+              { "on": "{color.surface.raised}", "min": 4.5 },
+              { "on": "{color.surface.overlay}", "min": 4.5 },
+              { "on": "{color.surface.sunken}", "min": 4.5 },
+              { "on": "{color.surface.selected}", "min": 4.5 }
+            ]
+          }
+        }
+      }
+    },
+    "action": {
+      "primary": {
+        "bg": {
+          "$value": "{primitive.brand.700}",
+          "$description": "The one main action on a screen."
+        },
+        "bg-hover": {
+          "$value": "{primitive.brand.800}",
+          "$description": "Under the pointer. Made from the colour of the button, so change both together."
+        },
+        "bg-pressed": {
+          "$value": "{primitive.brand.900}",
+          "$description": "While it is pressed. Made from the colour of the button, so change both together."
+        },
+        "fg": {
+          "$value": "{primitive.neutral.0}",
+          "$extensions": {
+            "dev.trueline": {
+              "contrast": [{ "on": "{color.action.primary.bg}", "min": 4.5 }]
+            }
+          }
+        },
+        "fg-hover": {
+          "$value": "{color.action.primary.fg}",
+          "$description": "Text under the pointer and while it is pressed.",
+          "$extensions": {
+            "dev.trueline": {
+              "contrast": [
+                { "on": "{color.action.primary.bg-hover}", "min": 4.5 },
+                { "on": "{color.action.primary.bg-pressed}", "min": 4.5 }
+              ]
+            }
+          }
+        },
+        "border": {
+          "$value": "{color.action.primary.bg}",
+          "$extensions": {
+            "dev.trueline": {
+              "contrast": [
+                { "on": "{color.surface.page}", "min": 3 },
+                { "on": "{color.surface.raised}", "min": 3 },
+                { "on": "{color.surface.sunken}", "min": 3 },
+                { "on": "{color.surface.selected}", "min": 3 }
+              ]
+            }
+          }
+        }
+      },
+      "secondary": {
+        "bg": {
+          "$value": "{primitive.neutral.0}",
+          "$description": "Other actions."
+        },
+        "bg-hover": {
+          "$value": "{primitive.neutral.100}",
+          "$description": "Under the pointer. Made from the colour of the button, so change both together."
+        },
+        "bg-pressed": {
+          "$value": "{primitive.neutral.200}",
+          "$description": "While it is pressed. Made from the colour of the button, so change both together."
+        },
+        "fg": {
+          "$value": "{primitive.neutral.900}",
+          "$extensions": {
+            "dev.trueline": {
+              "contrast": [{ "on": "{color.action.secondary.bg}", "min": 4.5 }]
+            }
+          }
+        },
+        "fg-hover": {
+          "$value": "{color.action.secondary.fg}",
+          "$description": "Text under the pointer and while it is pressed.",
+          "$extensions": {
+            "dev.trueline": {
+              "contrast": [
+                { "on": "{color.action.secondary.bg-hover}", "min": 4.5 },
+                { "on": "{color.action.secondary.bg-pressed}", "min": 4.5 }
+              ]
+            }
+          }
+        },
+        "border": { "$value": "{color.border.control}" }
+      },
+      "ghost": {
+        "bg": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [1, 0, 0],
+            "alpha": 0
+          },
+          "$description": "Low-key actions, such as icons in a toolbar."
+        },
+        "bg-hover": {
+          "$value": "{primitive.neutral.100}",
+          "$description": "Low-key actions and rows of a menu, under the pointer."
+        },
+        "bg-pressed": {
+          "$value": "{primitive.neutral.200}",
+          "$description": "While it is pressed. Made from the colour under the pointer, so change both together."
+        },
+        "fg": {
+          "$value": "{color.text.default}",
+          "$extensions": {
+            "dev.trueline": {
+              "contrast": [
+                { "on": "{color.action.ghost.bg}", "min": 4.5 },
+                { "on": "{color.surface.page}", "min": 4.5 },
+                { "on": "{color.surface.field}", "min": 3 }
+              ]
+            }
+          }
+        },
+        "fg-hover": {
+          "$value": "{color.action.ghost.fg}",
+          "$description": "Text under the pointer and while it is pressed.",
+          "$extensions": {
+            "dev.trueline": {
+              "contrast": [
+                { "on": "{color.action.ghost.bg-hover}", "min": 4.5 },
+                { "on": "{color.action.ghost.bg-pressed}", "min": 4.5 }
+              ]
+            }
+          }
+        },
+        "border": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [1, 0, 0],
+            "alpha": 0
+          }
+        }
+      },
+      "danger": {
+        "bg": {
+          "$value": "{primitive.red.600}",
+          "$description": "Deletes or cannot be undone."
+        },
+        "bg-hover": {
+          "$value": "{primitive.red.700}",
+          "$description": "Under the pointer. Made from the colour of the button, so change both together."
+        },
+        "bg-pressed": {
+          "$value": "{primitive.red.800}",
+          "$description": "While it is pressed. Made from the colour of the button, so change both together."
+        },
+        "fg": {
+          "$value": "{primitive.neutral.0}",
+          "$extensions": {
+            "dev.trueline": {
+              "contrast": [{ "on": "{color.action.danger.bg}", "min": 4.5 }]
+            }
+          }
+        },
+        "fg-hover": {
+          "$value": "{color.action.danger.fg}",
+          "$description": "Text under the pointer and while it is pressed.",
+          "$extensions": {
+            "dev.trueline": {
+              "contrast": [
+                { "on": "{color.action.danger.bg-hover}", "min": 4.5 },
+                { "on": "{color.action.danger.bg-pressed}", "min": 4.5 }
+              ]
+            }
+          }
+        },
+        "border": { "$value": "{color.action.danger.bg}" }
+      }
+    },
+    "status": {
+      "success": {
+        "bg": {
+          "$value": "{primitive.green.50}",
+          "$description": "Something worked or is active. Tinted background."
+        },
+        "fg": {
+          "$value": "{primitive.green.800}",
+          "$description": "Text and icons on the tinted background or on the page.",
+          "$extensions": {
+            "dev.trueline": {
+              "contrast": [
+                { "on": "{color.status.success.bg}", "min": 4.5 },
+                { "on": "{color.surface.page}", "min": 4.5 },
+                { "on": "{color.surface.raised}", "min": 4.5 },
+                { "on": "{color.surface.overlay}", "min": 4.5 }
+              ]
+            }
+          }
+        },
+        "border": { "$value": "{primitive.green.200}" },
+        "solid": {
+          "$value": "{primitive.green.500}",
+          "$description": "Something worked or is active. Strong fill."
+        },
+        "on-solid": {
+          "$value": "{primitive.neutral.950}",
+          "$extensions": {
+            "dev.trueline": {
+              "contrast": [{ "on": "{color.status.success.solid}", "min": 4.5 }]
+            }
+          }
+        }
+      },
+      "warning": {
+        "bg": {
+          "$value": "{primitive.amber.50}",
+          "$description": "Needs attention, but nothing is broken. Tinted background."
+        },
+        "fg": {
+          "$value": "{primitive.amber.800}",
+          "$description": "Text and icons on the tinted background or on the page.",
+          "$extensions": {
+            "dev.trueline": {
+              "contrast": [
+                { "on": "{color.status.warning.bg}", "min": 4.5 },
+                { "on": "{color.surface.page}", "min": 4.5 },
+                { "on": "{color.surface.raised}", "min": 4.5 },
+                { "on": "{color.surface.overlay}", "min": 4.5 }
+              ]
+            }
+          }
+        },
+        "border": { "$value": "{primitive.amber.200}" },
+        "solid": {
+          "$value": "{primitive.amber.300}",
+          "$description": "Needs attention, but nothing is broken. Strong fill."
+        },
+        "on-solid": {
+          "$value": "{primitive.neutral.950}",
+          "$extensions": {
+            "dev.trueline": {
+              "contrast": [{ "on": "{color.status.warning.solid}", "min": 4.5 }]
+            }
+          }
+        }
+      },
+      "danger": {
+        "bg": {
+          "$value": "{primitive.red.50}",
+          "$description": "Failed, overdue or blocked. Tinted background."
+        },
+        "fg": {
+          "$value": "{primitive.red.800}",
+          "$description": "Text and icons on the tinted background or on the page.",
+          "$extensions": {
+            "dev.trueline": {
+              "contrast": [
+                { "on": "{color.status.danger.bg}", "min": 4.5 },
+                { "on": "{color.surface.page}", "min": 4.5 },
+                { "on": "{color.surface.raised}", "min": 4.5 },
+                { "on": "{color.surface.overlay}", "min": 4.5 }
+              ]
+            }
+          }
+        },
+        "border": { "$value": "{primitive.red.200}" },
+        "solid": {
+          "$value": "{primitive.red.600}",
+          "$description": "Failed, overdue or blocked. Strong fill.",
+          "$extensions": {
+            "dev.trueline": {
+              "contrast": [
+                { "on": "{color.surface.page}", "min": 3 },
+                { "on": "{color.surface.raised}", "min": 3 }
+              ]
+            }
+          }
+        },
+        "on-solid": {
+          "$value": "{primitive.neutral.0}",
+          "$extensions": {
+            "dev.trueline": {
+              "contrast": [{ "on": "{color.status.danger.solid}", "min": 4.5 }]
+            }
+          }
+        }
+      },
+      "info": {
+        "bg": {
+          "$value": "{primitive.blue.50}",
+          "$description": "Neutral news. Tinted background."
+        },
+        "fg": {
+          "$value": "{primitive.blue.800}",
+          "$description": "Text and icons on the tinted background or on the page.",
+          "$extensions": {
+            "dev.trueline": {
+              "contrast": [
+                { "on": "{color.status.info.bg}", "min": 4.5 },
+                { "on": "{color.surface.page}", "min": 4.5 },
+                { "on": "{color.surface.raised}", "min": 4.5 },
+                { "on": "{color.surface.overlay}", "min": 4.5 }
+              ]
+            }
+          }
+        },
+        "border": { "$value": "{primitive.blue.200}" },
+        "solid": {
+          "$value": "{primitive.blue.600}",
+          "$description": "Neutral news. Strong fill."
+        },
+        "on-solid": {
+          "$value": "{primitive.neutral.0}",
+          "$extensions": {
+            "dev.trueline": {
+              "contrast": [{ "on": "{color.status.info.solid}", "min": 4.5 }]
+            }
+          }
+        }
+      }
+    },
+    "border": {
+      "default": {
+        "$value": "{primitive.neutral.200}",
+        "$description": "Decorative lines. Never the only sign of where a control is."
+      },
+      "strong": {
+        "$value": "{primitive.neutral.500}",
+        "$description": "Lines that must be noticed.",
+        "$extensions": {
+          "dev.trueline": {
+            "contrast": [
+              { "on": "{color.surface.page}", "min": 3 },
+              { "on": "{color.surface.raised}", "min": 3 },
+              { "on": "{color.surface.overlay}", "min": 3 }
+            ]
+          }
+        }
+      },
+      "control": {
+        "$value": "{primitive.neutral.500}",
+        "$description": "Edges of inputs, checkboxes and outline buttons.",
+        "$extensions": {
+          "dev.trueline": {
+            "contrast": [
+              { "on": "{color.surface.page}", "min": 3 },
+              { "on": "{color.surface.raised}", "min": 3 },
+              { "on": "{color.surface.field}", "min": 3 }
+            ]
+          }
+        }
+      }
+    },
+    "marker": {
+      "$value": "{color.action.primary.bg}",
+      "$description": "Marks what is chosen, and how far something has come. Lines, bars and dots, not text.",
+      "$extensions": {
+        "dev.trueline": {
+          "contrast": [
+            { "on": "{color.surface.page}", "min": 3 },
+            { "on": "{color.surface.raised}", "min": 3 },
+            { "on": "{color.surface.sunken}", "min": 3 },
+            { "on": "{color.surface.overlay}", "min": 3 },
+            { "on": "{color.surface.selected}", "min": 3 },
+            { "on": "{color.sidebar.bg}", "min": 3 },
+            { "on": "{color.sidebar.accent}", "min": 3 }
+          ]
+        }
+      }
+    },
+    "focus": {
+      "ring": {
+        "$value": "{primitive.brand.700}",
+        "$description": "Keyboard focus.",
+        "$extensions": {
+          "dev.trueline": {
+            "contrast": [
+              { "on": "{color.surface.page}", "min": 3 },
+              { "on": "{color.surface.raised}", "min": 3 },
+              { "on": "{color.surface.sunken}", "min": 3 },
+              { "on": "{color.surface.overlay}", "min": 3 },
+              { "on": "{color.surface.selected}", "min": 3 },
+              { "on": "{color.action.ghost.bg-hover}", "min": 3 },
+              { "on": "{color.status.danger.bg}", "min": 3 }
+            ]
+          }
+        }
+      },
+      "ring-offset": {
+        "$value": "{color.surface.page}",
+        "$description": "Gap between a control and its focus ring."
+      }
+    },
+    "selection": {
+      "bg": {
+        "$value": "{primitive.brand.200}",
+        "$description": "Selected text."
+      },
+      "fg": {
+        "$value": "{primitive.neutral.950}",
+        "$extensions": {
+          "dev.trueline": {
+            "contrast": [{ "on": "{color.selection.bg}", "min": 4.5 }]
+          }
+        }
+      }
+    },
+    "chart": {
+      "1": { "$value": "{primitive.brand.700}" },
+      "2": { "$value": { "colorSpace": "oklch", "components": [0.6, 0.2, 0] } },
+      "3": {
+        "$value": { "colorSpace": "oklch", "components": [0.6, 0.093, 225] }
+      },
+      "4": {
+        "$value": { "colorSpace": "oklch", "components": [0.6, 0.2, 300] }
+      },
+      "5": {
+        "$value": { "colorSpace": "oklch", "components": [0.53, 0.102, 60] }
+      },
+      "6": {
+        "$value": { "colorSpace": "oklch", "components": [0.66, 0.128, 120] }
+      },
+      "7": {
+        "$value": { "colorSpace": "oklch", "components": [0.38, 0.126, 0] }
+      },
+      "8": {
+        "$value": { "colorSpace": "oklch", "components": [0.38, 0.071, 240] }
+      },
+      "positive": { "$value": "{primitive.green.500}" },
+      "negative": { "$value": "{primitive.red.600}" },
+      "grid": { "$value": "{primitive.neutral.200}" },
+      "axis": {
+        "$value": "{primitive.neutral.600}",
+        "$extensions": {
+          "dev.trueline": {
+            "contrast": [
+              { "on": "{color.surface.page}", "min": 4.5 },
+              { "on": "{color.surface.raised}", "min": 4.5 }
+            ]
+          }
+        }
+      }
+    },
+    "sidebar": {
+      "bg": { "$value": "{primitive.neutral.50}" },
+      "fg": {
+        "$value": "{primitive.neutral.950}",
+        "$extensions": {
+          "dev.trueline": {
+            "contrast": [{ "on": "{color.sidebar.bg}", "min": 4.5 }]
+          }
+        }
+      },
+      "primary": { "$value": "{color.action.primary.bg}" },
+      "primary-fg": {
+        "$value": "{color.action.primary.fg}",
+        "$extensions": {
+          "dev.trueline": {
+            "contrast": [{ "on": "{color.sidebar.primary}", "min": 4.5 }]
+          }
+        }
+      },
+      "accent": { "$value": "{primitive.neutral.200}" },
+      "accent-fg": {
+        "$value": "{primitive.neutral.950}",
+        "$extensions": {
+          "dev.trueline": {
+            "contrast": [{ "on": "{color.sidebar.accent}", "min": 4.5 }]
+          }
+        }
+      },
+      "border": { "$value": "{primitive.neutral.200}" },
+      "ring": {
+        "$value": "{color.focus.ring}",
+        "$extensions": {
+          "dev.trueline": {
+            "contrast": [{ "on": "{color.sidebar.bg}", "min": 3 }]
+          }
+        }
+      }
+    }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "sans": {
+        "$value": ["Inter", "ui-sans-serif", "system-ui", "sans-serif"]
+      },
+      "serif": { "$value": ["ui-serif", "Georgia", "serif"] },
+      "mono": {
+        "$value": ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"]
+      },
+      "body": { "$value": "{font.family.sans}" },
+      "heading": { "$value": "{font.family.body}" }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": { "$value": 400 },
+      "medium": { "$value": 500 },
+      "semibold": { "$value": 600 },
+      "bold": { "$value": 700 }
+    }
+  },
+  "type": {
+    "$type": "typography",
+    "display": {
+      "lg": {
+        "$value": {
+          "fontFamily": "{font.family.heading}",
+          "fontSize": { "value": 4.5, "unit": "rem" },
+          "fontWeight": "{font.weight.bold}",
+          "letterSpacing": { "value": -0.09, "unit": "rem" },
+          "lineHeight": 1.05
+        },
+        "$description": "One per page, on landing pages. Shrinks on small screens.",
+        "$extensions": {
+          "dev.trueline": {
+            "fluid": {
+              "min": { "value": 2.75, "unit": "rem" },
+              "from": { "value": 22.5, "unit": "rem" },
+              "to": { "value": 80, "unit": "rem" }
+            }
+          }
+        }
+      },
+      "md": {
+        "$value": {
+          "fontFamily": "{font.family.heading}",
+          "fontSize": { "value": 3, "unit": "rem" },
+          "fontWeight": "{font.weight.bold}",
+          "letterSpacing": { "value": -0.06, "unit": "rem" },
+          "lineHeight": 1.1
+        },
+        "$description": "Section openers on landing pages.",
+        "$extensions": {
+          "dev.trueline": {
+            "fluid": {
+              "min": { "value": 2.125, "unit": "rem" },
+              "from": { "value": 22.5, "unit": "rem" },
+              "to": { "value": 80, "unit": "rem" }
+            }
+          }
+        }
+      }
+    },
+    "title": {
+      "lg": {
+        "$value": {
+          "fontFamily": "{font.family.heading}",
+          "fontSize": { "value": 1.875, "unit": "rem" },
+          "fontWeight": "{font.weight.semibold}",
+          "letterSpacing": { "value": -0.03, "unit": "rem" },
+          "lineHeight": 1.2
+        },
+        "$description": "Page title."
+      },
+      "md": {
+        "$value": {
+          "fontFamily": "{font.family.heading}",
+          "fontSize": { "value": 1.5, "unit": "rem" },
+          "fontWeight": "{font.weight.semibold}",
+          "letterSpacing": { "value": -0.02, "unit": "rem" },
+          "lineHeight": 1.25
+        },
+        "$description": "Dialog or section title."
+      }
+    },
+    "heading": {
+      "md": {
+        "$value": {
+          "fontFamily": "{font.family.heading}",
+          "fontSize": { "value": 1.125, "unit": "rem" },
+          "fontWeight": "{font.weight.semibold}",
+          "letterSpacing": { "value": -0.01, "unit": "rem" },
+          "lineHeight": 1.35
+        },
+        "$description": "Card title or subsection."
+      },
+      "sm": {
+        "$value": {
+          "fontFamily": "{font.family.heading}",
+          "fontSize": { "value": 1, "unit": "rem" },
+          "fontWeight": "{font.weight.semibold}",
+          "letterSpacing": { "value": 0, "unit": "rem" },
+          "lineHeight": 1.4
+        }
+      }
+    },
+    "body": {
+      "lg": {
+        "$value": {
+          "fontFamily": "{font.family.body}",
+          "fontSize": { "value": 1.125, "unit": "rem" },
+          "fontWeight": "{font.weight.regular}",
+          "letterSpacing": { "value": 0, "unit": "rem" },
+          "lineHeight": 1.6
+        }
+      },
+      "md": {
+        "$value": {
+          "fontFamily": "{font.family.body}",
+          "fontSize": { "value": 1, "unit": "rem" },
+          "fontWeight": "{font.weight.regular}",
+          "letterSpacing": { "value": 0, "unit": "rem" },
+          "lineHeight": 1.55
+        },
+        "$description": "Normal reading text."
+      },
+      "sm": {
+        "$value": {
+          "fontFamily": "{font.family.body}",
+          "fontSize": { "value": 0.875, "unit": "rem" },
+          "fontWeight": "{font.weight.regular}",
+          "letterSpacing": { "value": 0, "unit": "rem" },
+          "lineHeight": 1.5
+        },
+        "$description": "Dense interfaces and supporting text."
+      }
+    },
+    "label": {
+      "lg": {
+        "$value": {
+          "fontFamily": "{font.family.body}",
+          "fontSize": { "value": 1, "unit": "rem" },
+          "fontWeight": "{font.weight.medium}",
+          "letterSpacing": { "value": 0, "unit": "rem" },
+          "lineHeight": 1.25
+        }
+      },
+      "md": {
+        "$value": {
+          "fontFamily": "{font.family.body}",
+          "fontSize": { "value": 0.875, "unit": "rem" },
+          "fontWeight": "{font.weight.medium}",
+          "letterSpacing": { "value": 0, "unit": "rem" },
+          "lineHeight": 1.25
+        },
+        "$description": "Buttons, fields and tabs."
+      },
+      "sm": {
+        "$value": {
+          "fontFamily": "{font.family.body}",
+          "fontSize": { "value": 0.8125, "unit": "rem" },
+          "fontWeight": "{font.weight.medium}",
+          "letterSpacing": { "value": 0, "unit": "rem" },
+          "lineHeight": 1.25
+        }
+      }
+    },
+    "caption": {
+      "md": {
+        "$value": {
+          "fontFamily": "{font.family.body}",
+          "fontSize": { "value": 0.75, "unit": "rem" },
+          "fontWeight": "{font.weight.regular}",
+          "letterSpacing": { "value": 0, "unit": "rem" },
+          "lineHeight": 1.4
+        },
+        "$description": "Small notes, such as a caption or a date. 12 px."
+      }
+    },
+    "code": {
+      "md": {
+        "$value": {
+          "fontFamily": "{font.family.mono}",
+          "fontSize": { "value": 0.875, "unit": "rem" },
+          "fontWeight": "{font.weight.regular}",
+          "letterSpacing": { "value": 0, "unit": "rem" },
+          "lineHeight": 1.5
+        },
+        "$description": "Code, order numbers and other identifiers."
+      }
+    }
+  },
+  "tracking": {
+    "$type": "number",
+    "tight": {
+      "$value": -0.02,
+      "$extensions": {
+        "dev.trueline": { "unit": "em" }
+      }
+    },
+    "normal": {
+      "$value": 0,
+      "$extensions": {
+        "dev.trueline": { "unit": "em" }
+      }
+    },
+    "wide": {
+      "$value": 0.02,
+      "$extensions": {
+        "dev.trueline": { "unit": "em" }
+      }
+    },
+    "caps": {
+      "$value": 0.08,
+      "$extensions": {
+        "dev.trueline": { "unit": "em" }
+      }
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "base": {
+      "$value": { "value": 0.25, "unit": "rem" },
+      "$description": "One step. p-4 is four of these."
+    },
+    "inset": {
+      "sm": {
+        "$value": { "value": 0.625, "unit": "rem" },
+        "$description": "Padding inside small controls."
+      },
+      "md": {
+        "$value": { "value": 0.875, "unit": "rem" },
+        "$description": "Padding inside controls."
+      },
+      "lg": { "$value": { "value": 1.25, "unit": "rem" } },
+      "card": {
+        "$value": { "value": 1.5, "unit": "rem" },
+        "$description": "Padding inside cards and dialogs."
+      },
+      "cell": {
+        "$value": { "value": 0.75, "unit": "rem" },
+        "$description": "Padding inside table cells."
+      }
+    },
+    "stack": {
+      "sm": {
+        "$value": { "value": 0.375, "unit": "rem" },
+        "$description": "Between a label and its field."
+      },
+      "md": {
+        "$value": { "value": 1, "unit": "rem" },
+        "$description": "Between fields."
+      },
+      "lg": {
+        "$value": { "value": 2, "unit": "rem" },
+        "$description": "Between groups."
+      }
+    },
+    "inline": {
+      "sm": {
+        "$value": { "value": 0.375, "unit": "rem" },
+        "$description": "Between an icon and its label."
+      },
+      "md": {
+        "$value": { "value": 0.75, "unit": "rem" },
+        "$description": "Between buttons."
+      }
+    },
+    "gutter": {
+      "$value": { "value": 1.5, "unit": "rem" },
+      "$description": "Page edge."
+    },
+    "section": {
+      "$value": { "value": 4, "unit": "rem" },
+      "$description": "Between page sections."
+    }
+  },
+  "size": {
+    "$type": "dimension",
+    "control": {
+      "sm": { "$value": { "value": 2, "unit": "rem" } },
+      "md": {
+        "$value": { "value": 2.5, "unit": "rem" },
+        "$description": "Buttons, inputs and selects."
+      },
+      "lg": { "$value": { "value": 2.75, "unit": "rem" } }
+    },
+    "icon": {
+      "sm": { "$value": { "value": 0.875, "unit": "rem" } },
+      "md": { "$value": { "value": 1, "unit": "rem" } },
+      "lg": { "$value": { "value": 1.25, "unit": "rem" } }
+    },
+    "container": {
+      "reading": { "$value": { "value": 36, "unit": "rem" } },
+      "form": {
+        "$value": { "value": 32, "unit": "rem" },
+        "$description": "Dialogs and single-column forms."
+      },
+      "content": { "$value": { "value": 72, "unit": "rem" } },
+      "wide": { "$value": { "value": 90, "unit": "rem" } }
+    },
+    "target": {
+      "min": {
+        "$value": { "value": 24, "unit": "px" },
+        "$description": "WCAG 2.5.8 minimum."
+      },
+      "touch": {
+        "$value": { "value": 44, "unit": "px" },
+        "$description": "Comfortable on touch screens."
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "base": { "$value": { "value": 0.625, "unit": "rem" } },
+    "sm": { "$value": { "value": 0.375, "unit": "rem" } },
+    "md": { "$value": { "value": 0.5, "unit": "rem" } },
+    "lg": { "$value": { "value": 0.625, "unit": "rem" } },
+    "xl": { "$value": { "value": 0.875, "unit": "rem" } },
+    "full": { "$value": { "value": 9999, "unit": "px" } },
+    "control": {
+      "$value": "{radius.md}",
+      "$description": "Buttons and fields."
+    },
+    "card": { "$value": "{radius.xl}", "$description": "Cards." },
+    "overlay": { "$value": "{radius.lg}", "$description": "Dialogs and menus." }
+  },
+  "border": {
+    "width": {
+      "$type": "dimension",
+      "thin": { "$value": { "value": 1, "unit": "px" } },
+      "thick": { "$value": { "value": 2, "unit": "px" } },
+      "focus": {
+        "$value": { "value": 2, "unit": "px" },
+        "$description": "Focus ring."
+      }
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "raised": {
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0, 0, 0],
+            "alpha": 0.06
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 2, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        },
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0, 0, 0],
+            "alpha": 0.08
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 3, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        }
+      ],
+      "$description": "Cards."
+    },
+    "overlay": {
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0, 0, 0],
+            "alpha": 0.1
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 4, "unit": "px" },
+          "blur": { "value": 8, "unit": "px" },
+          "spread": { "value": -2, "unit": "px" }
+        },
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0, 0, 0],
+            "alpha": 0.12
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 10, "unit": "px" },
+          "blur": { "value": 20, "unit": "px" },
+          "spread": { "value": -4, "unit": "px" }
+        }
+      ],
+      "$description": "Menus and popovers."
+    },
+    "modal": {
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0, 0, 0],
+            "alpha": 0.14
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 12, "unit": "px" },
+          "blur": { "value": 24, "unit": "px" },
+          "spread": { "value": -6, "unit": "px" }
+        },
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0, 0, 0],
+            "alpha": 0.2
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 24, "unit": "px" },
+          "blur": { "value": 48, "unit": "px" },
+          "spread": { "value": -12, "unit": "px" }
+        }
+      ],
+      "$description": "Dialogs."
+    },
+    "inset": {
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0, 0, 0],
+            "alpha": 0.06
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 2, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" },
+          "inset": true
+        }
+      ],
+      "$description": "Pressed or recessed areas."
+    }
+  },
+  "opacity": {
+    "$type": "number",
+    "disabled": { "$value": 0.5 },
+    "scrim": { "$value": 0.5 }
+  },
+  "blur": {
+    "$type": "dimension",
+    "sm": { "$value": { "value": 4, "unit": "px" } },
+    "md": { "$value": { "value": 12, "unit": "px" } },
+    "lg": { "$value": { "value": 24, "unit": "px" } }
+  },
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "instant": { "$value": { "value": 50, "unit": "ms" } },
+      "fast": {
+        "$value": { "value": 120, "unit": "ms" },
+        "$description": "Hover, press and focus."
+      },
+      "normal": {
+        "$value": { "value": 200, "unit": "ms" },
+        "$description": "Menus and dialogs."
+      },
+      "slow": {
+        "$value": { "value": 320, "unit": "ms" },
+        "$description": "Large movements."
+      }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "standard": { "$value": [0.2, 0, 0, 1] },
+      "enter": { "$value": [0, 0, 0, 1] },
+      "exit": { "$value": [0.3, 0, 1, 1] },
+      "emphasized": { "$value": [0.3, 0, 0, 1.2] }
+    },
+    "transition": {
+      "$type": "transition",
+      "control": {
+        "$value": {
+          "duration": "{motion.duration.fast}",
+          "delay": { "value": 0, "unit": "ms" },
+          "timingFunction": "{motion.easing.standard}"
+        },
+        "$description": "Colour changes on controls."
+      },
+      "overlay": {
+        "$value": {
+          "duration": "{motion.duration.normal}",
+          "delay": { "value": 0, "unit": "ms" },
+          "timingFunction": "{motion.easing.enter}"
+        },
+        "$description": "Dialogs and menus appearing."
+      }
+    }
+  },
+  "layer": {
+    "$type": "number",
+    "sticky": { "$value": 100 },
+    "overlay": { "$value": 300 },
+    "modal": { "$value": 310 },
+    "dropdown": {
+      "$value": 320,
+      "$description": "Above a modal, because menus also open inside one."
+    },
+    "toast": { "$value": 400 },
+    "tooltip": { "$value": 500 }
+  },
+  "breakpoint": {
+    "$type": "dimension",
+    "sm": { "$value": { "value": 40, "unit": "rem" } },
+    "md": { "$value": { "value": 48, "unit": "rem" } },
+    "lg": { "$value": { "value": 64, "unit": "rem" } },
+    "xl": { "$value": { "value": 80, "unit": "rem" } },
+    "2xl": { "$value": { "value": 96, "unit": "rem" } }
+  },
+  "icon": {
+    "$description": "Use the same icon for the same purpose everywhere.",
+    "$extensions": {
+      "dev.trueline": {
+        "set": "lucide",
+        "names": {
+          "add": "Plus",
+          "edit": "Pencil",
+          "delete": "Trash2",
+          "search": "Search",
+          "close": "X",
+          "more": "Ellipsis",
+          "settings": "Settings",
+          "success": "CircleCheck",
+          "warning": "TriangleAlert",
+          "danger": "CircleX",
+          "info": "Info",
+          "loading": "LoaderCircle",
+          "external": "ExternalLink"
+        }
+      }
+    }
+  },
+  "voice": {
+    "$description": "How the product writes.",
+    "$extensions": {
+      "dev.trueline": {
+        "tone": "Plain and direct. Say what happens, not how the system works.",
+        "case": "Sentence case for everything, buttons included.",
+        "buttons": "Start with a verb: Save changes, Delete event.",
+        "errors": "Say what went wrong and how to fix it. Do not blame the user."
+      }
+    }
+  }
+}

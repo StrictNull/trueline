@@ -1,0 +1,75 @@
+contract: 1
+name: card
+summary: Groups what belongs to one thing, such as an event or an account. The whole card can be a link. Use a table to compare many things of the same kind.
+category: display
+
+parts:
+  root: { required: true }
+  media: { required: false, note: A picture or a map that reaches the edges. Goes first. }
+  header: { required: false }
+  title: { required: true, note: "A heading. The link goes inside it when the whole card is a link." }
+  action: { required: false, note: "A button or a badge at the end of the first line of the title." }
+  description: { required: false }
+  content: { required: false }
+  footer: { required: false }
+  link: { required: false, note: "Covers the whole card, but is named only by the title." }
+
+props:
+  variant: { values: [raised, sunken], default: raised, description: "Sunken is quieter, for help and side notes." }
+
+states: [rest, hover, focus, pressed]
+
+tokens:
+  root:
+    background: { rest: "color.surface.{variant}", pressed: color.surface.sunken }
+    border: { rest: color.border.default, hover: color.border.strong }
+    border-width: border.width.thin
+    radius: radius.card
+    shadow: shadow.raised
+    padding: space.inset.card
+    gap: space.stack.md
+    transition: motion.transition.control
+  header:
+    padding: space.inset.card
+    gap: space.stack.sm
+  title:
+    color: color.text.on-raised
+    text: type.heading.md
+  action:
+    gap: space.inline.sm
+  description:
+    color: color.text.muted
+    text: type.body.sm
+  content:
+    padding: space.inset.card
+    text: type.body.sm
+  footer:
+    color: color.text.muted
+    text: type.body.sm
+    padding: space.inset.card
+    gap: space.inline.md
+  link:
+    radius: radius.card
+    focus-ring: color.focus.ring
+
+accessibility:
+  role: none
+  name: { required: false, from: title, note: "Only a card that is a link has a name, and it is the title alone." }
+  keys: { Enter: activate }
+  focus: { visible: true, order: natural, note: "The focus ring goes around the whole card." }
+  contrast:
+    - { part: title, on: root, min: 4.5, states: [rest, hover, pressed] }
+    - { part: description, on: root, min: 4.5, states: [rest, hover, pressed] }
+    - { part: footer, on: root, min: 4.5, states: [rest, hover, pressed] }
+    - { part: focus-ring, on: color.surface.page, min: 3 }
+  nesting: A link never holds another link or a button. Other controls lie on top of the card link and work on their own.
+
+guidance:
+  do:
+    - Give every card a title.
+    - Make the title the link when the whole card goes somewhere.
+    - Pick the heading level that fits the page.
+  avoid:
+    - A card inside a card. Use a separator or space instead.
+    - More than two actions in the footer.
+    - A card around a single piece of text that belongs to the page.

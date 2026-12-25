@@ -1,0 +1,66 @@
+contract: 1
+name: tabs
+summary: Views of the same thing in the same place, one at a time. Use links when each view is its own page, and a toggle group to change how something is shown.
+category: navigation
+
+parts:
+  root: { required: true }
+  list: { required: true, note: Scrolls sideways when the tabs do not fit. }
+  tab: { required: true }
+  icon: { required: false }
+  indicator: { required: true, note: A line that moves to the chosen tab. }
+  panel: { required: true }
+
+props:
+  orientation: { values: [horizontal, vertical], default: horizontal, description: "Vertical puts the tabs at the side, for many sections." }
+
+states: [rest, hover, focus, disabled, selected]
+
+tokens:
+  root:
+    gap: space.stack.md
+  list:
+    border: color.border.default
+    border-width: border.width.thin
+  tab:
+    color: { rest: color.text.muted, hover: color.text.default, selected: color.text.default }
+    text: type.label.md
+    height: size.control.md
+    padding: space.inset.sm
+    gap: space.inline.sm
+    radius: radius.control
+    opacity: { disabled: opacity.disabled }
+    transition: motion.transition.control
+    focus-ring: color.focus.ring
+  icon:
+    icon-size: size.icon.md
+  indicator:
+    border: color.marker
+    border-width: border.width.thick
+  panel:
+    color: color.text.default
+    text: type.body.sm
+    radius: radius.sm
+    focus-ring: color.focus.ring
+
+accessibility:
+  role: tablist
+  name: { required: true, note: "The list of tabs needs a name that says what they are about." }
+  keys: { ArrowRight: next, ArrowLeft: previous, Home: first, End: last, Enter: select, Space: select }
+  focus: { visible: true, order: natural, note: "Tab goes to the chosen tab, and then to its panel. Vertical tabs use the up and down arrows." }
+  target: { min: size.target.min, touch: size.target.touch }
+  contrast:
+    - { part: tab, on: color.surface.page, min: 4.5, states: [rest, hover, selected] }
+    - { part: indicator, on: color.surface.page, min: 3 }
+    - { part: panel, on: color.surface.page, min: 4.5 }
+    - { part: focus-ring, on: color.surface.page, min: 3 }
+
+guidance:
+  do:
+    - Use one or two words for each tab.
+    - Put the tab people need most first.
+    - Keep the tabs in the same order.
+  avoid:
+    - Hiding something people must read in a tab that is not open.
+    - Steps that must be done in order.
+    - Tabs inside tabs.

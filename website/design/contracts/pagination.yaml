@@ -1,0 +1,73 @@
+contract: 1
+name: pagination
+summary: Splits a long list into numbered pages. Use it when people need to come back to a place in the list.
+category: navigation
+
+parts:
+  root: { required: true }
+  previous: { required: true }
+  link: { required: true, note: A page number. }
+  gap: { required: false, note: Stands for the pages that are left out. }
+  status: { required: false, note: "The position, such as 3 / 12. Takes over from the numbers in a narrow place." }
+  next: { required: true }
+
+props:
+  page: { type: number, required: true, description: The page you are on. The first is 1. }
+  page-count: { type: number, required: true }
+
+states: [rest, hover, focus, pressed, disabled, selected]
+
+tokens:
+  link:
+    background:
+      rest: color.action.ghost.bg
+      hover: color.action.ghost.bg-hover
+      pressed: color.action.ghost.bg-pressed
+      selected: color.surface.selected
+    border: { rest: color.action.ghost.border, selected: color.marker }
+    border-width: border.width.thin
+    color:
+      rest: color.action.ghost.fg
+      hover: color.action.ghost.fg-hover
+      pressed: color.action.ghost.fg-hover
+      selected: color.text.on-selected
+    text: type.label.md
+    height: size.control.md
+    radius: radius.control
+    opacity: { disabled: opacity.disabled }
+    transition: motion.transition.control
+    focus-ring: color.focus.ring
+  previous:
+    icon-size: size.icon.md
+  next:
+    icon-size: size.icon.md
+  gap:
+    color: color.text.muted
+    icon-size: size.icon.md
+  status:
+    color: color.text.default
+    text: type.label.md
+
+accessibility:
+  role: navigation
+  name: { required: true, note: "Has English names from the start, such as \"Page 3\" and \"Next page\". Translate them with the rest of the product." }
+  keys: { Enter: activate }
+  focus: { visible: true, order: natural }
+  target: { min: size.target.min, touch: size.target.touch }
+  contrast:
+    - { part: link, on: color.surface.page, min: 4.5 }
+    - { part: link, on: link, min: 4.5, states: [hover, pressed, selected] }
+    - { part: link.border, on: color.surface.page, min: 3, states: [selected] }
+    - { part: gap, on: color.surface.page, min: 3 }
+    - { part: status, on: color.surface.page, min: 4.5 }
+    - { part: focus-ring, on: color.surface.page, min: 3 }
+  current: The page you are on is marked as the current one, and has an edge as well as a tint.
+
+guidance:
+  do:
+    - Give every page its own address, so it can be shared.
+    - Keep the numbers in the same place while people press next.
+    - Say how many there are in total near the list.
+  avoid:
+    - Using it for a list that fits on one page.
+    - Changing the order of the list between pages.

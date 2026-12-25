@@ -1,0 +1,59 @@
+contract: 1
+name: checkbox
+summary: Turns something on or off, or chooses several from a list. Takes effect when the form is saved. Use a switch for a setting that changes at once.
+category: forms
+
+parts:
+  root: { required: true, note: The box. Its label stands beside it. }
+  indicator: { required: true, shown-when: checked, note: A tick when checked and a line when mixed. }
+  group: { required: false, note: Several checkboxes with one shared label. }
+
+props:
+  indeterminate: { type: boolean, default: false, description: The mixed state. Only some of what it stands for is on. }
+  disabled: { type: boolean, default: false }
+
+states: [rest, focus, checked, mixed, disabled, invalid]
+
+tokens:
+  root:
+    background: { rest: color.surface.field, checked: color.action.primary.bg, mixed: color.action.primary.bg }
+    border:
+      rest: color.border.control
+      checked: color.action.primary.border
+      mixed: color.action.primary.border
+      invalid: color.status.danger.solid
+    border-width: border.width.thin
+    height: size.icon.md
+    width: size.icon.md
+    radius: radius.sm
+    opacity: { disabled: opacity.disabled }
+    transition: motion.transition.control
+    focus-ring: color.focus.ring
+  indicator:
+    color: color.action.primary.fg
+    icon-size: size.icon.sm
+    transition: motion.transition.overlay
+
+accessibility:
+  role: checkbox
+  name:
+    required: true
+    from: label
+    note: In a table row without a visible label it needs an explicit name.
+  keys: { Space: toggle }
+  focus: { visible: true, order: natural }
+  target: { min: size.target.min }
+  contrast:
+    - { part: indicator, on: root, min: 3, states: [checked, mixed] }
+    - { part: root.border, on: color.surface.page, min: 3, states: [rest, checked, invalid] }
+    - { part: focus-ring, on: color.surface.page, min: 3 }
+  group: A group gets its name from the label of the field around it.
+
+guidance:
+  do:
+    - Say in the label what happens when it is checked, such as "Send a receipt by email".
+    - Give a group one label, and every checkbox its own.
+    - Use the mixed state only for a checkbox that controls others.
+  avoid:
+    - Labels with "not", such as "Do not send email".
+    - Checking a box for people when it gives consent.

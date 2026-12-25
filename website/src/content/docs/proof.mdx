@@ -1,0 +1,55 @@
+---
+title: Does it help?
+description: The same ten pages, built by AI agents in three ways, and what a browser found in them.
+---
+
+We asked AI agents to build the same ten pages three times: with plain Tailwind, with only the theme file that Trueline makes, and with all of Trueline. The pages were described in the same words, the agents ran on the same model, and each group had apps of its own. Then one program opened all thirty pages in a browser and counted.
+
+| | Plain Tailwind | Theme file only | Trueline |
+|---|---|---|---|
+| Pages with a problem that blocks | 7 of 10 | 4 of 10 | 0 of 10 |
+| Problems that block, in the browser | 17 | 9 | 0 |
+| Warnings in the browser | 5 | 4 | 1 |
+| Text sizes | 13 | 8 | 9 |
+| Text colours | 26 | 10 | 9 |
+| Kinds of fields | 7 | 5 | 3 |
+| Kinds of buttons | 20 | 13 | 15 |
+| Kinds of section headings | 9 | 4 | 3 |
+| Lines the agents wrote | 4,750 | 5,324 | 4,390 |
+| Minutes the agents worked | 27 | 27 | 38 |
+
+"Kinds" counts what differs. For buttons that is height, corners, text size, weight and padding. For fields it is height, corners, line colour and text size. For headings it is size, weight and letter spacing. The lines leave out the components that Trueline copies into the app.
+
+## What the pages look like
+
+With plain Tailwind, four agents invented four products:
+
+<img src="/proof/plain.webp" alt="Ten pages from the plain Tailwind group. Some are teal and yellow, some dark green, each with its own buttons and corners." width="1600" height="430" loading="lazy" className="mt-4 h-auto w-full" />
+
+The same theme file already makes them one family:
+
+<img src="/proof/theme.webp" alt="Ten pages from the group with the theme file. All use the same blue and the same grey lines." width="1600" height="430" loading="lazy" className="mt-4 h-auto w-full" />
+
+And with Trueline:
+
+<img src="/proof/trueline.webp" alt="Ten pages from the group with Trueline. All use the same blue, the same fields and the same cards." width="1600" height="430" loading="lazy" className="mt-4 h-auto w-full" />
+
+## What went wrong
+
+All thirty pages look good in a picture. These problems only show when you use the page in another way:
+
+- **Keyboard focus:** a ring that is too faint to see, or no ring at all, 8 times.
+- **Names for screen readers:** a button that shows one text and tells a screen reader another, 8 times. People who control the page with their voice say what they see, and nothing happens.
+- **Lists:** prices in a list that is put together in a way that screen readers cannot follow, 5 times on one page.
+- **Small screens:** text and icons that stick out of a button, lie on top of each other or reach past the side at 320 px, 4 times.
+- **Broken references:** a button that points to a part of the page that is not there, once.
+
+## What this does not show
+
+- **We made the test.** Part of it is [axe-core](https://github.com/dequelabs/axe-core), which other people made. The rest measures what we think is important.
+- **The agents with Trueline used the check while they worked.** That is how it is meant to be used, and it takes time: they waited for it during 16 of their 38 minutes.
+- **It is small.** Ten pages for each group, each built once. Another run gives other numbers.
+- **A strong model needs less help.** With only the theme file, six of the ten pages had nothing that blocks.
+- **No person tried the pages.** Nobody used a screen reader or a real phone, and the browser was always Chromium.
+
+While we measured, we found mistakes in the test itself, such as a wrong text colour in high contrast mode. We fixed them and measured all pages again.

@@ -1,0 +1,14 @@
+/*
+ * What scrolls sideways has a soft shadow at an edge as long as there is more behind it.
+ * The covers in the colour of the ground move along with the content, and the shadows stay.
+ */
+.docs-scroll,
+.docs-code > pre {
+  --shade: color-mix(in srgb, var(--foreground) 14%, transparent);
+  background:
+    linear-gradient(to right, var(--ground) 40%, transparent) left / 2.5rem 100% local,
+    linear-gradient(to left, var(--ground) 40%, transparent) right / 2.5rem 100% local,
+    linear-gradient(to right, var(--shade), transparent) left / 0.625rem 100% scroll,
+    linear-gradient(to left, var(--shade), transparent) right / 0.625rem 100% scroll;
+  background-repeat: no-repeat;
+}

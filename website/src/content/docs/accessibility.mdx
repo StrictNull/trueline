@@ -1,0 +1,161 @@
+---
+title: Accessibility
+description: Which parts of WCAG 2.2 are checked, how, and what you still have to test yourself.
+---
+
+Trueline measures contrast, finds controls without names, and tests how components behave with a keyboard. That is only a part of making an app that everyone can use. This page says which part, and gives you a list for the rest.
+
+WCAG 2.2 is the standard that most laws refer to. Its criteria have a number and a level: A, AA or AAA. AA is what most laws ask for. When a finding belongs to a criterion, its number is in the message.
+
+## What is checked for you
+
+```bash
+npx trueline check
+```
+
+This reads the code and the tokens. It runs without a browser, so you can run it after every change.
+
+| What | How | WCAG | Rule |
+|---|---|---|---|
+| Text can be read | Measures 4.5:1, or 3:1 for large text, in every mode | 1.4.3 AA | [contrast-text](/docs/rules#contrast-text) |
+| Icons, edges and focus rings can be seen | Measures 3:1 in every mode | 1.4.11 AA | [contrast-ui](/docs/rules#contrast-ui) |
+| Images have a text alternative | Looks for `alt` | 1.1.1 A | [image-alt](/docs/rules#image-alt) |
+| Buttons and links have a name | Looks for text or a label next to an icon | 4.1.2 A | [control-name](/docs/rules#control-name) |
+| Fields have a label | Looks for a label, not a placeholder | 1.3.1 A, 4.1.2 A | [field-label](/docs/rules#field-label) |
+| Clicks work with a keyboard | Finds `onClick` on elements that are not controls | 2.1.1 A | [static-click](/docs/rules#static-click) |
+| Focus is not hidden | Finds a removed outline with nothing in its place | 2.4.7 AA | [focus-removed](/docs/rules#focus-removed) |
+| The tab order is natural | Finds a `tabIndex` above zero | 2.4.3 A | [tab-order](/docs/rules#tab-order) |
+| Buttons are large enough | Measures 24 by 24 px, when the classes give the size as a number | 2.5.8 AA | [target-size](/docs/rules#target-size) |
+| Dialogs can scroll | Finds a dialog in the middle of the screen without a greatest height | 1.4.10 AA | [reflow](/docs/rules#reflow) |
+| Movement can be turned off | Looks for a reaction to the setting | 2.3.3 AAA | [reduced-motion](/docs/rules#reduced-motion) |
+
+### Contrast in every mode
+
+A mode is a version of the design, such as light, dark or more contrast. Every pair of colours that belong together is measured in each of them. The pairs come from two places: the token files, and the [contracts](/docs/contracts) of your components.
+
+To see only the pairs from the token files, run:
+
+```bash
+npx trueline tokens design/tokens.resolver.json
+```
+
+```text
+standard, comfortable, full, light: 261 tokens, 92 pairs measured, 0 failing
+standard, comfortable, full, dark: 261 tokens, 92 pairs measured, 0 failing
+more, comfortable, full, light: 261 tokens, 92 pairs measured, 0 failing
+```
+
+There is one line for each combination of modes, 16 in a new project. The first three are shown here.
+
+When a pair fails, you get colours that would pass. They stay close to yours, and you choose. [Themes and other modes](/docs/modes) says how to add a mode.
+
+## What only a browser shows
+
+```bash
+npx trueline check --render
+npx trueline check --url http://localhost:5173/
+```
+
+The first opens your components in a real browser, with their options. The second opens a page that is running. Both press the keys, look at the pixels and ask the browser what a screen reader would be told. They also run [axe](https://github.com/dequelabs/axe-core), a well-known set of accessibility tests. [The check](/docs/check#in-a-real-browser) says how to install the browser.
+
+| What | Rule | Level | WCAG |
+|---|---|---|---|
+| The example can be shown | `render-error` | Blocks | |
+| Other A and AA rules of axe | `axe` | Blocks | In the message |
+| Text can be read, also when hovered or pressed | `contrast-text` | Blocks or warns | 1.4.3 AA |
+| Icons and edges can be seen | `contrast-ui` | Blocks or warns | 1.4.11 AA |
+| Images, controls and fields have a name | `image-alt`, `control-name`, `field-label` | Blocks | 1.1.1 A, 4.1.2 A |
+| The role is the one in the contract, such as dialog or menu | `contract-role` | Blocks | 4.1.2 A |
+| Every key in the contract does what it says | `contract-keys` | Blocks | 2.1.1 A |
+| The mark for focus can be seen: at least 3:1 and 2 px thick, and on a page no fixed bar covers what has focus | `focus-visible` | Blocks or warns | 2.4.7 AA, 1.4.11 AA, 2.4.11 AA, 2.4.13 AAA |
+| Focus can always get out again | `focus-trap` | Blocks | 2.1.2 A |
+| Focus goes into a dialog, stays there, and goes back after | `focus-start`, `focus-inside`, `focus-return` | Blocks | 2.4.3 A |
+| No positive `tabindex` on a page | `tab-order` | Blocks | 2.4.3 A |
+| The page behind a dialog is hidden from screen readers | `page-behind` | Blocks | 1.3.1 A |
+| Controls are 24 by 24 px, or have space around them | `target-size` | Blocks or warns | 2.5.8 AA, 2.5.5 AAA |
+| Disabled, loading and read-only controls do nothing, and disabled and loading ones say so | `disabled-state`, `loading-state`, `read-only-state` | Blocks | 4.1.2 A and others |
+| A wrong field has a text that says what is wrong | `invalid-state` | Blocks | 3.3.1 A |
+| Nothing is cut off on a screen 320 px wide | `reflow` | Blocks or warns | 1.4.10 AA |
+| Nothing is cut off at 200% zoom | `zoom` | Blocks or warns | 1.4.4 AA |
+| Text has room when people space it out | `text-spacing` | Blocks or warns | 1.4.12 AA |
+| Controls can be seen when the system sets the colours | `forced-colors` | Blocks or warns | 1.4.11 AA, 1.4.1 A |
+| Nothing keeps moving when people ask for less movement | `reduced-motion` | Warns | 2.3.3 AAA |
+| Everything flips in right-to-left languages | `right-to-left` | Warns | |
+| On a page: headings in order, readable lines and few fonts. [This is design advice](/docs/design-rules) | `heading-order`, `line-length`, `body-size`, `thin-text`, `font-count`, `main-action` | Warns | |
+
+Where a rule does both, it warns when the result can be right, or when nothing in the app turns that mode on. An example of the first is text that is shortened with dots on a small screen.
+
+### How far it looks
+
+- **Components:** up to 120 combinations of their options, in light, dark and the modes you added. In more contrast and compact it changes one option at a time. Keys and focus are tested in light.
+- **Pages:** the rules of axe and the contrast of text in every mode. Focus, sizes, zoom and small screens in light. It follows focus for the first 300 stops, and measures the mark on five of each kind, such as the links of a menu. It does not measure icons, edges and hovered colours on a page, or try the keys inside a menu or list. Where focus goes when a dialog opens, the page behind it, movement, right-to-left, the colours of the system and states such as disabled are only tested on components.
+
+When it cannot judge something, such as text on a photo, it says so instead of passing it. Run it with `--warnings` to see what was skipped.
+
+## What the components do already
+
+The components from `npx trueline add` use Base UI for focus, keys and roles. Their focus ring, sizes and colours come from tokens. Each contract says which keys work and what gives the component its name. You can read the keys on the page of the component, such as [Dialog](/components/dialog), and the name in its contract.
+
+You still decide the words, the order and the headings. A good button with the label "Click here" is still a bad button.
+
+## What you have to test yourself
+
+No tool can tell whether a page makes sense. A check can see that an image has an `alt`, but not that it describes the wrong image. Do these four tests on every page that matters.
+
+### Keyboard
+
+Put the mouse away and do the most important task on the page, such as buying a ticket.
+
+1. Press Tab from the top. Can you always see where you are?
+2. Does focus move in the order you read the page?
+3. Can you use everything? Enter and Space press buttons, arrow keys move in menus and tabs.
+4. Open a dialog or menu and press Escape. Does it close, and are you back where you were?
+5. Remove something from a list. Is focus still in a sensible place?
+
+On a Mac, Safari only stops at links when you turn on "Press Tab to highlight each item on a webpage" in its settings, under Advanced.
+
+### Zoom
+
+1. Zoom the browser to 200%, then 400%. Can you still read and do everything, without scrolling sideways?
+2. Look for headers and buttons that stay in place. Do they cover what you are reading?
+3. On a phone, set the text size in the system settings to large and open the page again.
+
+### Screen reader
+
+Turn on VoiceOver on a Mac with Command and F5, or install NVDA for free on Windows. TalkBack is on Android, and VoiceOver also on iPhone.
+
+1. Go through the headings. Do they tell you what is on the page?
+2. Listen to each button and link. Would you know what it does without seeing the page?
+3. Fill in a form with a mistake. Do you hear what is wrong, and where?
+4. Do something that changes the page, such as saving. Do you hear that it worked?
+5. Listen to the images. Do the words say what the picture is there to say?
+
+### Words and colour
+
+1. Look at the page in grey. Is anything shown by colour alone, such as a red number?
+2. Read each error. Does it say what to do next?
+3. Play each video. Does it have captions?
+
+### The short list
+
+Copy this into a merge request:
+
+```text
+- [ ] npx trueline check passes
+- [ ] The main task works with the keyboard only, and focus is always visible
+- [ ] The page works at 400% zoom without scrolling sideways
+- [ ] A screen reader says what each control does, and what went wrong
+- [ ] Images are described, or marked as decoration
+- [ ] Nothing depends on colour alone
+```
+
+If you can, ask people who use a keyboard, a screen reader or zoom every day to try it. They find what this list does not.
+
+## The limits
+
+- A page without findings is not the same as an accessible page. It means that these rules found nothing.
+- The plain check reads one file at a time. It does not see that the background comes from another component, or that a label is in another file. Where it is not certain, it warns or stays quiet.
+- Contrast is measured with the formula of WCAG 2.2. Two pairs with the same number can still look different, mostly with thin or small text.
+- Large text means the classes `text-2xl` and up, or `text-xl` in bold. Text styles such as `text-title-lg` are measured as normal text, so they have to reach 4.5:1.
+- The browser is Chromium. Safari, Firefox, real screen readers and the high contrast themes of Windows are not tested. A dialog or menu on a page is only tested when you [name what opens it](/docs/check#a-dialog-on-a-page), and a page behind a sign-in needs [a session](/docs/check#a-page-behind-a-sign-in).
+- An [exception](/docs/check#exceptions) hides a finding, not the problem. Read them now and then with `npx trueline check --exceptions`.

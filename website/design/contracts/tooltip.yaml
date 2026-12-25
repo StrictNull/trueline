@@ -1,0 +1,44 @@
+contract: 1
+name: tooltip
+summary: A few extra words about a control, shown when the pointer or focus is on it. Touch screens never show it, so it is never the only place for something people need. Use a popover for that.
+category: overlays
+
+parts:
+  root: { required: true }
+  trigger: { required: true, note: A control that can have focus. It has a name of its own. }
+
+props:
+  content: { type: text, required: true, description: One short line without links or buttons. }
+  side: { values: [top, bottom, start, end], default: top, description: The side of the control it opens on. It moves to another side when there is no room. }
+
+states: [closed, open]
+
+tokens:
+  root:
+    background: color.surface.inverse
+    color: color.text.on-inverse
+    radius: radius.control
+    shadow: shadow.overlay
+    padding: space.inset.sm
+    text: type.body.sm
+    layer: layer.tooltip
+    transition: motion.transition.overlay
+
+accessibility:
+  role: tooltip
+  name: { required: true, from: root }
+  keys: { Escape: close }
+  focus: { visible: true, stays-on: trigger }
+  contrast:
+    - { part: root, on: color.surface.inverse, min: 4.5 }
+  description: Read after the name of the control, unless it says the same as the name.
+  pointer: It stays open while the pointer moves onto it.
+
+guidance:
+  do:
+    - Show the name of a button that only has an icon.
+    - Keep it to a few words.
+  avoid:
+    - Errors, prices, rules or anything else people need. Write it on the page or use a popover.
+    - A tooltip on text, or on a control that is disabled. The keyboard cannot reach it.
+    - Repeating a label that is already visible.

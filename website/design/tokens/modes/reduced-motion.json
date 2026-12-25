@@ -1,0 +1,11 @@
+{
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "instant": { "$value": { "value": 0, "unit": "ms" } },
+      "fast": { "$value": { "value": 0, "unit": "ms" }, "$description": "Hover, press and focus." },
+      "normal": { "$value": { "value": 0, "unit": "ms" }, "$description": "Menus and dialogs." },
+      "slow": { "$value": { "value": 0, "unit": "ms" }, "$description": "Large movements." }
+    }
+  }
+}

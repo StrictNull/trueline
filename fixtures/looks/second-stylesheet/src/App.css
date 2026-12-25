@@ -1,0 +1,9 @@
+.hero {
+  background: var(--color-primary);
+  border: 2px solid var(--color-border);
+  color: white;
+}
+
+.note {
+  color: var(--color-brand);
+}

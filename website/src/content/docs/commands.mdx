@@ -1,0 +1,363 @@
+---
+title: Every command
+description: What each command does, the options it takes, and an example you can copy.
+---
+
+Run every command in the folder of your app, the one with `package.json` or `design`:
+
+```bash
+npx trueline check
+```
+
+| To | Run |
+|---|---|
+| Set up an app | [init](#init) |
+| Get ready-made components | [add](#add) |
+| Make a component of your own | [new](#new) |
+| Update the app after changing a token | [sync](#sync) |
+| Find what does not follow the design | [check](#check) |
+| Give the app another design | [restyle](#restyle) |
+| See what changed in the design | [diff](#diff) |
+| Put the design where other apps can use it | [share](#share) |
+| Build on the design of another project | [extend](#extend) |
+| Use the design on another platform | [export](#export) |
+| Look up a component | [contracts](#contracts) |
+| Connect an agent | [mcp](#mcp) |
+| Turn a shadcn theme into token files | [import](#import) |
+| Measure contrast | [tokens](#tokens) |
+
+Every command takes `--help`. `npx trueline --version` shows the version.
+
+All commands end with the same codes: 0 when all is well, 1 when something needs your attention, and 2 when the command could not do its work. A wrong name gives code 2 and the name that comes closest.
+
+## Set up and build
+
+### init
+
+Sets up Trueline in an app with React and Tailwind. It writes the design into a folder `design`, makes a stylesheet from it, and adds instructions for agents.
+
+```bash
+npx trueline init --dry-run
+```
+
+The output is shortened.
+
+```text
+A dry run. Nothing was written.
+
+Would be made
+  design/  (12 files: tokens, settings, words and room for contracts)
+  .claude/skills/trueline/SKILL.md
+  AGENTS.md
+  DESIGN.md
+
+Would change
+  src/styles.css
+```
+
+It also says what it found in your app, which fonts to install and what to run next. When your app has `clsx` and `tailwind-merge`, you also get `src/lib/trueline.ts`. It has `cn`, which joins classes and knows the names of your [tokens](/docs/tokens). Otherwise it comes with your first component.
+
+| Option | What it does |
+|---|---|
+| `--recipe <code>` | Starts with a design from [the editor](/editor), such as `1-bffd400-r24`, or with [a preset](#restyle), such as `civic` |
+| `--dry-run` | Shows what would be written, and writes nothing |
+
+The code of the design is written down in `design/lock.json`. An app that has colours of its own keeps them, also with `--recipe`. The output says so, and names the `restyle` command that replaces them.
+
+In an app on Tailwind 3 it changes `tailwind.config.js` too, and makes a preset for it. [Add it to an app you have](/docs/existing-app#with-tailwind-3) has the details.
+
+### add
+
+Copies components into your project, each with its [contract](/docs/contracts) and an example. From then on the files are yours.
+
+```bash
+npx trueline add button field input
+```
+
+```text
+Added: button, field, input, checkbox, switch
+Components are in src/components/ui, contracts and examples in design.
+
+Put `Form` from `@base-ui/react/form` around the fields. In a plain `<form>` the browser shows its own message, and FieldError stays empty.
+
+Install what they need:
+  npm install @base-ui/react class-variance-authority clsx lucide-react tailwind-merge
+```
+
+The components need Tailwind 4. You also get the ones that the examples of these show, here the checkbox and the switch in the example of the field. When a token has another name in your project, such as `bg-ui-accent` instead of `bg-accent`, the copies use that.
+
+When you have your own button, a dialog brings one for itself in `src/components/ui/trueline`, and yours stays the one for your pages. [Next to components you have](/docs/components#next-to-components-you-have) says more.
+
+| Option | What it does |
+|---|---|
+| `--list` | Shows every component and what it is for |
+| `--all` | Adds all of them |
+| `--overwrite` | Also replaces files you changed. Commit first, so you can compare |
+
+A component that you named and that was changed is left alone, and the command ends with code 1 to tell you. There is no way to merge the two. Use `--overwrite` to replace it.
+
+### new
+
+Starts a component of your own. It writes a draft of the contract and prints a brief for the agent, or the person, who builds it.
+
+```bash
+npx trueline new pricing-card
+```
+
+```text
+# Build pricing-card
+
+A draft of the contract is in `design/contracts/pricing-card.yaml`.
+
+1. Look at the components below. When one of them does the job, use it, delete `design/contracts/pricing-card.yaml` and stop.
+2. Complete the contract. Say what it is for, which parts and options it has, and which token each part uses.
+```
+
+The brief goes on with the closest components, the rules and every token. For a component that you have already, it asks for a contract that describes the file, and the file stays as it is. The command needs Tailwind 4, and has no options. When the class helper that components import is not in the app yet, it writes that too, and names the packages that the helper needs. See [Building components](/docs/components).
+
+### sync
+
+Writes the generated files again: the stylesheet, the class helper and the instructions for agents. Run it after every change in `design/tokens`. When the app builds on [a shared design](/docs/sharing), it gets what changed there first.
+
+```bash
+npx trueline sync
+```
+
+```text
+design/trueline.css is out of date, and is written again
+
+1 file written.
+```
+
+| Option | What it does |
+|---|---|
+| `--check` | Changes nothing, and ends with code 1 when a file is out of date. Never uses the network |
+
+Changes made by hand in a generated file are lost, and so are changes in `design/shared`. Run `--check` first if you are not sure.
+
+## Check and compare
+
+### check
+
+Finds what does not follow the design, and part of what makes an app hard to use for people. [The check](/docs/check) explains the output, and [Every rule](/docs/rules) the names.
+
+```bash
+npx trueline check --changed
+```
+
+| Option | What it does |
+|---|---|
+| `[paths]` | Folders of apps to check, or files and folders in an app to see only what is in them. This folder when left out |
+| `--changed` | Only files that differ from the last commit, including new ones. Of the warnings, only those on lines that changed |
+| `--fix` | Replaces what looks and works the same |
+| `--rule <names>` | Only these rules, with commas between them. Lists those in the baseline too |
+| `--render` | Also opens the components in a real browser |
+| `--url <address>` | Also opens a page that is running in a real browser. Write it more than once for more pages |
+| `--click <name>` | Clicks on this in the pages of `--url` first, such as the button that opens a dialog. Write it more than once for more steps |
+| `--session <file>` | Opens the pages of `--url` as somebody who is signed in. See [A page behind a sign-in](/docs/check#a-page-behind-a-sign-in) |
+| `--warnings` | Lists warnings one by one |
+| `--exceptions` | Lists the exceptions in the code |
+| `--summary` | Only totals for each app |
+| `--write-baseline` | Writes down the findings of today in `design/baseline.json`, or shortens that list |
+| `--discover` | Finds every app with React and Tailwind inside the folders |
+| `--json` | Output for tools and agents |
+
+`--write-baseline` needs every rule and file, so it does not go together with `--rule`, `--changed` or a part of an app. The baseline has no place for what the browser finds, so it does not go together with `--render` or `--url` either. Faint colours in the tokens that it knows are the exception, see [In an app with a baseline](/docs/check#in-an-app-with-a-baseline).
+
+In the root of a repository with several apps there is nothing to check. Name the app, as in `npx trueline check apps/web`, or use `--discover` for all of them.
+
+A rule that does not exist is an error:
+
+```text
+trueline: there is no rule called `palete-class`. Did you mean `palette-class`?
+```
+
+`--render` and `--url` need Playwright and its Chromium. [In a real browser](/docs/check#in-a-real-browser) says how to install them.
+
+### diff
+
+Shows what changed in the design since a commit: tokens with their old and new value in each mode, pairs of colours that are below their minimum, came close to it or got away from it, and the components that use what changed.
+
+```bash
+npx trueline diff main
+```
+
+| Option | What it does |
+|---|---|
+| `[ref]` | A commit, branch or tag to compare with. The last commit when left out |
+| `--markdown` | Tables for a comment in GitLab or GitHub |
+| `--json` | Output for tools |
+
+It needs git, and a design in the commit you compare with. It ends with code 1 when the change leaves a pair of colours with too little contrast, or when a rule about contrast has a mistake in it. Pairs that had too little before and did not get worse are only counted.
+
+In a merge request on GitLab, compare with the commit where the branch started. A job often has only the last commit, so set `GIT_DEPTH: 0` for it:
+
+```bash
+npx trueline diff $CI_MERGE_REQUEST_DIFF_BASE_SHA --markdown
+```
+
+### restyle
+
+Gives the project another design. It changes the values in `design/tokens`, and every component follows. Tokens and pairs of colours that you added yourself stay.
+
+```bash
+npx trueline restyle civic --dry-run
+```
+
+```text
+A dry run. Nothing was written.
+
+  Brand colour   #1a4fb7 to #0b4f9e
+  Text           Inter 16px to Atkinson Hyperlegible Next 18px
+  Headings       Inter 600 to Atkinson Hyperlegible Next 700
+  Card corners   14px to 10px
+  Button corners 8px to 6px
+  Density        comfortable to spacious
+  Button height  40px to 44px
+
+138 tokens changed.
+```
+
+Give it a code from [the editor](/docs/editor), or one of the presets: `ledger`, `gazette`, `poster`, `pebble`, `console` or `civic`.
+
+| Option | What it does |
+|---|---|
+| `--dry-run` | Shows what would change, and writes nothing |
+
+It writes nothing when a pair of colours would be too hard to read, and shows colours that would pass. A value that you changed by hand is replaced, and the output lists those. Fonts are not installed for you. The output says what to install.
+
+In an app that builds on [a shared design](/docs/sharing) it stops, and tells you to run it in the shared design.
+
+## Use it elsewhere
+
+### share
+
+Puts the design of this app in a new folder, so that other apps can build on it. The app itself does not change.
+
+```bash
+npx trueline share ../acme-design
+```
+
+The new folder gets the tokens, the modes and the words. Components and contracts stay in the app. It has no options, and refuses a folder that has a design already.
+
+### extend
+
+Starts to build on a design that other apps use too. [Share a design](/docs/sharing) explains the output, and how to get changes later.
+
+```bash
+npx trueline extend ../acme-design
+```
+
+The app looks the same as before, because every value that differs stays in the app. The source is a folder, a git address with a tag, such as `https://git.acme.com/acme-design.git#v1.0.0`, or the name of an npm package.
+
+| Option | What it does |
+|---|---|
+| `--dry-run` | Shows what would change, and writes nothing |
+| `--replace` | Takes the value of the shared design for everything it has. This changes how the app looks |
+| `--to <format>` | In a folder without a design: the format to write there, such as `javafx`. For apps that are not made with React |
+| `--folder <folder>` | Where the files of that format go, such as `src/main/java` |
+
+It writes nothing when a value would change that should not, and says which. It also names the descriptions and raw values that go.
+
+### export
+
+Writes the tokens for another platform.
+
+```bash
+npx trueline export swiftui --out ios/Design
+```
+
+| Format | For | Files |
+|---|---|---|
+| `tailwind` | Tailwind 4 | `trueline.css`, `trueline.ts` |
+| `tailwind3` | Tailwind 3 | `trueline.css`, `trueline.preset.cjs` |
+| `css` | Plain CSS | `trueline.css` |
+| `expo` | Expo and React Native | `trueline.ts` |
+| `json` | Other tools | `tokens.json` |
+| `swiftui` | SwiftUI | `Trueline.swift` |
+| `compose` | Jetpack Compose | `Trueline.kt` |
+| `flutter` | Flutter | `trueline.dart` |
+| `javafx` | JavaFX | `trueline.css`, `Trueline.java`, in a folder `trueline` |
+| `swing` | Swing with FlatLaf | Seven `.properties` files, in a folder `trueline` |
+
+| Option | What it does |
+|---|---|
+| `--out <folder>` | Writes files there, and never over a file that somebody else wrote. Without it you see them on the screen |
+| `--list` | Shows the formats |
+
+It exports tokens, not components. [Other platforms](/docs/export) shows how to use each one.
+
+### contracts
+
+Shows the components of this project and what they are for. In a folder without `design/contracts`, such as an app on Tailwind 3, it shows those that come with Trueline. With a name, it also shows a component that you have not added yet.
+
+```bash
+npx trueline contracts button --json
+```
+
+| Option | What it does |
+|---|---|
+| `[name]` | One component. All of them when left out |
+| `--json` | The whole contract, for tools and agents |
+
+### mcp
+
+Lets an agent ask about the design while it works, through the Model Context Protocol, a standard way to give agents tools. You do not run it yourself. Register it with your agent, and the agent starts it. For Claude Code:
+
+```bash
+claude mcp add trueline -- npx -y trueline mcp
+```
+
+| Tool | What the agent gets |
+|---|---|
+| `guide` | How to build in this project, and every class name |
+| `list_components` | Every component, and whether the project has it |
+| `get_component` | One component: import, contract and example |
+| `find_token` | The class for a colour, size or meaning |
+| `check_code` | The check, for files or for code that is not saved yet |
+| `check_contrast` | The contrast of two colours in every mode, and which minimums of WCAG it reaches |
+
+It only reads. Give it the folder of an app as `npx trueline mcp apps/web` when it is not the current one. [Work with agents](/docs/agents) has more.
+
+## Token files
+
+You need these two less often.
+
+### import
+
+Turns the theme of a shadcn app into token files, without setting up anything else. `init` does this for you. Use `import` to look first.
+
+```bash
+npx trueline import . --out tokens-draft
+```
+
+```text
+3 files written to tokens-draft
+```
+
+| Option | What it does |
+|---|---|
+| `--out <folder>` | Writes files there, and never over files that exist. Without it you see them on the screen |
+
+### tokens
+
+Reads token files, finds mistakes, and measures every pair of colours in them in every mode. It needs no app, only the resolver file: the one that says which token files make up each mode. For an app that builds on a shared design, it includes that one.
+
+```bash
+npx trueline tokens design/tokens.resolver.json
+```
+
+```text
+light: 5 tokens, 2 pairs measured, 1 failing
+  color.action.primary.fg on color.action.primary.bg is 2.68:1, needs 4.5:1
+        option: Darken the background, #ca4800 oklch(0.573 0.187 47.6) gives 4.52:1
+        option: Darken the foreground, #333332 oklch(0.321 0.001 106.4) gives 4.51:1
+        option: Use dark text on the current background, #171717 oklch(0.205 0.000 0.0) gives 6.39:1
+dark: 5 tokens, 2 pairs measured, 0 failing
+```
+
+| Option | What it does |
+|---|---|
+| `--json` | Output for tools, with every pair that was measured |
+
+It ends with code 1 when something fails.

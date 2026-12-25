@@ -1,0 +1,56 @@
+contract: 1
+name: breadcrumb
+summary: Shows where a page is, and gives a way back up. For products with three levels or more.
+category: navigation
+
+parts:
+  root: { required: true }
+  list: { required: true }
+  item: { required: true }
+  link: { required: true }
+  icon: { required: false }
+  separator: { required: true, note: An arrow in front of every item except the first. Skipped by screen readers. }
+  page: { required: true, note: "The page you are on. Not a link." }
+
+states: [rest, hover, focus, selected]
+
+tokens:
+  list:
+    gap: space.inline.sm
+  link:
+    color: { rest: color.text.muted, hover: color.text.default }
+    text: type.body.sm
+    min-height: size.target.min
+    radius: radius.sm
+    transition: motion.transition.control
+    focus-ring: color.focus.ring
+  icon:
+    icon-size: size.icon.md
+  separator:
+    color: color.text.muted
+    icon-size: size.icon.sm
+  page:
+    color: color.text.default
+    text: type.body.sm
+
+accessibility:
+  role: navigation
+  name: { required: true, note: Has an English name from the start. Translate it with the rest of the product. }
+  keys: { Enter: activate }
+  focus: { visible: true, order: natural }
+  target: { min: size.target.min, touch: size.target.touch }
+  contrast:
+    - { part: link, on: color.surface.page, min: 4.5, states: [rest, hover] }
+    - { part: page, on: color.surface.page, min: 4.5 }
+    - { part: separator, on: color.surface.page, min: 3 }
+    - { part: focus-ring, on: color.surface.page, min: 3 }
+  current: The last item is marked as the current page.
+
+guidance:
+  do:
+    - Use the same words as the titles of the pages.
+    - Put it above the page title.
+    - End with the page you are on.
+  avoid:
+    - Showing the path someone took. Show where the page belongs.
+    - Using it instead of the main menu.

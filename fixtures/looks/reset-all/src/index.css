@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@theme {
+  --*: initial;
+  --spacing: 4px;
+  --font-body: Inter, sans-serif;
+  --color-ink: #18181b;
+  --color-paper: #fafaf9;
+  --radius-card: 12px;
+  --text-body: 1rem;
+  --breakpoint-wide: 60rem;
+}

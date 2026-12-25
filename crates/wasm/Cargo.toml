@@ -1,0 +1,30 @@
+[package]
+name = "trueline-wasm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+trueline-tokens.workspace = true
+trueline-export.workspace = true
+serde_json.workspace = true
+trueline-recipe = { workspace = true, optional = true }
+trueline-native = { workspace = true, optional = true }
+trueline-contracts = { workspace = true, optional = true }
+# Without `fs`: there are no projects to read in a browser.
+trueline-check = { path = "../check", default-features = false, optional = true }
+
+[features]
+default = ["engine", "exporter", "checker"]
+# Three files, because the editor needs the first at once and the others only when someone asks for them.
+engine = ["dep:trueline-recipe"]
+exporter = ["dep:trueline-recipe", "dep:trueline-native"]
+checker = ["dep:trueline-check", "dep:trueline-contracts"]
+
+# Not the workspace's lints: `boundary.rs` needs unsafe code, and may allow it for itself.
+[lints.rust]
+unsafe_code = "deny"

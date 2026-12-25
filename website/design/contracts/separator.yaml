@@ -1,0 +1,29 @@
+contract: 1
+name: separator
+summary: A quiet line between groups. Try space first, and add a line when space is not enough.
+category: display
+
+parts:
+  root: { required: true }
+
+props:
+  orientation: { values: [horizontal, vertical], default: horizontal, description: "A vertical line is as tall as the row it stands in." }
+
+states: [rest]
+
+tokens:
+  root:
+    border: color.border.default
+    border-width: border.width.thin
+
+accessibility:
+  role: separator
+  decoration: Hide it from screen readers when the groups already have headings.
+
+guidance:
+  do:
+    - Use it between groups, not between every item.
+    - Use a vertical line between short facts on one row.
+  avoid:
+    - A line right below a heading or around a card that already has an edge.
+    - Using the line as the only sign of where a control is.

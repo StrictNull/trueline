@@ -1,0 +1,53 @@
+contract: 1
+name: progress
+summary: Shows how far along something is. Use a spinner for a short wait, and a skeleton while a page loads.
+category: feedback
+
+parts:
+  root: { required: true }
+  label: { required: true, note: What is being worked on. }
+  value: { required: false, note: "A percentage, unless the text is given. Left out when the end is not known." }
+  track: { required: true, note: The whole way. }
+  indicator: { required: true, note: The part that is done. }
+
+props:
+  label: { type: text, required: true }
+  value: { type: number, required: true, description: "From 0 to the maximum, or nothing when the end is not known." }
+  max: { type: number, default: 100 }
+  value-text: { type: text, default: "", description: "Replaces the percentage, such as 86 of 214." }
+  label-hidden: { type: boolean, default: false, description: Shows only the bar. Screen readers still get the label. }
+
+states: [rest]
+
+tokens:
+  root:
+    gap: space.stack.sm
+  label:
+    color: color.text.default
+    text: type.label.md
+  value:
+    color: color.text.muted
+    text: type.body.sm
+  track:
+    background: color.surface.sunken
+    radius: radius.full
+  indicator:
+    background: color.marker
+    radius: radius.full
+
+accessibility:
+  role: progressbar
+  name: { required: true, from: label }
+  contrast:
+    - { part: label, on: color.surface.page, min: 4.5 }
+    - { part: value, on: color.surface.page, min: 4.5 }
+    - { part: indicator, on: track, min: 3 }
+  loading: The bar pulses when the end is not known. With reduced motion it stands still and is paler.
+
+guidance:
+  do:
+    - Say what is happening in the label, such as "Importing guests".
+    - Show a number that means something to people when a percentage does not.
+  avoid:
+    - A bar that jumps back or stops just before the end.
+    - Using it for a score or for storage that is almost full. Nothing is in progress there.

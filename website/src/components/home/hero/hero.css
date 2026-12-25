@@ -1,0 +1,252 @@
+/* The line's place across the hero, from 0 to 1. Registered, so CSS can animate it and count with it. */
+@property --line {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.55;
+}
+@property --line-top {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.55;
+}
+
+.hero {
+  --top: calc(var(--line-top) * 100%);
+  --bottom: calc(var(--line) * 100%);
+  --true-side: polygon(0 0, var(--top) 0, var(--bottom) 100%, 0 100%);
+  --string: polygon(
+    calc(var(--top) - 1px) 0,
+    calc(var(--top) + 1px) 0,
+    calc(var(--bottom) + 1px) 100%,
+    calc(var(--bottom) - 1px) 100%
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero:not([data-ready]) {
+    animation:
+      hero-weight 1500ms cubic-bezier(0.65, 0, 0.15, 1) 250ms backwards,
+      hero-string 1500ms cubic-bezier(0.75, 0, 0.1, 1) 330ms backwards;
+  }
+}
+@keyframes hero-weight {
+  from {
+    --line: 0;
+  }
+}
+@keyframes hero-string {
+  from {
+    --line-top: 0;
+  }
+}
+
+.hero-true {
+  clip-path: var(--true-side);
+}
+.hero-string {
+  clip-path: var(--string);
+}
+.hero-bob {
+  left: calc(var(--line) * 100%);
+  transform: translateX(-50%) rotate(var(--lean, 0deg));
+  transform-origin: 50% 0;
+}
+
+/* Straight next to the line, and worse the further away it is. */
+.hero-letter {
+  --drift: clamp(0, (var(--at, 1) - var(--line)) * 8, 1);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform: translateY(calc(var(--lift) * var(--drift))) rotate(calc(var(--turn) * var(--drift)));
+  font-family: "Archivo Variable";
+  font-variation-settings:
+    "wght" calc(700 + (var(--weight) - 700) * var(--drift)),
+    "wdth" calc(125 + (var(--width) - 125) * var(--drift));
+}
+
+/* The product screen that the line passes over. Both versions share their skeleton, so they meet at the line. */
+.hero-orders {
+  --from: 0.4;
+  position: absolute;
+  top: 52%;
+  left: calc(var(--from) * 100%);
+  width: 60%;
+}
+.orders-row {
+  display: grid;
+  grid-template-columns: 4rem 1.4fr 1fr 6.5rem 8rem;
+  align-items: center;
+  column-gap: 1.25rem;
+  min-height: 3rem;
+  padding-inline: 1.5rem;
+}
+
+/* Everything below is wrong on purpose. It shows what a screen looks like after many prompts. */
+.drifted {
+  border: 1px solid #d8d8e6;
+  border-radius: 22px;
+  background: #fdfdff;
+  color: #1f2937;
+  font-family: "Archivo Variable", sans-serif;
+  /* Turns around the point where the line crosses it, so the two halves always meet. */
+  transform: rotate(1.6deg);
+  transform-origin: calc((var(--line) - var(--from)) / 0.6 * 100%) 30%;
+}
+.drifted-cta {
+  padding: 9px 26px 12px;
+  border-radius: 99px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 17px;
+}
+.drifted-command {
+  padding: 13px 16px 11px;
+  border-radius: 4px;
+  background: #1e1e2e;
+  color: #cdd6f4;
+  font: 13px "Martian Mono Variable";
+}
+.drifted-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 19px 30px 15px 24px;
+}
+.drifted-title {
+  font-size: 21px;
+  font-weight: 800;
+}
+.drifted-date {
+  font-size: 13px;
+  color: #8b93a3;
+}
+.drifted-actions {
+  display: flex;
+  align-items: flex-start;
+  gap: 17px;
+}
+.drifted-export {
+  padding: 6px 19px;
+  border-radius: 99px;
+  background: #e5e7eb;
+  color: #4b5563;
+  font-size: 15px;
+}
+.drifted-add {
+  padding: 13px 18px;
+  border-radius: 14px;
+  background: linear-gradient(120deg, #6366f1, #a855f7);
+  box-shadow: 0 8px 22px #a855f766;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+.drifted-head {
+  min-height: 34px;
+  color: #a7adba;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.drifted-row {
+  border-top: 1px solid #ececf4;
+  font-size: 14px;
+}
+.drifted-row:nth-of-type(odd) {
+  min-height: 57px;
+  background: #f5f3ff;
+  font-size: 15.5px;
+}
+.drifted-row > :nth-child(1) {
+  color: #3b82f6;
+}
+.drifted-row > :nth-child(4) {
+  padding-inline-start: 14px;
+}
+.drifted-row:nth-of-type(odd) > :nth-child(4) {
+  padding-inline-start: 0;
+  font-weight: 700;
+}
+.drifted-status {
+  padding: 3px 11px;
+  border-radius: 99px;
+  background: #22c55e;
+  color: #fff;
+  font-size: 12px;
+}
+.drifted-row:nth-of-type(4) .drifted-status {
+  border-radius: 3px;
+  background: none;
+  color: #16a34a;
+  font-size: 15px;
+  text-transform: lowercase;
+}
+.drifted-row:nth-of-type(5) .drifted-status {
+  border: 2px solid #c4b5fd;
+  background: none;
+  color: #8b5cf6;
+}
+.drifted-row:nth-of-type(6) .drifted-status {
+  border-radius: 6px;
+  background: #f97316;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+/* A ring drawn with a carpenter's pencil, around the thing it is about. */
+.note {
+  position: relative;
+}
+.note > svg {
+  position: absolute;
+  inset: -0.75rem -1rem;
+  width: calc(100% + 2rem);
+  height: calc(100% + 1.5rem);
+  overflow: visible;
+  fill: none;
+  stroke: #b0000f;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.note > b {
+  position: absolute;
+  bottom: calc(100% + 0.85rem);
+  right: 0;
+  color: #b0000f;
+  font: 600 0.875rem/1 "Archivo Variable";
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  transform: rotate(-3deg);
+}
+
+@media (width < 60rem) {
+  /* Below the text. Only the top of it adds to the height, and the edge of the hero cuts off the rest. */
+  .hero-orders {
+    --from: 0;
+    position: relative;
+    top: auto;
+    left: auto;
+    height: 14rem;
+    margin-top: 2.5rem;
+    width: 44rem;
+  }
+  .drifted {
+    transform-origin: calc(var(--line) * 50vw) 30%;
+  }
+}
+@media (width < 40rem) {
+  .orders-row {
+    grid-template-columns: 3rem 1fr 5rem 6rem;
+    column-gap: 0.75rem;
+    padding-inline: 1rem;
+  }
+  .orders-wide {
+    display: none;
+  }
+  .hero-orders {
+    width: 30rem;
+  }
+}

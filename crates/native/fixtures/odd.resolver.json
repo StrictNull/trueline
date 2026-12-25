@@ -1,0 +1,89 @@
+{
+  "version": "2025-10-01",
+  "sets": {
+    "base": {
+      "sources": [
+        {
+          "primitive": { "$type": "color", "secret": { "$value": { "colorSpace": "oklch", "components": [0.7, 0.3, 145] } } },
+          "color": {
+            "$type": "color",
+            "$description": "Names that are reserved words somewhere, and colours that sRGB cannot show.",
+            "text": {
+              "default": { "$value": { "colorSpace": "srgb", "components": [0.1, 0.1, 0.1] }, "$description": "Ends */ a comment, costs $5 and has {braces.here}.\nTwo lines.\rThree." },
+              "class": { "$value": "{primitive.secret}" },
+              "in": { "$value": { "colorSpace": "display-p3", "components": [1, 0, 0] } },
+              "self": { "$value": { "colorSpace": "srgb", "components": [1, 0, 0], "alpha": 0.5 }, "$deprecated": "Use color.text.in.\rNot this one." },
+              "blå": { "$value": { "colorSpace": "srgb", "components": [0, 0, 1] } }
+            },
+            "action": {
+              "new": { "bg": { "$value": "{color.text.class}", "$description": "Fill." }, "fg": { "$value": "{color.text.default}" } },
+              "default": { "bg": { "$value": "{color.text.in}" }, "fg": { "$value": "{color.text.default}" } },
+              "odd": { "bg": { "$value": "{color.text.in}" } }
+            },
+            "2024": { "$value": "{color.text.default}" }
+          },
+          "custom": {
+            "is": { "$type": "number", "$value": 0.5 },
+            "hashCode": { "$type": "number", "$value": -2 },
+            "ink": { "$type": "color", "$value": "{color.text.default}" },
+            "line": {
+              "$type": "border",
+              "$value": { "color": "{color.text.in}", "width": { "value": 1.5, "unit": "px" }, "style": { "dashArray": [{ "value": 4, "unit": "px" }, { "value": 0.125, "unit": "rem" }], "lineCap": "round" } }
+            },
+            "dots": { "$type": "strokeStyle", "$value": "dotted" },
+            "sunset": {
+              "$type": "gradient",
+              "$value": [{ "color": "{color.text.class}", "position": 0 }, { "color": "{color.text.in}", "position": 1 }]
+            },
+            "raised": {
+              "$type": "shadow",
+              "$value": { "color": "{color.text.self}", "offsetX": { "value": -1, "unit": "px" }, "offsetY": { "value": 2, "unit": "px" }, "blur": { "value": 0, "unit": "px" }, "spread": { "value": -1, "unit": "px" } }
+            },
+            "bounce": { "$type": "cubicBezier", "$value": [0.3, -0.5, 0.7, 1.4] },
+            "slow": { "$type": "duration", "$value": { "value": 1.5, "unit": "s" } },
+            "tight": { "$type": "number", "$value": -0.02, "$extensions": { "dev.trueline": { "unit": "em" } } },
+            "loud": {
+              "$type": "typography",
+              "$value": { "fontFamily": ["Bob's Font", "serif"], "fontSize": { "value": 20, "unit": "px" }, "fontWeight": "extra-black", "letterSpacing": { "value": -0.5, "unit": "px" }, "lineHeight": 1 }
+            }
+          },
+          "border": { "width": { "focus": { "$type": "dimension", "$value": { "value": 2, "unit": "px" } } } },
+          "gap": { "while": { "$type": "dimension", "$value": { "value": 0.75, "unit": "rem" }, "$description": "In C:\\users. Ends \\u002a\\u002f here." } }
+        }
+      ]
+    }
+  },
+  "modifiers": {
+    "theme": {
+      "default": "light",
+      "contexts": {
+        "light": [],
+        "dark": [
+          {
+            "color": { "$type": "color", "text": { "default": { "$value": { "colorSpace": "srgb", "components": [1, 1, 1] } } } },
+            "custom": {
+              "raised": {
+                "$type": "shadow",
+                "$value": [
+                  { "color": "{color.text.self}", "offsetX": { "value": 0, "unit": "px" }, "offsetY": { "value": 4, "unit": "px" }, "blur": { "value": 8, "unit": "px" }, "spread": { "value": 0, "unit": "px" } },
+                  { "color": "{color.text.default}", "offsetX": { "value": 0, "unit": "px" }, "offsetY": { "value": 1, "unit": "px" }, "blur": { "value": 0, "unit": "px" }, "spread": { "value": 0, "unit": "px" }, "inset": true }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "contrast": {
+      "default": "standard",
+      "contexts": { "standard": [], "more": [{ "border": { "width": { "focus": { "$type": "dimension", "$value": { "value": 4, "unit": "px" } } } } }] }
+    },
+    "density": {
+      "default": "comfortable",
+      "contexts": { "comfortable": [], "compact": [{ "gap": { "while": { "$type": "dimension", "$value": { "value": 0.5, "unit": "rem" } } } }] }
+    }
+  },
+  "resolutionOrder": [
+    { "$ref": "#/sets/base" }, { "$ref": "#/modifiers/theme" }, { "$ref": "#/modifiers/contrast" }, { "$ref": "#/modifiers/density" }
+  ]
+}

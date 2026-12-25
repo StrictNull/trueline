@@ -1,0 +1,2 @@
+/* Has Tailwind too, and comes first by its name. The components belong to app.css. */
+@import "tailwindcss";

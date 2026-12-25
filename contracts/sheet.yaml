@@ -1,0 +1,85 @@
+contract: 1
+name: sheet
+summary: A panel that slides in from an edge of the screen, for details or a longer form that belongs to the page behind it. Use a dialog for a short task.
+category: overlays
+
+parts:
+  root: { required: true }
+  backdrop: { required: true, note: Covers the page behind. }
+  trigger: { required: false, note: Usually a button. Gets focus back when the sheet closes. }
+  header: { required: true }
+  title: { required: true }
+  description: { required: false }
+  body: { required: false, note: Scrolls when the content is long. A line shows that there is more above or below. }
+  scrollbar: { required: false }
+  footer: { required: false, note: Buttons. Stays at the bottom. The main one is last. }
+  close: { required: true, note: "A small ghost button with only an icon. It is the last one that gets focus." }
+
+props:
+  side: { values: [start, end, top, bottom], default: end, description: The edge it comes from. Start and end follow the reading direction. }
+  close-label: { type: text, default: Close, description: Name of the close button. Translate it. }
+
+states: [closed, open, focus]
+
+tokens:
+  root:
+    background: color.surface.overlay
+    color: color.text.on-overlay
+    border: color.border.default
+    border-width: border.width.thin
+    radius: radius.overlay
+    shadow: shadow.modal
+    max-width: size.container.form
+    padding: space.inset.card
+    gap: space.stack.md
+    layer: layer.modal
+    transition: motion.transition.overlay
+    focus-ring: color.focus.ring
+  backdrop:
+    background: color.surface.scrim
+    transition: motion.transition.overlay
+  header:
+    gap: space.stack.sm
+  title:
+    color: color.text.on-overlay
+    text: type.title.md
+  description:
+    color: color.text.muted
+    text: type.body.sm
+  body:
+    border: color.border.default
+    border-width: border.width.thin
+    focus-ring: color.focus.ring
+  scrollbar:
+    background: color.border.strong
+    radius: radius.full
+  footer:
+    gap: space.inline.md
+
+accessibility:
+  role: dialog
+  name: { required: true, from: title }
+  keys: { Escape: close, Tab: next, Shift+Tab: previous }
+  focus:
+    visible: true
+    starts-on: the first control in the content
+    stays-inside: true
+    returns-to: trigger
+  contrast:
+    - { part: title, on: root, min: 4.5 }
+    - { part: description, on: root, min: 4.5 }
+    - { part: scrollbar, on: root, min: 3 }
+    - { part: focus-ring, on: root, min: 3 }
+  page-behind:
+    scrolls: false
+    readable: false
+  small-screens: Leaves a strip of the page visible, so people see where they are and can press it to close.
+
+guidance:
+  do:
+    - Use the end side for details of something in a list.
+    - Use the bottom side for a few choices on a phone.
+    - Keep the same side for the same purpose everywhere.
+  avoid:
+    - Putting the only copy of important information in a sheet. It has no address to link to.
+    - Opening a sheet from a sheet.

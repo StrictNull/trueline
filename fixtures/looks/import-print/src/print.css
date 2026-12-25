@@ -1,0 +1,2 @@
+/* Paper is white, also when the screen is dark. */
+:root, .dark { --background: #ffffff; --foreground: #000000; --primary: #000000; }

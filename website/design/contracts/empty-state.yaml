@@ -1,0 +1,55 @@
+contract: 1
+name: empty-state
+summary: Takes the place of a list or a table with nothing in it. Says why it is empty and what to do next.
+category: feedback
+
+parts:
+  root: { required: true }
+  icon: { required: false, note: "Repeats the title, so screen readers skip it." }
+  title: { required: true, note: A heading. }
+  description: { required: false }
+  action: { required: false, note: One main button at most. }
+
+states: [rest]
+
+tokens:
+  root:
+    padding: space.inset.card
+    gap: space.stack.sm
+    max-width: size.container.form
+  icon:
+    background: color.surface.sunken
+    color: color.text.muted
+    height: size.control.lg
+    width: size.control.lg
+    radius: radius.control
+    icon-size: size.icon.lg
+  title:
+    color: color.text.default
+    text: type.heading.md
+  description:
+    color: color.text.muted
+    text: type.body.sm
+  action:
+    gap: space.inline.md
+    padding: space.stack.md
+
+accessibility:
+  role: none
+  name: { required: false }
+  contrast:
+    - { part: title, on: color.surface.page, min: 4.5 }
+    - { part: title, on: color.surface.raised, min: 4.5 }
+    - { part: description, on: color.surface.page, min: 4.5 }
+    - { part: icon, on: icon, min: 3 }
+  announce: When a search or a filter empties the list, say so in a place that screen readers announce.
+
+guidance:
+  do:
+    - Say what will be here, such as "No events yet".
+    - Give one clear next step.
+    - Repeat what people searched for when nothing was found.
+  avoid:
+    - Using it for an error. Say what went wrong in a callout.
+    - Blaming people, or trying to be funny.
+    - Showing it while the list is still loading. Use a skeleton.

@@ -1,0 +1,160 @@
+contract: 1
+name: file-input
+summary: Chooses one or several files, such as a profile photo or attachments. Files can also be dropped on it. It does not send them.
+category: forms
+
+parts:
+  root: { required: true }
+  area: { required: false, note: The dashed box to press or drop files on. Used by the area variant. }
+  row: { required: false, note: One box as high as an input. Used by the compact variant. A single file is shown inside it. }
+  trigger: { required: true, note: "Looks like a button and says what a press does. The whole box can be pressed." }
+  drop-text: { required: false, note: Says that files can be dropped. Not shown on touch screens or when it is disabled. }
+  hint: { required: false, note: Which files are allowed and how large they can be. Read as part of the description. Stays readable when it is disabled. }
+  placeholder: { required: false, note: Says in the compact variant that nothing is chosen. }
+  message: { required: false, note: Says which file was refused and what is allowed. }
+  message-icon: { required: false, note: Shown with the message. }
+  list: { required: false, note: The chosen files. }
+  item: { required: false }
+  preview: { required: false, note: "A small picture of an image, or an icon for other files. Screen readers skip it." }
+  name: { required: false }
+  size: { required: false, note: Left out of the compact variant when there is little room. }
+  remove: { required: false, note: Named after the file it removes. }
+  status: { required: true, note: "Only for screen readers. Says what was added, removed or refused." }
+
+props:
+  variant: { values: [area, compact], default: area, description: Compact is one row for tight forms and for changing a photo. }
+  size: { values: [sm, md, lg], default: md, description: Same heights as the button. }
+  multiple: { type: boolean, default: false, description: New files are added to the ones already chosen. Without it a new file takes the place of the old one. }
+  disabled: { type: boolean, default: false }
+  accept: { type: text, default: "", description: "Kinds of files that are allowed, such as image/*,.pdf. Other files are refused." }
+  max-size: { type: number, default: 0, description: Largest size of one file in bytes. 0 means no limit. }
+  hint: { type: text, default: "", description: "Shown with the button, such as PDF or JPG up to 5 MB." }
+  choose-label: { type: text, default: Choose file, description: Text of the button. Choose files when several are allowed. }
+  replace-label: { type: text, default: Replace file, description: Text of the button when one file is allowed and there is one. }
+  drop-label: { type: text, default: or drop it here, description: Follows the button. }
+  empty-label: { type: text, default: No file chosen, description: Shown in the compact variant while nothing is chosen. }
+  chosen-label: { type: text, default: "{count} chosen", description: Shown in the compact variant when several files are allowed. }
+  remove-label: { type: text, default: Remove, description: Read before the name of the file. }
+  added-label: { type: text, default: "{name} added", description: Announced when files are added. }
+  removed-label: { type: text, default: "{name} removed", description: Announced when a file is removed. }
+  too-large-message: { type: text, default: "{name} is too large. The largest size is {max}.", description: Shown when a file is larger than the limit. }
+  wrong-kind-message: { type: text, default: "{name} cannot be used here. Allowed: {kinds}.", description: Shown when a file is of the wrong kind. }
+  kinds: { type: text, default: "", description: "What to call the allowed kinds in the message. Made from accept when it is left out." }
+
+states: [rest, hover, focus, pressed, selected, disabled, invalid]
+
+tokens:
+  root:
+    gap: space.stack.sm
+  area:
+    background: { rest: color.surface.field, selected: color.surface.selected }
+    border: { rest: color.border.control, selected: color.action.primary.border, invalid: color.status.danger.solid, disabled: color.border.default }
+    border-width: border.width.thin
+    padding: space.inset.card
+    gap: space.stack.sm
+    radius: radius.control
+    transition: motion.transition.control
+    focus-ring: color.focus.ring
+  row:
+    background: { rest: color.surface.field, selected: color.surface.selected }
+    color: color.text.default
+    border: { rest: color.border.control, selected: color.action.primary.border, invalid: color.status.danger.solid, disabled: color.border.default }
+    border-width: border.width.thin
+    height: "size.control.{size}"
+    padding: "space.inset.{size}"
+    gap: space.inline.sm
+    radius: radius.control
+    text: "type.label.{size}"
+    transition: motion.transition.control
+    focus-ring: color.focus.ring
+  trigger:
+    background: { rest: color.action.secondary.bg, hover: color.action.secondary.bg-hover, pressed: color.action.secondary.bg-pressed }
+    color: { rest: color.action.secondary.fg, hover: color.action.secondary.fg-hover, pressed: color.action.secondary.fg-hover }
+    border: color.action.secondary.border
+    border-width: border.width.thin
+    height: "size.control.{size}"
+    padding: "space.inset.{size}"
+    gap: space.inline.sm
+    radius: radius.control
+    text: "type.label.{size}"
+    icon-size: "size.icon.{size}"
+    opacity: { disabled: opacity.disabled }
+    transition: motion.transition.control
+  drop-text:
+    color: { rest: color.text.muted, selected: color.text.on-selected }
+    text: type.body.sm
+  hint:
+    color: { rest: color.text.muted, selected: color.text.on-selected }
+    text: type.body.sm
+  placeholder:
+    color: { rest: color.text.muted, selected: color.text.on-selected }
+  message:
+    color: color.status.danger.fg
+    text: type.body.sm
+    gap: space.inline.sm
+  message-icon:
+    color: color.status.danger.fg
+    icon-size: size.icon.md
+  list:
+    gap: space.stack.sm
+  item:
+    background: color.surface.field
+    border: color.border.default
+    border-width: border.width.thin
+    radius: radius.control
+    gap: space.inline.md
+  preview:
+    background: color.surface.sunken
+    color: color.text.muted
+    icon-size: size.icon.md
+  name:
+    color: { rest: color.text.default, selected: color.text.on-selected }
+    text: type.label.md
+  size:
+    color: { rest: color.text.muted, selected: color.text.on-selected }
+    text: type.caption.md
+  remove:
+    background: { rest: color.action.ghost.bg, hover: color.action.ghost.bg-hover, pressed: color.action.ghost.bg-pressed }
+    color: { rest: color.action.ghost.fg, hover: color.action.ghost.fg-hover, pressed: color.action.ghost.fg-hover }
+    icon-size: size.icon.sm
+    opacity: { disabled: opacity.disabled }
+    focus-ring: color.focus.ring
+
+accessibility:
+  role: button
+  name:
+    required: true
+    from: label
+    note: "The label comes from the field around it. The text of the button is read after it."
+  keys: { Enter: activate, Space: activate }
+  focus: { visible: true, order: "The box first, then the button to remove each file." }
+  target: { min: size.target.min, touch: size.target.touch }
+  contrast:
+    - { part: trigger, on: trigger, min: 4.5, states: [rest, hover, pressed] }
+    - { part: drop-text, on: area, min: 4.5, states: [rest, selected] }
+    - { part: hint, on: area, min: 4.5, states: [rest, selected] }
+    - { part: placeholder, on: row, min: 4.5, states: [rest, selected] }
+    - { part: row, on: row, min: 4.5 }
+    - { part: name, on: item, min: 4.5 }
+    - { part: size, on: item, min: 4.5 }
+    - { part: preview, on: preview, min: 3 }
+    - { part: remove, on: remove, min: 3, states: [rest, hover, pressed] }
+    - { part: message, on: color.surface.page, min: 4.5 }
+    - { part: message-icon, on: color.surface.page, min: 3 }
+    - { part: area.border, on: color.surface.page, min: 3, states: [rest, selected, invalid] }
+    - { part: row.border, on: color.surface.page, min: 3, states: [rest, selected, invalid] }
+    - { part: focus-ring, on: color.surface.page, min: 3 }
+  dropping: An extra for people with a mouse. Everything works without it. The box is in the selected state while files are held over it.
+  removing: Focus moves to the button of the next file, then the one before, and then to the box.
+  announce: What was added, removed or refused is said when the screen reader has finished what it is saying.
+
+guidance:
+  do:
+    - Put it in a field, so it gets a visible label.
+    - Say before people choose which files are allowed and how large they can be.
+    - Use the compact variant for one file in a form with other fields.
+    - Check the files again where they are received. The check here only helps people.
+  avoid:
+    - Telling people to drop files without a button that does the same.
+    - Refusing common kinds of files without a reason.
+    - Asking for a new choice of files because one of them was refused.

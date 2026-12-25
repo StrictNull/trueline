@@ -1,0 +1,5 @@
+[
+  {"name": "default"},
+  {"name": "default, os dark", "media": {"prefers-color-scheme": "dark"}},
+  {"name": "light", "html": "data-theme=\"light\""}
+]

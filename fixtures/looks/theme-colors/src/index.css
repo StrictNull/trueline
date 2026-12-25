@@ -1,0 +1,27 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme {
+  --color-background: #ffffff;
+  --color-foreground: #18181b;
+  --color-primary: #1d4ed8;
+  --color-border: #e4e4e7;
+}
+
+[data-theme="dark"] {
+  --color-background: #09090b;
+  --color-foreground: #fafafa;
+  --color-primary: #60a5fa;
+  --color-border: #27272a;
+}
+
+@media print {
+  :root {
+    --color-primary: #000000;
+  }
+}
+
+.btn {
+  background: var(--color-primary);
+  border-radius: 6px;
+}

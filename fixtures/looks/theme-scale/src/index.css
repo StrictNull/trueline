@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter Variable", sans-serif;
+  --color-ink: #18181b;
+  --color-ink-pale: rgb(24 24 27 / 60%);
+  --color-brand-500: oklch(0.62 0.19 259.81);
+  --color-brand-600: hsl(221, 83%, 53%);
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.25rem;
+  --text-hero: clamp(2.5rem, 1rem + 5vw, 4.5rem);
+  --text-hero--line-height: 1.05;
+  --text-hero--letter-spacing: -0.03em;
+  --text-hero--font-weight: 650;
+  --spacing: 0.24rem;
+  --spacing-18: 4.5rem;
+  --spacing-gutter: 1.5rem;
+  --breakpoint-3xl: 120rem;
+  --breakpoint-xs: 30rem;
+  --container-8xl: 90rem;
+  --tracking-tight: -0.02em;
+  --leading-tight: 1.15;
+  --radius-md: 0.45rem;
+  --radius-card: 1.25rem;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 24px rgb(0 0 0 / 0.08);
+  --shadow-md: 0 2px 8px rgb(0 0 0 / 0.2);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snappy: cubic-bezier(0.2, 0, 0, 1);
+  --animate-rise: rise 0.4s var(--ease-snappy) both;
+  --blur-xs: 2px;
+  --aspect-poster: 2 / 3;
+  --default-transition-duration: 120ms;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  body { @apply font-sans text-ink; }
+  h1, h2 { font-family: var(--font-display); }
+  a { color: var(--color-brand-600); }
+}
+@layer components {
+  .card { @apply rounded-card shadow-card p-gutter; }
+}
+@utility stack {
+  display: grid;
+  gap: --spacing(4);
+}

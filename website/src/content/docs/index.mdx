@@ -1,0 +1,257 @@
+---
+title: Get started
+description: From an empty folder to a first screen that passes the check, in a new React, Vite and Tailwind 4 app.
+---
+
+Trueline puts a design system in your project as files you own. Tokens are the named colours, sizes and fonts of the design. Contracts say what each component must do. A check then finds code that does not follow them.
+
+In an app that runs React and Tailwind 4, it is three commands. The first two also print which packages to install.
+
+```bash
+npx trueline init
+npx trueline add button card field input
+npx trueline check
+```
+
+The rest of this page does the same from an empty folder. If your app already has colours and components, read [Add it to an app you have](/docs/existing-app) instead.
+
+## Make the app
+
+You need Node.js. Make a React app with Vite and add Tailwind 4:
+
+```bash
+npm create vite@latest my-app -- --template react-ts --no-interactive
+cd my-app
+git init
+npm install
+npm install tailwindcss @tailwindcss/vite
+```
+
+Add Tailwind to `vite.config.ts`:
+
+```tsx
+import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+});
+```
+
+Replace everything in `src/index.css` with one line, and empty `src/App.css`. The example styles from Vite would otherwise mix with yours.
+
+```css
+@import "tailwindcss";
+```
+
+## Set up Trueline
+
+```bash
+npx trueline init
+```
+
+```text
+Trueline is set up in my-app.
+
+The app had no theme of its own, so it starts with a complete one in design/tokens. Every page gets its background, text colour and font.
+
+Made
+  design/  (12 files: tokens, settings, words and room for contracts)
+  .claude/skills/trueline/SKILL.md
+  AGENTS.md
+  DESIGN.md
+
+Changed
+  src/index.css
+
+Fonts
+  The design uses Inter. Trueline does not load fonts, so the app has to.
+  npm install @fontsource/inter
+```
+
+The output goes on with what to do next. Install Trueline in the project, so everyone who works on it has the same version, and the font of the design:
+
+```bash
+npm install --save-dev trueline
+npm install @fontsource/inter
+```
+
+Put these lines at the top of `src/main.tsx`. Without them you see the font of the system.
+
+```tsx
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/inter/700.css";
+```
+
+To start with another design, choose one in [the editor](/editor). It gives you a short code, and `npx trueline init --recipe <code>` starts with that design.
+
+## Add components
+
+```bash
+npx trueline add button card field input
+npm install @base-ui/react class-variance-authority clsx lucide-react tailwind-merge
+```
+
+The first command copies the components into `src/components/ui`. They are yours to change. You also get a badge, a checkbox and a switch, because the examples of the card and the field use them. `npx trueline add --list` shows [every component](/components) and what it is for.
+
+## Build a screen
+
+Replace `src/App.tsx`. You can delete `src/App.css`.
+
+```tsx
+import { Button } from "./components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./components/ui/card";
+import { Field, FieldDescription, FieldLabel } from "./components/ui/field";
+import { Input } from "./components/ui/input";
+
+export default function App() {
+  return (
+    <main className="mx-auto max-w-form p-gutter">
+      <Card>
+        <CardHeader>
+          <CardTitle>New event</CardTitle>
+          <CardDescription>You can change this until tickets are on sale.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form className="flex flex-col items-start gap-stack-md">
+            <Field>
+              <FieldLabel>Event name</FieldLabel>
+              <Input name="name" />
+              <FieldDescription>Printed on the ticket.</FieldDescription>
+            </Field>
+            <Button type="submit">Save event</Button>
+          </form>
+        </CardContent>
+      </Card>
+    </main>
+  );
+}
+```
+
+`max-w-form`, `p-gutter` and `gap-stack-md` are classes that come from tokens. The table in `AGENTS.md` lists all of them. Start the app with `npm run dev` to see the screen.
+
+## Run the check
+
+```bash
+npx trueline check
+```
+
+```text
+.  (16 files, Tailwind 4, themes: light, dark (not turned on yet), contrast-more, contrast-more-dark (not turned on yet), enforced)
+  0 blocking
+
+Not checked, needs a person: meaningful alt text, focus order, clear labels and errors, screen reader experience, captions.
+```
+
+`enforced` means that every problem blocks, because there is no list of old ones. An app that had problems before Trueline came [starts with such a list](/docs/migration#the-list-of-old-problems).
+
+Now see it fail. Swap the button for a plain one with values of its own:
+
+```tsx
+<button className="bg-blue-600 px-[18px] text-white">Save event</button>
+```
+
+```text
+  src/App.tsx:21:32  palette-class  bg-blue-600
+        Raw palette colour. Use the `info` token if that is what it means.
+        use: bg-info (suggestion)
+  src/App.tsx:21:44  raw-size  px-[18px]
+        `18px` has a name on the scale: `px-4.5`.
+        use: px-4.5 (suggestion)
+  2 blocking: palette-class 1, raw-size 1
+  1 warning: palette-class 1
+```
+
+A blocking finding makes the command fail with exit code 1, so it can stop a commit or a build. A warning does not. A suggestion is only that: here the right fix is to put `Button` back. [The check](/docs/check) explains the rest of the output, and [Every rule](/docs/rules) explains each rule.
+
+"Not turned on yet" means that nothing in the app shows the dark theme. It is ready: put the class `dark` on the `html` element. See [Themes and other modes](/docs/modes).
+
+## Change the brand colour
+
+Commit what you have first, so you can compare. The quick way is [the editor](/editor). Choose a design, press "Use this design" and copy the code that stands behind `--recipe`. Then run this:
+
+```bash
+npx trueline restyle 1-b0f766e-r12
+```
+
+```text
+The project has a new design.
+
+  Brand colour   #1a4fb7 to #0f766e
+  Text           Inter 16px, as before
+  Headings       Inter 600, as before
+  Card corners   14px to 12px
+  Button corners 8px to 7px
+  Density        comfortable, as before
+  Button height  40px, as before
+
+52 tokens changed.
+```
+
+It also writes the generated files again, and says which fonts the design needs. Add `--dry-run` to see the changes first. Tokens you added yourself stay. `npx trueline diff` shows every changed token since the last commit, and the contrast pairs that are below their minimum, came close to it, or got away from it.
+
+By hand, change the token files and run `npx trueline sync`, which writes the generated files again. These steps start from the first design. If you ran the command above, `npx trueline restyle 1` brings it back. The main button takes its colour from these lines in `design/tokens/semantic.json`:
+
+```json
+"bg": {
+  "$value": "{primitive.brand.700}",
+  "$description": "The one main action on a screen."
+},
+```
+
+`primitive.brand` is a range of eleven steps in `design/tokens/primitive.json`, from light to dark. Each step has a lightness, a strength and a hue. To turn the blue into a green, change the hue from `262` to `150` in all eleven. Then run:
+
+```bash
+npx trueline sync
+npx trueline check
+```
+
+```text
+DESIGN.md is out of date, and is written again
+design/trueline.css is out of date, and is written again
+
+2 files written.
+```
+
+The check measures contrast in the tokens too. If you point the button at the lighter `brand.400`, white text on it is too hard to read, and you get options to choose from. With the first blue, this is one of the findings:
+
+```text
+  design/tokens/semantic.json:159:9  contrast-text  color.action.primary.fg on color.action.primary.bg (light)
+        Contrast is 2.49:1 and needs 4.5:1. (WCAG 1.4.3 AA)
+        option: Darken the background, #4f75bd oklch(0.569 0.119 262.0) gives 4.55:1
+        option: Darken the foreground, #3a3a3a oklch(0.350 0.000 0.0) gives 4.55:1
+        option: Use dark text on the current background, #171717 oklch(0.205 0.000 0.0) gives 7.17:1
+```
+
+## What the files are for
+
+Commit all of them, also the generated ones.
+
+| File | What it is for | Who changes it |
+|---|---|---|
+| `design/tokens/` | The values of the design. `semantic.json` has the names that code uses, `primitive.json` the raw ranges behind them, and `modes/` what differs in dark, high contrast, compact and reduced motion | You |
+| `design/tokens.resolver.json` | How the token files are combined | You, when you add a file |
+| `design/contracts/` | One file per component: its parts, options, states, tokens and accessibility | You |
+| `design/examples/` | How each component is used, for people and agents | You |
+| `design/voice.yaml` | Words to avoid, and how to use capitals. See [Words](/docs/rules#words) | You |
+| `design/trueline.json` | Settings: where components, styles and the helper go, and which design this one builds on | You |
+| `design/shared/` | A copy of that design, if there is one. See [Share a design](/docs/sharing) | Trueline |
+| `design/lock.json` | What Trueline wrote and which design you started with, so it can see what was changed | Trueline |
+| `src/components/ui/` | The components | You |
+| `design/trueline.css` | The tokens as Tailwind classes and CSS variables | Trueline |
+| `src/lib/trueline.ts` | `cn`, which joins class names and knows the names of your tokens. It comes with the first component | Trueline |
+| `DESIGN.md` | The design in one page, for agents and people | Trueline |
+| `AGENTS.md` | A section with the steps and class names for agents. The rest of the file is yours | Trueline, only its section |
+| `.claude/skills/trueline/SKILL.md` | Rules for components, how to read a finding and how to change the design, for Claude Code | Trueline |
+
+`check` blocks when a generated file was edited by hand or is out of date. Only `npx trueline sync --check` looks at the section in `AGENTS.md` too.
+
+## Next
+
+- Let an agent build the next screen: [Work with agents](/docs/agents).
+- Learn how the names work: [Tokens](/docs/tokens).
+- Run the check on every commit: [Check every change](/docs/existing-app#check-every-change).
+- Use the same design in another app: [Share a design](/docs/sharing).

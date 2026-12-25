@@ -1,0 +1,50 @@
+contract: 1
+name: link
+summary: Goes to another page or another place on the page. Use a button to do something on this page.
+category: navigation
+
+parts:
+  root: { required: true }
+  icon: { required: false, shown-when: external, note: "An arrow, on the same line as the last word." }
+
+props:
+  variant: { values: [inline, standalone], default: inline, description: "Inline goes in running text and is always underlined. Standalone goes on its own line." }
+  external: { type: boolean, default: false, description: "Opens in a new tab, and says so." }
+
+states: [rest, hover, focus]
+
+tokens:
+  root:
+    color: color.text.link
+    text: type.label.md
+    radius: radius.sm
+    gap: space.inline.sm
+    min-height: size.target.min
+    focus-ring: color.focus.ring
+  icon:
+    icon-size: size.icon.sm
+
+accessibility:
+  role: link
+  name: { required: true, from: root }
+  keys: { Enter: activate }
+  focus: { visible: true, order: natural }
+  target: { min: size.target.min, touch: size.target.touch }
+  contrast:
+    - { part: root.color, on: color.surface.page, min: 4.5 }
+    - { part: root.color, on: color.surface.raised, min: 4.5 }
+    - { part: root.color, on: color.surface.overlay, min: 4.5 }
+    - { part: root.color, on: color.surface.sunken, min: 4.5 }
+    - { part: root.color, on: color.surface.selected, min: 4.5 }
+    - { part: focus-ring, on: color.surface.page, min: 3 }
+  inline: Links in running text are as tall as the line. WCAG 2.5.8 makes an exception for them.
+  external: A screen reader hears that the link opens in a new tab.
+
+guidance:
+  do:
+    - Write link text that makes sense on its own, such as "Read about refunds".
+    - Use inline inside a sentence, so the underline shows that it is a link.
+  avoid:
+    - Link text such as "Click here" or "Read more" alone.
+    - Opening pages of the same product in a new tab.
+    - Using a link to save, delete or send something. Use a button.

@@ -1,0 +1,101 @@
+contract: 1
+name: select
+summary: Chooses from a list that opens. Good for 5 to 15 choices. Use a radio group for fewer and a combobox for more.
+category: forms
+
+parts:
+  root: { required: true, note: The closed control. Shows the chosen option. }
+  value: { required: true }
+  placeholder: { required: false, shown-when: empty }
+  icon: { required: true, note: Shows that a list opens. }
+  popup: { required: true, shown-when: open }
+  item: { required: true }
+  item-indicator: { required: true, shown-when: selected, note: A tick beside the chosen option. }
+  group-label: { required: false }
+  separator: { required: false }
+
+props:
+  size: { values: [sm, md, lg], default: md, description: Same heights as the button. }
+  multiple: { type: boolean, default: false }
+  disabled: { type: boolean, default: false }
+  read-only: { type: boolean, default: false }
+
+states: [rest, hover, focus, open, selected, empty, disabled, invalid, read-only]
+
+tokens:
+  root:
+    background:
+      rest: color.surface.field
+      hover: color.surface.sunken
+      open: color.surface.sunken
+      read-only: color.surface.sunken
+    border: { rest: color.border.control, invalid: color.status.danger.solid, read-only: color.border.default }
+    border-width: border.width.thin
+    height: "size.control.{size}"
+    padding: "space.inset.{size}"
+    gap: space.inline.sm
+    radius: radius.control
+    opacity: { disabled: opacity.disabled }
+    transition: motion.transition.control
+    focus-ring: color.focus.ring
+  value:
+    color: color.text.default
+    text: "type.label.{size}"
+  placeholder:
+    color: color.text.muted
+    text: "type.label.{size}"
+  icon:
+    color: color.text.muted
+    icon-size: "size.icon.{size}"
+  popup:
+    background: color.surface.overlay
+    color: color.text.on-overlay
+    border: color.border.default
+    border-width: border.width.thin
+    radius: radius.overlay
+    shadow: shadow.overlay
+    transition: motion.transition.overlay
+    layer: layer.dropdown
+  item:
+    background: { rest: color.surface.overlay, hover: color.action.ghost.bg-hover, focus: color.action.ghost.bg-hover }
+    color: { rest: color.text.on-overlay, hover: color.action.ghost.fg-hover, focus: color.action.ghost.fg-hover }
+    text: type.body.sm
+    min-height: size.control.sm
+    gap: space.inline.md
+    opacity: { disabled: opacity.disabled }
+    focus-ring: color.focus.ring
+  item-indicator:
+    icon-size: size.icon.md
+  group-label:
+    color: color.text.muted
+    text: type.caption.md
+  separator:
+    background: color.border.default
+
+accessibility:
+  role: combobox
+  name:
+    required: true
+    from: label
+    note: The label comes from the field around it. Pressing the label moves to the select without opening it.
+  keys: { Enter: open, Space: open, ArrowDown: open, ArrowUp: open, Escape: close }
+  focus: { visible: true, order: natural, on-open: The chosen option, on-close: The closed control }
+  target: { min: size.target.min, touch: size.target.touch }
+  contrast:
+    - { part: value, on: root, min: 4.5, states: [rest, hover, open, read-only] }
+    - { part: placeholder, on: root, min: 4.5, states: [rest, hover, open, read-only] }
+    - { part: icon, on: root, min: 3, states: [rest, hover, open] }
+    - { part: item, on: item, min: 4.5, states: [rest, hover, focus] }
+    - { part: group-label, on: popup, min: 4.5 }
+    - { part: root.border, on: color.surface.page, min: 3, states: [rest, invalid] }
+    - { part: focus-ring, on: color.surface.page, min: 3 }
+
+guidance:
+  do:
+    - Choose the most common option from the start, when there is one.
+    - Say what to choose while it is empty, such as "Choose a venue".
+    - Put the options in an order people expect, such as by name or by size.
+  avoid:
+    - Using it for yes or no. Use a checkbox or a switch.
+    - Using it to start an action. Use a menu.
+    - Long lists that people have to scroll through. Use a combobox.

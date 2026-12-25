@@ -1,0 +1,13 @@
+:root {
+  --background: #ffffff;
+  --foreground: #18181b;
+  --primary: #1d4ed8;
+  --line: #d4d4d8;
+  --radius: 10px;
+}
+.dark {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --primary: #60a5fa;
+  --line: #3f3f46;
+}

@@ -1,0 +1,257 @@
+{
+  "color": {
+    "$type": "color",
+    "surface": {
+      "page": {
+        "$value": "{primitive.neutral.950}",
+        "$description": "The page itself."
+      },
+      "raised": {
+        "$value": "{primitive.neutral.900}",
+        "$description": "Cards and panels."
+      },
+      "overlay": {
+        "$value": "{primitive.neutral.900}",
+        "$description": "Dialogs, menus and popovers."
+      },
+      "sunken": {
+        "$value": "{primitive.neutral.800}",
+        "$description": "Quiet areas inside a page or card."
+      },
+      "inverse": {
+        "$value": "{primitive.neutral.100}",
+        "$description": "Opposite of the page, for tooltips."
+      },
+      "scrim": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0, 0, 0],
+          "alpha": 0.7
+        },
+        "$description": "Covers the page behind a dialog."
+      },
+      "field": {
+        "$value": "{primitive.neutral.900}",
+        "$description": "Fill of inputs, selects and checkboxes."
+      },
+      "selected": {
+        "$value": "{primitive.brand.950}",
+        "$description": "Chosen rows, options and tabs."
+      }
+    },
+    "text": {
+      "default": {
+        "$value": "{primitive.neutral.50}",
+        "$description": "Normal text."
+      },
+      "muted": {
+        "$value": "{primitive.neutral.300}",
+        "$description": "Supporting text."
+      },
+      "on-inverse": { "$value": "{primitive.neutral.950}" },
+      "disabled": {
+        "$value": "{primitive.neutral.500}",
+        "$description": "Only for controls that are disabled. WCAG has no minimum there."
+      },
+      "link": {
+        "$value": "{primitive.brand.300}",
+        "$description": "Links in running text. Underline them as well."
+      },
+      "link-visited": { "$value": "{primitive.violet.300}" },
+      "on-selected": {
+        "$value": "{primitive.brand.100}",
+        "$description": "Text on chosen rows."
+      }
+    },
+    "action": {
+      "primary": {
+        "bg": {
+          "$value": "{primitive.brand.600}",
+          "$description": "The one main action on a screen."
+        },
+        "bg-hover": {
+          "$value": "{primitive.brand.700}",
+          "$description": "Under the pointer. Made from the colour of the button, so change both together."
+        },
+        "bg-pressed": {
+          "$value": "{primitive.brand.800}",
+          "$description": "While it is pressed. Made from the colour of the button, so change both together."
+        },
+        "fg": { "$value": "{primitive.neutral.0}" },
+        "border": { "$value": "{primitive.brand.500}" }
+      },
+      "secondary": {
+        "bg": {
+          "$value": "{primitive.neutral.900}",
+          "$description": "Other actions."
+        },
+        "bg-hover": {
+          "$value": "{primitive.neutral.800}",
+          "$description": "Under the pointer. Made from the colour of the button, so change both together."
+        },
+        "bg-pressed": {
+          "$value": "{primitive.neutral.700}",
+          "$description": "While it is pressed. Made from the colour of the button, so change both together."
+        },
+        "fg": { "$value": "{primitive.neutral.50}" }
+      },
+      "ghost": {
+        "bg-hover": {
+          "$value": "{primitive.neutral.800}",
+          "$description": "Low-key actions and rows of a menu, under the pointer."
+        },
+        "bg-pressed": {
+          "$value": "{primitive.neutral.700}",
+          "$description": "While it is pressed. Made from the colour under the pointer, so change both together."
+        }
+      },
+      "danger": {
+        "bg": {
+          "$value": "{primitive.red.600}",
+          "$description": "Deletes or cannot be undone."
+        },
+        "bg-hover": {
+          "$value": "{primitive.red.700}",
+          "$description": "Under the pointer. Made from the colour of the button, so change both together."
+        },
+        "bg-pressed": {
+          "$value": "{primitive.red.800}",
+          "$description": "While it is pressed. Made from the colour of the button, so change both together."
+        },
+        "fg": { "$value": "{primitive.neutral.0}" }
+      }
+    },
+    "status": {
+      "success": {
+        "bg": {
+          "$value": "{primitive.green.950}",
+          "$description": "Something worked or is active. Tinted background."
+        },
+        "fg": {
+          "$value": "{primitive.green.200}",
+          "$description": "Text and icons on the tinted background or on the page."
+        },
+        "border": { "$value": "{primitive.green.800}" },
+        "solid": {
+          "$value": "{primitive.green.500}",
+          "$description": "Something worked or is active. Strong fill."
+        },
+        "on-solid": { "$value": "{primitive.neutral.950}" }
+      },
+      "warning": {
+        "bg": {
+          "$value": "{primitive.amber.950}",
+          "$description": "Needs attention, but nothing is broken. Tinted background."
+        },
+        "fg": {
+          "$value": "{primitive.amber.200}",
+          "$description": "Text and icons on the tinted background or on the page."
+        },
+        "border": { "$value": "{primitive.amber.800}" },
+        "solid": {
+          "$value": "{primitive.amber.300}",
+          "$description": "Needs attention, but nothing is broken. Strong fill."
+        },
+        "on-solid": { "$value": "{primitive.neutral.950}" }
+      },
+      "danger": {
+        "bg": {
+          "$value": "{primitive.red.950}",
+          "$description": "Failed, overdue or blocked. Tinted background."
+        },
+        "fg": {
+          "$value": "{primitive.red.200}",
+          "$description": "Text and icons on the tinted background or on the page."
+        },
+        "border": { "$value": "{primitive.red.800}" },
+        "solid": {
+          "$value": "{primitive.red.600}",
+          "$description": "Failed, overdue or blocked. Strong fill."
+        },
+        "on-solid": { "$value": "{primitive.neutral.0}" }
+      },
+      "info": {
+        "bg": {
+          "$value": "{primitive.blue.950}",
+          "$description": "Neutral news. Tinted background."
+        },
+        "fg": {
+          "$value": "{primitive.blue.200}",
+          "$description": "Text and icons on the tinted background or on the page."
+        },
+        "border": { "$value": "{primitive.blue.800}" },
+        "solid": {
+          "$value": "{primitive.blue.400}",
+          "$description": "Neutral news. Strong fill."
+        },
+        "on-solid": { "$value": "{primitive.neutral.950}" }
+      }
+    },
+    "border": {
+      "default": {
+        "$value": "{primitive.neutral.800}",
+        "$description": "Decorative lines. Never the only sign of where a control is."
+      },
+      "strong": {
+        "$value": "{primitive.neutral.400}",
+        "$description": "Lines that must be noticed."
+      },
+      "control": {
+        "$value": "{primitive.neutral.400}",
+        "$description": "Edges of inputs, checkboxes and outline buttons."
+      }
+    },
+    "focus": {
+      "ring": {
+        "$value": "{primitive.brand.300}",
+        "$description": "Keyboard focus."
+      }
+    },
+    "selection": {
+      "bg": {
+        "$value": "{primitive.brand.800}",
+        "$description": "Selected text."
+      },
+      "fg": { "$value": "{primitive.neutral.50}" }
+    },
+    "chart": {
+      "1": { "$value": "{primitive.brand.400}" },
+      "2": {
+        "$value": { "colorSpace": "oklch", "components": [0.7, 0.172, 0] }
+      },
+      "3": {
+        "$value": { "colorSpace": "oklch", "components": [0.62, 0.104, 90] }
+      },
+      "4": {
+        "$value": { "colorSpace": "oklch", "components": [0.55, 0.2, 285] }
+      },
+      "5": {
+        "$value": { "colorSpace": "oklch", "components": [0.86, 0.076, 60] }
+      },
+      "6": {
+        "$value": { "colorSpace": "oklch", "components": [0.86, 0.12, 195] }
+      },
+      "7": {
+        "$value": { "colorSpace": "oklch", "components": [0.55, 0.192, 345] }
+      },
+      "8": {
+        "$value": { "colorSpace": "oklch", "components": [0.78, 0.187, 135] }
+      },
+      "positive": { "$value": "{primitive.green.500}" },
+      "negative": { "$value": "{primitive.red.600}" },
+      "grid": { "$value": "{primitive.neutral.800}" },
+      "axis": { "$value": "{primitive.neutral.300}" }
+    },
+    "sidebar": {
+      "bg": { "$value": "{primitive.neutral.900}" },
+      "fg": { "$value": "{primitive.neutral.50}" },
+      "accent": { "$value": "{primitive.neutral.800}" },
+      "accent-fg": { "$value": "{primitive.neutral.50}" },
+      "border": { "$value": "{primitive.neutral.800}" }
+    },
+    "marker": {
+      "$value": "{primitive.brand.500}",
+      "$description": "Marks what is chosen, and how far something has come. Lines, bars and dots, not text."
+    }
+  }
+}

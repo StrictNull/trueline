@@ -1,0 +1,474 @@
+.root {
+  {type.body.sm:font};
+  -fx-font-size: {type.body.sm:size}px;
+  -fx-background-color: -fx-background;
+  -fx-background: {color.surface.page};
+  -fx-base: {color.action.secondary.bg};
+  -fx-hover-base: {color.action.secondary.bg-hover};
+  -fx-pressed-base: {color.action.secondary.bg-pressed};
+  -fx-body-color: -fx-color;
+  -fx-inner-border: transparent;
+  -fx-inner-border-horizontal: transparent;
+  -fx-inner-border-bottomup: transparent;
+  -fx-body-color-bottomup: -fx-color;
+  -fx-body-color-to-right: -fx-color;
+  -fx-outer-border: {color.border.control};
+  -fx-box-border: {color.border.default};
+  -fx-text-box-border: {color.border.control};
+  -fx-control-inner-background: {color.surface.field};
+  -fx-control-inner-background-alt: {color.surface.field};
+  -fx-text-background-color: {color.text.default};
+  -fx-text-inner-color: {color.text.default};
+  -fx-accent: {color.action.primary.bg};
+  -fx-default-button: {color.action.primary.bg};
+  -fx-focus-color: {color.focus.ring};
+  -fx-faint-focus-color: transparent;
+  -fx-mark-color: {color.text.muted};
+  -fx-mark-highlight-color: transparent;
+  -fx-shadow-highlight-color: transparent;
+  -fx-selection-bar: {color.surface.selected};
+  -fx-selection-bar-text: {color.text.on-selected};
+  -fx-selection-bar-non-focused: {color.surface.selected};
+  -fx-focused-text-base-color: {color.text.on-selected};
+  -fx-focused-mark-color: {color.text.on-selected};
+  -fx-cell-hover-color: {color.action.ghost.bg-hover};
+  -fx-cell-focus-inner-border: {color.focus.ring};
+  -fx-table-cell-border-color: {color.border.default};
+  CHART_COLOR_1: {color.chart.1};
+  CHART_COLOR_2: {color.chart.2};
+  CHART_COLOR_3: {color.chart.3};
+  CHART_COLOR_4: {color.chart.4};
+  CHART_COLOR_5: {color.chart.5};
+  CHART_COLOR_6: {color.chart.6};
+  CHART_COLOR_7: {color.chart.7};
+  CHART_COLOR_8: {color.chart.8};
+}
+
+*:disabled {
+  -fx-opacity: {opacity.disabled};
+}
+
+*:disabled > * {
+  -fx-opacity: 1;
+}
+
+.hyperlink, .hyperlink:visited {
+  -fx-text-fill: {color.text.link};
+  -fx-underline: true;
+}
+
+.card {
+  -fx-background-color: {color.border.default}, {color.surface.raised};
+  -fx-background-insets: 0, {border.width.thin}px;
+  -fx-background-radius: {radius.card}px, {radius.card+-1}px;
+  -fx-padding: {space.inset.card}px;
+  -fx-effect: {shadow.raised};
+}
+
+.button, .toggle-button {
+  -fx-background-color: {color.action.secondary.border}, {color.action.secondary.bg};
+  -fx-background-insets: 0, {border.width.thin}px;
+  -fx-background-radius: {radius.control}px, {radius.control+-1}px;
+  -fx-text-fill: {color.action.secondary.fg};
+  {type.label.md:font};
+  -fx-font-size: {type.label.md:size}px;
+  -fx-min-height: {size.control.md}px;
+  -fx-padding: 0 {space.inset.md}px 0 {space.inset.md}px;
+  -fx-graphic-text-gap: {space.inline.sm}px;
+}
+
+.button:hover, .toggle-button:hover {
+  -fx-background-color: {color.action.secondary.border}, {color.action.secondary.bg-hover};
+  -fx-text-fill: {color.action.secondary.fg-hover};
+}
+
+.button:pressed, .toggle-button:pressed {
+  -fx-background-color: {color.action.secondary.border}, {color.action.secondary.bg-pressed};
+  -fx-text-fill: {color.action.secondary.fg-hover};
+}
+
+.toggle-button:selected {
+  -fx-background-color: {color.action.primary.border}, {color.surface.selected};
+  -fx-text-fill: {color.text.on-selected};
+}
+
+.button:default, .button.primary {
+  -fx-background-color: {color.action.primary.border}, {color.action.primary.bg};
+  -fx-text-fill: {color.action.primary.fg};
+}
+
+.button:default:hover, .button.primary:hover {
+  -fx-background-color: {color.action.primary.bg-hover}, {color.action.primary.bg-hover};
+  -fx-text-fill: {color.action.primary.fg-hover};
+}
+
+.button:default:pressed, .button.primary:pressed {
+  -fx-background-color: {color.action.primary.bg-pressed}, {color.action.primary.bg-pressed};
+  -fx-text-fill: {color.action.primary.fg-hover};
+}
+
+.button.danger {
+  -fx-background-color: {color.action.danger.border}, {color.action.danger.bg};
+  -fx-text-fill: {color.action.danger.fg};
+}
+
+.button.danger:hover {
+  -fx-background-color: {color.action.danger.bg-hover}, {color.action.danger.bg-hover};
+  -fx-text-fill: {color.action.danger.fg-hover};
+}
+
+.button.danger:pressed {
+  -fx-background-color: {color.action.danger.bg-pressed}, {color.action.danger.bg-pressed};
+  -fx-text-fill: {color.action.danger.fg-hover};
+}
+
+.button.ghost {
+  -fx-background-color: {color.action.ghost.border}, {color.action.ghost.bg};
+  -fx-text-fill: {color.action.ghost.fg};
+}
+
+.button.ghost:hover {
+  -fx-background-color: {color.action.ghost.bg-hover}, {color.action.ghost.bg-hover};
+  -fx-text-fill: {color.action.ghost.fg-hover};
+}
+
+.button.ghost:pressed {
+  -fx-background-color: {color.action.ghost.bg-pressed}, {color.action.ghost.bg-pressed};
+  -fx-text-fill: {color.action.ghost.fg-hover};
+}
+
+.button:focused, .toggle-button:focused, .combo-box-base:focused, .choice-box:focused, .spinner:focused {
+  -fx-border-color: {color.focus.ring};
+  -fx-border-width: {border.width.focus}px;
+  -fx-border-insets: -{border.width.focus*2}px;
+  -fx-border-radius: {radius.control+3}px;
+}
+
+.text-input, .combo-box-base, .choice-box, .spinner {
+  -fx-background-color: {color.border.control}, {color.surface.field};
+  -fx-background-insets: 0, {border.width.thin}px;
+  -fx-background-radius: {radius.control}px, {radius.control+-1}px;
+}
+
+.text-input {
+  -fx-text-fill: {color.text.default};
+  -fx-prompt-text-fill: {color.text.muted};
+  -fx-highlight-fill: {color.selection.bg};
+  -fx-highlight-text-fill: {color.selection.fg};
+}
+
+.text-field {
+  -fx-min-height: {size.control.md}px;
+  -fx-padding: 0 {space.inset.md}px 0 {space.inset.md}px;
+}
+
+.text-input:focused {
+  -fx-background-color: {color.focus.ring}, {color.surface.field};
+  -fx-background-insets: 0, {border.width.focus}px;
+  -fx-highlight-fill: {color.selection.bg};
+  -fx-highlight-text-fill: {color.selection.fg};
+  -fx-prompt-text-fill: {color.text.muted};
+}
+
+.combo-box-base > .text-field, .combo-box-base > .text-field:focused, .spinner > .text-field, .spinner > .text-field:focused {
+  -fx-background-color: transparent;
+  -fx-min-height: 0;
+}
+
+.text-area .content, .text-area:focused .content {
+  -fx-background-color: transparent;
+  -fx-padding: {space.inset.sm}px {space.inset.md}px {space.inset.sm}px {space.inset.md}px;
+}
+
+.text-area > .scroll-pane, .text-area > .scroll-pane > .viewport {
+  -fx-background-color: transparent;
+}
+
+.check-box, .radio-button {
+  -fx-text-fill: {color.text.default};
+  {type.label.md:font};
+  -fx-font-size: {type.label.md:size}px;
+  -fx-label-padding: 0 0 0 {space.inline.md}px;
+}
+
+.check-box > .box, .radio-button > .radio {
+  -fx-background-color: {color.border.control}, {color.surface.field};
+  -fx-background-insets: 0, {border.width.thin}px;
+}
+
+.check-box > .box {
+  -fx-background-radius: {radius.sm}px, {radius.sm+-1}px;
+  -fx-padding: 6px 4px 6px 4px;
+}
+
+.check-box > .box > .mark {
+  -fx-padding: 4px 6px 4px 6px;
+  -fx-shape: "M1.2,3.1 4,5.9 10.8,-0.9 12,0.3 4,8.3 0,4.3Z";
+}
+
+.check-box:selected > .box, .radio-button:selected > .radio {
+  -fx-background-color: {color.action.primary.border}, {color.action.primary.bg};
+}
+
+.check-box:selected > .box > .mark, .radio-button:selected > .radio > .dot {
+  -fx-background-color: {color.action.primary.fg};
+  -fx-background-insets: 0;
+}
+
+.check-box:indeterminate > .box {
+  -fx-background-color: {color.action.primary.border}, {color.action.primary.bg};
+  -fx-padding: 9px 4px 9px 4px;
+}
+
+.check-box:indeterminate > .box > .mark {
+  -fx-background-color: {color.action.primary.fg};
+  -fx-background-insets: 0;
+  -fx-padding: 1px 6px 1px 6px;
+  -fx-scale-shape: true;
+  -fx-shape: "M0,0H12V2H0Z";
+}
+
+.radio-button > .radio, .radio-button:focused > .radio {
+  -fx-background-radius: 10px;
+  -fx-padding: 6px;
+}
+
+.radio-button > .radio > .dot {
+  -fx-background-radius: 4px;
+  -fx-padding: 4px;
+}
+
+.check-box:focused > .box, .radio-button:focused > .radio {
+  -fx-border-color: {color.focus.ring};
+  -fx-border-width: {border.width.focus}px;
+  -fx-border-insets: -{border.width.focus*2}px;
+}
+
+.check-box:focused > .box {
+  -fx-border-radius: {radius.sm+3}px;
+}
+
+.radio-button:focused > .radio {
+  -fx-border-radius: 14px;
+}
+
+.combo-box-base, .choice-box, .spinner {
+  -fx-min-height: {size.control.md}px;
+}
+
+.choice-box {
+  -fx-padding: 0 {space.inset.sm}px 0 {space.inset.sm}px;
+}
+
+.combo-box-base > .arrow-button, .combo-box-base:editable > .arrow-button, .spinner .increment-arrow-button, .spinner .decrement-arrow-button {
+  -fx-background-color: transparent;
+}
+
+.combo-box > .list-cell {
+  -fx-text-fill: {color.text.default};
+  -fx-padding: 0 0 0 {space.inset.md}px;
+}
+
+.combo-box-base > .arrow-button {
+  -fx-padding: 0 {space.inset.md}px 0 {space.inset.sm}px;
+}
+
+.combo-box-base > .arrow-button > .arrow {
+  -fx-background-color: {color.text.muted};
+  -fx-background-insets: 0;
+}
+
+.combo-box-popup > .list-view, .context-menu {
+  -fx-background-color: {color.border.default}, {color.surface.overlay};
+  -fx-background-insets: 0, {border.width.thin}px;
+  -fx-background-radius: {radius.overlay}px, {radius.overlay+-1}px;
+  -fx-padding: 4px;
+  -fx-effect: {shadow.overlay};
+}
+
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell {
+  -fx-background-color: transparent;
+  -fx-background-insets: 0;
+  -fx-background-radius: {radius.sm}px;
+  -fx-text-fill: {color.text.on-overlay};
+  -fx-padding: 7px {space.inset.sm}px 7px {space.inset.sm}px;
+}
+
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:hover {
+  -fx-background-color: {color.action.ghost.bg-hover};
+  -fx-text-fill: {color.text.on-overlay};
+}
+
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:selected, .combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:selected:hover {
+  -fx-background-color: {color.surface.selected};
+  -fx-background-insets: 0;
+  -fx-text-fill: {color.text.on-selected};
+}
+
+.menu-item {
+  -fx-background-radius: {radius.sm}px;
+}
+
+.menu-item > .label {
+  -fx-text-fill: {color.text.on-overlay};
+}
+
+.menu-item:focused {
+  -fx-background-color: {color.surface.selected};
+}
+
+.menu-item:focused > .label {
+  -fx-text-fill: {color.text.on-selected};
+}
+
+.list-view, .table-view {
+  -fx-background-color: {color.border.default}, {color.surface.raised};
+  -fx-background-insets: 0, {border.width.thin}px;
+  -fx-padding: {border.width.thin}px;
+}
+
+.list-view:focused, .table-view:focused {
+  -fx-background-color: {color.focus.ring}, {color.surface.raised};
+}
+
+.table-view > .column-header-background, .table-view > .column-header-background > .filler, .table-view .column-header {
+  -fx-background-color: {color.border.default}, {color.surface.raised};
+  -fx-background-insets: 0, 0 0 {border.width.thin}px 0;
+}
+
+.table-view .column-header {
+  -fx-size: {size.control.md}px;
+}
+
+.table-view .column-header > .label {
+  -fx-alignment: center-left;
+  -fx-text-fill: {color.text.muted};
+  {type.label.sm:font};
+  -fx-font-size: {type.label.sm:size}px;
+  -fx-padding: 0 {space.inset.cell}px 0 {space.inset.cell}px;
+}
+
+.table-row-cell, .list-view .list-cell {
+  -fx-background-color: {color.border.default}, {color.surface.raised};
+  -fx-background-insets: 0, 0 0 {border.width.thin}px 0;
+  -fx-text-fill: {color.text.on-raised};
+}
+
+.table-row-cell {
+  -fx-cell-size: {size.control.md}px;
+}
+
+.table-row-cell:empty, .list-view .list-cell:empty {
+  -fx-background-color: transparent;
+}
+
+.table-row-cell:filled:hover, .list-view .list-cell:filled:hover {
+  -fx-background-color: {color.border.default}, {color.action.ghost.bg-hover};
+}
+
+.table-row-cell:filled:selected, .list-view .list-cell:filled:selected {
+  -fx-background-color: {color.border.default}, {color.surface.selected};
+  -fx-text-fill: {color.text.on-selected};
+}
+
+.table-cell {
+  -fx-alignment: center-left;
+  -fx-border-width: 0;
+  -fx-padding: 0 {space.inset.cell}px 0 {space.inset.cell}px;
+  -fx-text-fill: {color.text.on-raised};
+}
+
+.table-row-cell:filled:selected > .table-cell {
+  -fx-text-fill: {color.text.on-selected};
+}
+
+.tab-pane {
+  -fx-tab-min-height: {size.control.md}px;
+  -fx-tab-max-height: {size.control.md}px;
+}
+
+.tab-pane > .tab-header-area {
+  -fx-padding: 0;
+}
+
+.tab-pane > .tab-header-area > .tab-header-background {
+  -fx-background-color: {color.border.default}, {color.surface.page};
+  -fx-background-insets: 0, 0 0 {border.width.thin}px 0;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab {
+  -fx-background-color: transparent;
+  -fx-background-insets: 0;
+  -fx-background-radius: 0;
+  -fx-padding: 0 {space.inset.md}px 0 {space.inset.md}px;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab:selected {
+  -fx-background-color: {color.action.primary.bg}, {color.surface.page};
+  -fx-background-insets: 0, 0 0 {border.width.thick}px 0;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab > .tab-container > .tab-label {
+  -fx-text-fill: {color.text.muted};
+  {type.label.md:font};
+  -fx-font-size: {type.label.md:size}px;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab:hover > .tab-container > .tab-label, .tab-pane > .tab-header-area > .headers-region > .tab:selected > .tab-container > .tab-label {
+  -fx-text-fill: {color.text.default};
+}
+
+.tab-pane:focused > .tab-header-area > .headers-region > .tab:selected .focus-indicator {
+  -fx-border-color: {color.focus.ring};
+  -fx-border-width: {border.width.focus}px;
+  -fx-border-insets: -2px -8px -2px -8px;
+  -fx-border-radius: {radius.sm}px;
+}
+
+.scroll-bar, .scroll-bar:horizontal, .scroll-bar:vertical, .scroll-bar:focused {
+  -fx-background-color: transparent;
+}
+
+.scroll-bar:horizontal {
+  -fx-pref-height: 12px;
+}
+
+.scroll-bar:vertical {
+  -fx-pref-width: 12px;
+}
+
+.scroll-bar > .thumb {
+  -fx-background-color: {color.border.control};
+  -fx-background-insets: 3px;
+  -fx-background-radius: 6px;
+}
+
+.scroll-bar > .increment-button, .scroll-bar > .decrement-button {
+  -fx-background-color: transparent;
+  -fx-padding: 0;
+}
+
+.scroll-bar > .increment-button > .increment-arrow, .scroll-bar > .decrement-button > .decrement-arrow {
+  -fx-background-color: transparent;
+}
+
+.progress-bar > .track {
+  -fx-background-color: {color.surface.sunken};
+  -fx-background-insets: 0;
+  -fx-background-radius: {radius.full}px;
+}
+
+.progress-bar > .bar {
+  -fx-background-color: {color.action.primary.bg};
+  -fx-background-insets: 0;
+  -fx-background-radius: {radius.full}px;
+  -fx-padding: 4px;
+}
+
+.tooltip {
+  -fx-background-color: {color.surface.inverse};
+  -fx-background-radius: {radius.control}px;
+  -fx-text-fill: {color.text.on-inverse};
+  -fx-font-size: {type.caption.md:size}px;
+  -fx-padding: 6px {space.inset.sm}px 6px {space.inset.sm}px;
+}

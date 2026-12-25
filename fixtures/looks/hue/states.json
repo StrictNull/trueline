@@ -1,0 +1,6 @@
+[
+  {"name": "standard"},
+  {"name": "green", "html": "class=\"theme-green\""},
+  {"name": "green, dark", "html": "class=\"theme-green dark\""},
+  {"name": "script", "script": "document.documentElement.style.setProperty('--hue', '15')"}
+]

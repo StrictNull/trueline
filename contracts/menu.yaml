@@ -1,0 +1,124 @@
+contract: 1
+name: menu
+summary: A list of actions that opens from a button. Use a select to choose a value in a form, and plain buttons when there are only one or two actions.
+category: overlays
+
+parts:
+  root: { required: true }
+  trigger: { required: true, note: Usually a button. Gets focus back when the menu closes. }
+  item: { required: true, note: "An action, a link, a choice with a tick, or a way into another menu." }
+  danger-item: { required: false, note: "Deletes or cannot be undone. Last, after a separator." }
+  icon: { required: false, note: Before the words. Repeats what they say. }
+  check: { required: false, shown-when: checked, note: "Keeps its room when it is not shown, so the words line up." }
+  shortcut: { required: false, note: Keys that do the same without opening the menu. }
+  group: { required: false }
+  group-label: { required: false, note: Names a group of items. }
+  separator: { required: false }
+
+props:
+  align: { values: [start, center, end], default: start, description: The edge of the trigger it lines up with. }
+
+states: [closed, open, rest, hover, focus, pressed, checked, disabled]
+
+tokens:
+  root:
+    background: color.surface.overlay
+    color: color.text.on-overlay
+    border: color.border.default
+    border-width: border.width.thin
+    radius: radius.overlay
+    shadow: shadow.overlay
+    layer: layer.dropdown
+    transition: motion.transition.overlay
+    focus-ring: color.focus.ring
+  item:
+    background:
+      hover: color.action.ghost.bg-hover
+      open: color.action.ghost.bg-hover
+      pressed: color.action.ghost.bg-pressed
+    color:
+      rest: color.text.on-overlay
+      hover: color.action.ghost.fg-hover
+      open: color.action.ghost.fg-hover
+      pressed: color.action.ghost.fg-hover
+    text: type.body.sm
+    min-height: size.control.sm
+    padding: space.inset.sm
+    gap: space.inline.sm
+    radius: radius.overlay # less the padding of the menu, so the corners follow each other
+    opacity: { disabled: opacity.disabled }
+    focus-ring: color.focus.ring
+  danger-item:
+    background: { hover: color.status.danger.bg }
+    color: color.status.danger.fg
+    text: type.body.sm
+    min-height: size.control.sm
+    padding: space.inset.sm
+    gap: space.inline.sm
+    radius: radius.overlay
+    opacity: { disabled: opacity.disabled }
+    focus-ring: color.focus.ring
+  icon:
+    color: { rest: color.text.muted, hover: color.action.ghost.fg-hover, open: color.action.ghost.fg-hover, pressed: color.action.ghost.fg-hover }
+    icon-size: size.icon.md
+  check:
+    color: { rest: color.text.muted, hover: color.action.ghost.fg-hover, open: color.action.ghost.fg-hover, pressed: color.action.ghost.fg-hover }
+    icon-size: size.icon.md
+    transition: motion.transition.control
+  shortcut:
+    color: { rest: color.text.muted, hover: color.action.ghost.fg-hover, open: color.action.ghost.fg-hover, pressed: color.action.ghost.fg-hover }
+    text: type.caption.md
+  group-label:
+    color: color.text.muted
+    text: type.caption.md
+    padding: space.inset.sm
+  separator:
+    border: color.border.default
+    border-width: border.width.thin
+
+accessibility:
+  role: menu
+  name: { required: true, from: trigger }
+  keys:
+    ArrowDown: next
+    ArrowUp: previous
+    Home: first
+    End: last
+    ArrowRight: open
+    ArrowLeft: close
+    Enter: activate
+    Space: activate
+    Escape: close
+  focus:
+    visible: true
+    starts-on: the first item
+    returns-to: trigger
+  target: { min: size.target.min, touch: size.target.touch }
+  contrast:
+    - { part: item, on: root, min: 4.5 }
+    - { part: item, on: item, min: 4.5, states: [hover, open, pressed] }
+    - { part: danger-item, on: root, min: 4.5 }
+    - { part: danger-item, on: danger-item, min: 4.5, states: [hover] }
+    - { part: icon, on: root, min: 3 }
+    - { part: icon, on: item, min: 3, states: [hover, open, pressed] }
+    - { part: check, on: root, min: 3 }
+    - { part: check, on: item, min: 3, states: [hover, pressed] }
+    - { part: shortcut, on: root, min: 4.5 }
+    - { part: shortcut, on: item, min: 4.5, states: [hover, pressed] }
+    - { part: group-label, on: root, min: 4.5 }
+    - { part: focus-ring, on: root, min: 3 }
+    - { part: focus-ring, on: item, min: 3, states: [hover] }
+    - { part: focus-ring, on: danger-item, min: 3, states: [hover] }
+  typing: Letters move to the next item that starts with them.
+  direction: The left and right arrows swap places when the text runs from right to left.
+
+guidance:
+  do:
+    - Start each item with a verb, such as "Duplicate event".
+    - Put the items people use most at the top.
+    - Give icons to every item in a group or to none of them.
+    - Ask with an alert dialog when a dangerous item cannot be undone.
+  avoid:
+    - Fields, long texts or buttons inside a menu. Use a popover.
+    - A menu inside a menu inside a menu.
+    - Hiding the main action of a page in a menu.

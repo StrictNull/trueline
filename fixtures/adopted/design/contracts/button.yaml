@@ -1,0 +1,78 @@
+contract: 1
+name: button
+summary: Starts an action on the current screen. Use a link to go somewhere else.
+category: actions
+
+parts:
+  root: { required: true }
+  label: { required: false, note: May be left out when icon-only is on. }
+  icon: { required: false, note: Before or after the label. }
+  spinner: { required: false, shown-when: loading }
+
+props:
+  variant: { values: [primary, secondary, ghost, danger], default: primary, description: One primary per screen or dialog. }
+  size: { values: [sm, md, lg], default: md }
+  icon-only: { type: boolean, default: false, description: "Square, for a single icon. Needs an explicit name." }
+  loading: { type: boolean, default: false, description: Shows a spinner and ignores presses. The width does not change. }
+  disabled: { type: boolean, default: false }
+
+states: [rest, hover, focus, pressed, disabled, loading]
+
+tokens:
+  root:
+    background:
+      rest: "color.action.{variant}.bg"
+      hover: "color.action.{variant}.bg-hover"
+      pressed: "color.action.{variant}.bg-pressed"
+    border: "color.action.{variant}.border"
+    border-width: border.width.thin
+    height: "size.control.{size}"
+    padding: "space.inset.{size}"
+    gap: space.inline.sm
+    radius: radius.control
+    opacity: { disabled: opacity.disabled }
+    transition: motion.transition.control
+    focus-ring: color.focus.ring
+  label:
+    color:
+      rest: "color.action.{variant}.fg"
+      hover: "color.action.{variant}.fg-hover"
+      pressed: "color.action.{variant}.fg-hover"
+    text: "type.label.{size}"
+  icon:
+    color:
+      rest: "color.action.{variant}.fg"
+      hover: "color.action.{variant}.fg-hover"
+      pressed: "color.action.{variant}.fg-hover"
+    icon-size: "size.icon.{size}"
+  spinner:
+    color: "color.action.{variant}.fg"
+    icon-size: "size.icon.{size}"
+
+accessibility:
+  role: button
+  name:
+    required: true
+    from: label
+    note: Icon-only buttons need an explicit name.
+  keys: { Enter: activate, Space: activate }
+  focus: { visible: true, order: natural }
+  target: { min: size.target.min, touch: size.target.touch }
+  contrast:
+    - { part: label, on: root, min: 4.5, states: [rest, hover, pressed] }
+    - { part: focus-ring, on: color.surface.page, min: 3 }
+  loading:
+    announce: busy
+    keeps-focus: true
+    keeps-name: true
+    blocks-activation: true
+
+guidance:
+  do:
+    - Use one primary button per screen or dialog.
+    - Start the label with a verb, such as "Save changes".
+    - Keep the same words through the whole flow. "Publish" ends with "Published".
+  avoid:
+    - Using a button to go to another page. Use a link that looks like one.
+    - Disabling a button without saying why nearby.
+    - Two primary buttons next to each other.

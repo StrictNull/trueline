@@ -1,0 +1,302 @@
+{
+  "color": {
+    "$type": "color",
+    "surface": {
+      "page": {
+        "$value": "{primitive.neutral.950}",
+        "$description": "The page itself."
+      },
+      "raised": {
+        "$value": "{primitive.neutral.900}",
+        "$description": "Cards and panels."
+      },
+      "overlay": {
+        "$value": "{primitive.neutral.900}",
+        "$description": "Dialogs, menus and popovers."
+      },
+      "sunken": {
+        "$value": "{primitive.neutral.800}",
+        "$description": "Quiet areas inside a page or card."
+      },
+      "inverse": {
+        "$value": "{primitive.neutral.100}",
+        "$description": "Opposite of the page, for tooltips and toasts."
+      },
+      "scrim": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.7
+        },
+        "$description": "Covers the page behind a dialog."
+      },
+      "field": {
+        "$value": "{primitive.neutral.900}",
+        "$description": "Fill of inputs, selects and checkboxes."
+      },
+      "selected": {
+        "$value": "{primitive.brand.900}",
+        "$description": "Chosen rows, options and tabs."
+      }
+    },
+    "text": {
+      "default": {
+        "$value": "{primitive.neutral.50}",
+        "$description": "Normal text."
+      },
+      "muted": {
+        "$value": "{primitive.neutral.300}",
+        "$description": "Supporting text."
+      },
+      "on-inverse": {
+        "$value": "{primitive.neutral.950}"
+      },
+      "disabled": {
+        "$value": "{primitive.neutral.500}",
+        "$description": "Only for controls that are disabled. WCAG has no minimum there."
+      },
+      "link": {
+        "$value": "{primitive.brand.300}",
+        "$description": "Links in running text. Underline them as well."
+      },
+      "link-visited": {
+        "$value": "{primitive.violet.300}"
+      },
+      "on-selected": {
+        "$value": "{primitive.brand.100}",
+        "$description": "Text on chosen rows."
+      }
+    },
+    "action": {
+      "primary": {
+        "bg": {
+          "$value": "{primitive.brand.600}",
+          "$description": "The one main action on a screen."
+        },
+        "bg-hover": {
+          "$value": "{primitive.brand.500}"
+        },
+        "bg-pressed": {
+          "$value": "{primitive.brand.700}"
+        },
+        "fg": {
+          "$value": "{primitive.neutral.0}"
+        },
+        "border": {
+          "$value": "{primitive.brand.500}"
+        }
+      },
+      "secondary": {
+        "bg": {
+          "$value": "{primitive.neutral.900}",
+          "$description": "Other actions."
+        },
+        "bg-hover": {
+          "$value": "{primitive.neutral.800}"
+        },
+        "bg-pressed": {
+          "$value": "{primitive.neutral.700}"
+        },
+        "fg": {
+          "$value": "{primitive.neutral.50}"
+        }
+      },
+      "ghost": {
+        "bg-hover": {
+          "$value": "{primitive.neutral.800}"
+        },
+        "bg-pressed": {
+          "$value": "{primitive.neutral.700}"
+        }
+      },
+      "danger": {
+        "bg": {
+          "$value": "{primitive.red.400}",
+          "$description": "Deletes or cannot be undone."
+        },
+        "bg-hover": {
+          "$value": "{primitive.red.300}"
+        },
+        "bg-pressed": {
+          "$value": "{primitive.red.200}"
+        },
+        "fg": {
+          "$value": "{primitive.neutral.950}"
+        }
+      }
+    },
+    "status": {
+      "success": {
+        "bg": {
+          "$value": "{primitive.green.950}",
+          "$description": "Something worked or is active. Tinted background."
+        },
+        "fg": {
+          "$value": "{primitive.green.200}",
+          "$description": "Text and icons on the tinted background or on the page."
+        },
+        "border": {
+          "$value": "{primitive.green.800}"
+        },
+        "solid": {
+          "$value": "{primitive.green.400}",
+          "$description": "Something worked or is active. Strong fill."
+        },
+        "on-solid": {
+          "$value": "{primitive.neutral.950}"
+        }
+      },
+      "warning": {
+        "bg": {
+          "$value": "{primitive.amber.950}",
+          "$description": "Needs attention, but nothing is broken. Tinted background."
+        },
+        "fg": {
+          "$value": "{primitive.amber.200}",
+          "$description": "Text and icons on the tinted background or on the page."
+        },
+        "border": {
+          "$value": "{primitive.amber.800}"
+        },
+        "solid": {
+          "$value": "{primitive.amber.400}",
+          "$description": "Needs attention, but nothing is broken. Strong fill."
+        },
+        "on-solid": {
+          "$value": "{primitive.neutral.950}"
+        }
+      },
+      "danger": {
+        "bg": {
+          "$value": "{primitive.red.950}",
+          "$description": "Failed, overdue or blocked. Tinted background."
+        },
+        "fg": {
+          "$value": "{primitive.red.200}",
+          "$description": "Text and icons on the tinted background or on the page."
+        },
+        "border": {
+          "$value": "{primitive.red.800}"
+        },
+        "solid": {
+          "$value": "{primitive.red.400}",
+          "$description": "Failed, overdue or blocked. Strong fill."
+        },
+        "on-solid": {
+          "$value": "{primitive.neutral.950}"
+        }
+      },
+      "info": {
+        "bg": {
+          "$value": "{primitive.blue.950}",
+          "$description": "Neutral news. Tinted background."
+        },
+        "fg": {
+          "$value": "{primitive.blue.200}",
+          "$description": "Text and icons on the tinted background or on the page."
+        },
+        "border": {
+          "$value": "{primitive.blue.800}"
+        },
+        "solid": {
+          "$value": "{primitive.blue.400}",
+          "$description": "Neutral news. Strong fill."
+        },
+        "on-solid": {
+          "$value": "{primitive.neutral.950}"
+        }
+      }
+    },
+    "border": {
+      "default": {
+        "$value": "{primitive.neutral.800}",
+        "$description": "Decorative lines. Never the only sign of where a control is."
+      },
+      "strong": {
+        "$value": "{primitive.neutral.400}",
+        "$description": "Lines that must be noticed."
+      },
+      "control": {
+        "$value": "{primitive.neutral.400}",
+        "$description": "Edges of inputs, checkboxes and outline buttons."
+      }
+    },
+    "marker": {
+      "$value": "{primitive.brand.400}"
+    },
+    "focus": {
+      "ring": {
+        "$value": "{primitive.brand.300}",
+        "$description": "Keyboard focus."
+      }
+    },
+    "selection": {
+      "bg": {
+        "$value": "{primitive.brand.800}",
+        "$description": "Selected text."
+      },
+      "fg": {
+        "$value": "{primitive.neutral.50}"
+      }
+    },
+    "chart": {
+      "1": {
+        "$value": "{primitive.brand.400}"
+      },
+      "2": {
+        "$value": "{primitive.green.400}"
+      },
+      "3": {
+        "$value": "{primitive.amber.400}"
+      },
+      "4": {
+        "$value": "{primitive.red.400}"
+      },
+      "5": {
+        "$value": "{primitive.violet.400}"
+      },
+      "6": {
+        "$value": "{primitive.blue.300}"
+      },
+      "7": {
+        "$value": "{primitive.neutral.400}"
+      },
+      "8": {
+        "$value": "{primitive.green.200}"
+      },
+      "positive": {
+        "$value": "{primitive.green.300}"
+      },
+      "negative": {
+        "$value": "{primitive.red.300}"
+      },
+      "grid": {
+        "$value": "{primitive.neutral.800}"
+      },
+      "axis": {
+        "$value": "{primitive.neutral.300}"
+      }
+    },
+    "sidebar": {
+      "bg": {
+        "$value": "{primitive.neutral.900}"
+      },
+      "fg": {
+        "$value": "{primitive.neutral.50}"
+      },
+      "accent": {
+        "$value": "{primitive.neutral.800}"
+      },
+      "accent-fg": {
+        "$value": "{primitive.neutral.50}"
+      },
+      "border": {
+        "$value": "{primitive.neutral.800}"
+      }
+    }
+  }
+}

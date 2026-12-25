@@ -1,0 +1,171 @@
+---
+title: Fixing old code
+description: How to work through old findings, a few at a time, without stopping other work.
+---
+
+After [`trueline init`](/docs/existing-app), an older app often has many findings. You do not have to fix them first. They are on a list that can only get shorter, and only new problems block. This is one round of work:
+
+```bash
+npx trueline check --summary
+npx trueline check --fix
+npx trueline check --write-baseline
+git commit --all --message "Fix old design findings"
+```
+
+The first command shows where you are, the second fixes what is safe to fix without a review, and the third takes the fixed problems off the list. Look at the changes with `git diff` before you commit.
+
+## The list of old problems
+
+The list is called a baseline and lives in `design/baseline.json`. `init` makes it when the app has findings. In an app without one, `npx trueline check --write-baseline` does.
+
+```json
+{
+  "version": 1,
+  "files": {
+    "design/tokens": {
+      "contrast-text": { "color.action.primary.fg on color.action.primary.bg (light), 2.68:1": 1 }
+    },
+    "src/components/cart.tsx": {
+      "control-name": { "<button>": 1 },
+      "palette-class": { "text-emerald-600": 1 },
+      "raw-size": { "w-[37px]": 1 }
+    }
+  }
+}
+```
+
+It counts findings per file, rule and text, without line numbers. So you can move code inside a file, or rename the file, and nothing new is reported. A second `w-[37px]` in the same file does block.
+
+Colours in your tokens that are too close to each other are under `design/tokens`, with the theme and the contrast they have. When a change makes that contrast lower, the problem is new and blocks.
+
+When you run `--write-baseline` again, it takes away what is fixed and never adds anything. After that, a problem that comes back blocks. It always looks at every rule and file, so it cannot be combined with `--rule` or `--changed`.
+
+The check tells you which phase the app is in:
+
+| Phase | Old problems | New problems |
+|---|---|---|
+| `not adopted`: no `design/trueline.json` and no baseline | Block | Block |
+| `migrating`: there are problems on the list | Do not block | Block |
+| `enforced`: the list is empty or gone | None left | Block |
+
+## Fix what is safe
+
+```bash
+npx trueline check --fix
+```
+
+```text
+  fixed  src/components/ticket.tsx:3  text-[var(--foreground)] is now text-foreground
+```
+
+`--fix` changes only what gives the same result on screen, such as another way to write the same token. It skips everything that needs a decision, also when the finding has a suggestion. Expect it to fix a small part. Add `--changed` or `--rule` to limit it. When a fix changes the text of another old finding, the list is updated with it, so that finding does not count as new.
+
+## Take one rule at a time
+
+A change with one kind of fix is easy to review. `--summary` shows which rules have the most findings:
+
+```text
+.  (2 files, Tailwind 4, themes: light, dark, contrast-more, contrast-more-dark, migrating)
+  0 blocking
+  6 known from before: contrast-text 3, control-name 1, palette-class 1, raw-size 1
+```
+
+Pick one and list its findings. With `--rule` you also see the old ones, marked `known`:
+
+```bash
+npx trueline check --rule palette-class
+```
+
+```text
+.  (2 files, Tailwind 4, themes: light, dark, contrast-more, contrast-more-dark, migrating)
+  known  src/components/cart.tsx:7:38  palette-class  text-emerald-600
+        Raw palette colour. Use the `success` token if that is what it means.
+        use: text-success-subtle-foreground (suggestion)
+  0 blocking
+  1 known from before: palette-class 1
+```
+
+Without `--rule` the output lists old findings only when they are about accessibility, and counts the rest.
+
+This order works well:
+
+1. Rules about accessibility, such as [`control-name`](/docs/rules#control-name) and [`field-label`](/docs/rules#field-label). They stop people from using the app.
+2. [`contrast-text`](/docs/rules#contrast-text) in the tokens. One change fixes every screen, but a person has to choose the colour.
+3. [`palette-class`](/docs/rules#palette-class) and [`raw-color`](/docs/rules#raw-color). Someone has to decide what each colour means.
+4. [`raw-size`](/docs/rules#raw-size). There are often many, and each one matters little.
+
+## Let an agent do it in small steps
+
+Most findings need someone to read the code, and an agent can do that. Keep each step small enough to review. This works as a request:
+
+```text
+Run "npx trueline check --rule palette-class --json" in this app.
+Take the findings with status "existing" in at most five files.
+
+For each one, read the code and decide what the colour means.
+Use the suggestion in fix.replace only when the meaning fits.
+Do not add an exception or change design/tokens. If neither fits, leave it and tell me.
+
+When you are done, run "npx trueline check". If nothing blocks, run
+"npx trueline check --write-baseline" and list the files I should look at.
+```
+
+Three things to keep for yourself: findings where `fix.by` is `person`, new tokens, and exceptions. Open the changed screens too. Another token can have a slightly different colour.
+
+## Allow an exception
+
+Some values are right even if no token has them. Write a comment on the line before, with the rule and the reason:
+
+```tsx
+export function Ticket({ name }: { name: string }) {
+  return (
+    // trueline-allow raw-size: matches the printed ticket
+    <div className="w-[302px]">{name}</div>
+  );
+}
+```
+
+Between elements the comment needs brackets: `{/* trueline-allow raw-size: matches the printed ticket */}`.
+
+- It covers the next line of code and nothing after it.
+- For several rules, put a comma between the names: `trueline-allow raw-size, raw-color: …`.
+- Without a reason it does nothing, and [`exception-reason`](/docs/rules#exception-reason) blocks.
+- It works in code files and in your stylesheets, where the comment is `/* trueline-allow token-override: the ticket printer needs pure black */`. Token files, contracts and generated files have no exceptions.
+
+See all of them with `npx trueline check --exceptions`:
+
+```text
+  exception  src/components/ticket.tsx:4  raw-size  w-[302px]
+```
+
+The list does not show the reasons yet. They are in the code.
+
+If the same exception appears a third time, the design misses something. [Add a token](/docs/tokens#add-a-token) instead.
+
+## See progress
+
+Every run says how much is left, and whether there is something to take off the list:
+
+```text
+  5 known from before: contrast-text 3, palette-class 1, raw-size 1
+  1 fixed since the baseline. Run with --write-baseline to lock that in.
+```
+
+The baseline is in git, so its history is the history of the work:
+
+```bash
+git log --stat -- design/baseline.json
+```
+
+When the last problem is gone, the phase changes to `enforced`. Run `npx trueline check --write-baseline` once more, or delete the file. From then on everything blocks.
+
+## Start the list again
+
+A new version of Trueline can have new rules, and then old code can start to block. Fix it, or start the list again:
+
+```bash
+rm design/baseline.json
+npx trueline check --write-baseline
+```
+
+This accepts every problem that is in the app right now, so do it on its own and say so in the commit.

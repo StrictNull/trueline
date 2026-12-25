@@ -1,0 +1,71 @@
+contract: 1
+name: number-field
+summary: An exact number, typed or changed one step at a time. Use a slider when a rough value is enough, and an input for codes and phone numbers.
+category: forms
+
+parts:
+  root: { required: true, note: One box around the number and the buttons. }
+  input: { required: true }
+  placeholder: { required: false }
+  step: { required: true, note: "Two buttons, one down and one up. Each stops at its limit." }
+
+props:
+  size: { values: [sm, md, lg], default: md, description: Same heights as the button. }
+  decrease-label: { type: text, default: Decrease, description: Name of the button that goes down. }
+  increase-label: { type: text, default: Increase, description: Name of the button that goes up. }
+  disabled: { type: boolean, default: false }
+  read-only: { type: boolean, default: false, description: Hides the buttons. }
+
+states: [rest, hover, focus, pressed, disabled, invalid, read-only]
+
+tokens:
+  root:
+    background: { rest: color.surface.field, read-only: color.surface.sunken }
+    border: { rest: color.border.control, invalid: color.status.danger.solid, read-only: color.border.default }
+    border-width: border.width.thin
+    height: "size.control.{size}"
+    radius: radius.control
+    opacity: { disabled: opacity.disabled }
+    transition: motion.transition.control
+    focus-ring: color.focus.ring
+  input:
+    color: color.text.default
+    padding: "space.inset.{size}"
+    text: "type.label.{size}"
+  placeholder:
+    color: color.text.muted
+  step:
+    background:
+      rest: color.action.ghost.bg
+      hover: color.action.ghost.bg-hover
+      pressed: color.action.ghost.bg-pressed
+    color: { rest: color.text.muted, hover: color.action.ghost.fg-hover, pressed: color.action.ghost.fg-hover, disabled: color.text.disabled }
+    border: color.border.default
+    border-width: border.width.thin
+    icon-size: "size.icon.{size}"
+    transition: motion.transition.control
+
+accessibility:
+  role: textbox
+  name:
+    required: true
+    from: label
+    note: The label comes from the field around it. Screen readers also say that it is a number field.
+  keys: { ArrowUp: increase, ArrowDown: decrease, Home: first, End: last }
+  focus: { visible: true, order: "One stop. The buttons do the same as the arrow keys, so they are skipped." }
+  target: { min: size.target.min, touch: size.target.touch }
+  contrast:
+    - { part: input, on: root, min: 4.5, states: [rest, read-only] }
+    - { part: placeholder, on: root, min: 4.5, states: [rest, read-only] }
+    - { part: step, on: root, min: 3 }
+    - { part: step, on: step, min: 3, states: [hover, pressed] }
+    - { part: root.border, on: color.surface.page, min: 3, states: [rest, invalid] }
+    - { part: focus-ring, on: color.surface.page, min: 3 }
+
+guidance:
+  do:
+    - Set the lowest and highest value, and say them in the description.
+    - Show the currency or the unit in the field.
+  avoid:
+    - Using it for order numbers, years or postal codes. Nobody adds one to them.
+    - Steps that never lead to the number people want.

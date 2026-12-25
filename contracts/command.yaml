@@ -1,0 +1,124 @@
+contract: 1
+name: command
+summary: Finds anything in the product and goes there, or starts an action. Opens from anywhere with a shortcut. Use a combobox to choose a value in a form.
+category: overlays
+
+parts:
+  root: { required: true, note: A window on top of the page. }
+  backdrop: { required: true }
+  trigger: { required: false, note: Looks like a search field and shows the shortcut. }
+  search: { required: true, note: The row with the field. }
+  input: { required: true }
+  search-icon: { required: true }
+  close: { required: true, note: "Shows the Esc key, and can be pressed." }
+  list: { required: true, note: Scrolls when there are more results than fit. }
+  group-label: { required: true }
+  item: { required: true }
+  icon: { required: false }
+  detail: { required: false, note: "A date, a status or a shortcut at the end of an item." }
+  empty: { required: true, shown-when: empty }
+
+props:
+  label: { type: text, required: true, description: "What it searches. Names the window and the field." }
+  shortcut: { type: text, default: "k", description: "The key that opens and closes it together with Ctrl, or Command on a Mac." }
+  open: { type: boolean, default: false }
+
+states: [rest, hover, focus, disabled, open, closed, empty]
+
+tokens:
+  root:
+    background: color.surface.overlay
+    border: color.border.default
+    border-width: border.width.thin
+    radius: radius.overlay
+    shadow: shadow.modal
+    max-width: size.container.form
+    layer: layer.modal
+    transition: motion.transition.overlay
+  backdrop:
+    background: color.surface.scrim
+    transition: motion.transition.overlay
+  trigger:
+    background: { rest: color.surface.field, hover: color.action.ghost.bg-hover }
+    color: { rest: color.text.muted, hover: color.action.ghost.fg-hover }
+    border: color.border.control
+    border-width: border.width.thin
+    text: type.body.sm
+    height: size.control.md
+    padding: space.inset.sm
+    radius: radius.control
+    transition: motion.transition.control
+    focus-ring: color.focus.ring
+  search:
+    border: color.border.default
+    padding: space.inset.md
+    gap: space.inline.md
+  input:
+    background: color.surface.overlay
+    color: { rest: color.text.on-overlay, empty: color.text.muted }
+    text: type.body.md
+    height: size.control.lg
+  search-icon:
+    color: color.text.muted
+    icon-size: size.icon.md
+  close:
+    radius: radius.sm
+    min-height: size.target.min
+    focus-ring: color.focus.ring
+  group-label:
+    color: color.text.muted
+    text: type.caption.md
+    padding: space.inset.sm
+  item:
+    background: { focus: color.action.ghost.bg-hover }
+    color: { rest: color.text.on-overlay, focus: color.action.ghost.fg-hover }
+    text: type.body.sm
+    min-height: size.control.md
+    padding: space.inset.sm
+    gap: space.inline.md
+    radius: radius.overlay
+    opacity: { disabled: opacity.disabled }
+  icon:
+    color: { rest: color.text.muted, focus: color.action.ghost.fg-hover }
+    icon-size: size.icon.md
+  detail:
+    color: { rest: color.text.muted, focus: color.action.ghost.fg-hover }
+    text: type.caption.md
+  empty:
+    color: color.text.muted
+    text: type.body.sm
+    padding: space.stack.lg
+
+accessibility:
+  role: dialog
+  name: { required: true, from: label }
+  keys: { ArrowDown: next, ArrowUp: previous, Enter: activate, Escape: close }
+  focus:
+    visible: true
+    order: natural
+    note: Starts in the field and stays there while the arrow keys move through the results. Goes back to where it was when the window closes.
+  target: { min: size.target.min, touch: size.target.touch }
+  contrast:
+    - { part: item, on: root, min: 4.5 }
+    - { part: item, on: item, min: 4.5, states: [focus] }
+    - { part: detail, on: root, min: 4.5 }
+    - { part: detail, on: item, min: 4.5, states: [focus] }
+    - { part: group-label, on: root, min: 4.5 }
+    - { part: input, on: input, min: 4.5, states: [rest, empty] }
+    - { part: icon, on: root, min: 3 }
+    - { part: icon, on: item, min: 3, states: [focus] }
+    - { part: empty, on: root, min: 4.5 }
+    - { part: trigger, on: trigger, min: 4.5, states: [rest, hover] }
+    - { part: trigger.border, on: color.surface.page, min: 3 }
+    - { part: trigger.focus-ring, on: color.surface.page, min: 3 }
+  results: Says so when nothing is found.
+
+guidance:
+  do:
+    - Show the most used actions and pages before people type.
+    - Add other words people may search for.
+    - Show the shortcut in the trigger.
+  avoid:
+    - Making it the only way to reach a page or an action.
+    - Actions that delete something without asking.
+    - Two searches on one page with the same shortcut.

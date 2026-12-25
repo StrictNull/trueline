@@ -1,0 +1,68 @@
+contract: 1
+name: toggle-group
+summary: A few choices next to each other that take effect right away, such as a view or a text style. Use radio buttons in a form, and a select for more than five choices.
+category: actions
+
+parts:
+  root: { required: true }
+  item: { required: true }
+  label: { required: false, note: May be left out when the item has an icon and a name. }
+  icon: { required: false }
+
+props:
+  variant: { values: [separate, segmented], default: separate, description: "Segmented is one track where one item is always chosen, for switching between views." }
+  size: { values: [sm, md, lg], default: md }
+  multiple: { type: boolean, default: false, description: Lets several items be on at the same time. }
+  disabled: { type: boolean, default: false, description: For the whole group or one item. }
+
+states: [rest, hover, focus, pressed, disabled, selected]
+
+tokens:
+  root:
+    background: color.surface.sunken
+    radius: radius.control
+    height: "size.control.{size}"
+  item:
+    background:
+      rest: color.action.ghost.bg
+      hover: color.action.ghost.bg-hover
+      pressed: color.action.ghost.bg-pressed
+      selected: color.surface.selected
+    border: { rest: color.action.ghost.border, selected: color.marker }
+    border-width: border.width.thin
+    radius: radius.control
+    padding: space.inset.sm # space.inset.md in the large size
+    gap: space.inline.sm
+    opacity: { disabled: opacity.disabled }
+    transition: motion.transition.control
+    focus-ring: color.focus.ring
+  label:
+    color: { rest: color.text.muted, hover: color.action.ghost.fg-hover, pressed: color.action.ghost.fg-hover, selected: color.text.on-selected }
+    text: "type.label.{size}"
+  icon:
+    icon-size: "size.icon.{size}"
+
+accessibility:
+  role: group
+  name: { required: true, note: "The group needs a name that says what you choose. An item with only an icon needs one too." }
+  keys: { ArrowRight: next, ArrowLeft: previous, Home: first, End: last, Enter: toggle, Space: toggle }
+  focus: { visible: true, order: natural, note: "Tab goes to the group once. The arrow keys move inside it." }
+  target: { min: size.target.min, touch: size.target.touch }
+  contrast:
+    - { part: label, on: root, min: 4.5 }
+    - { part: label, on: color.surface.page, min: 4.5 }
+    - { part: label, on: item, min: 4.5, states: [hover, pressed, selected] }
+    - { part: item.border, on: color.surface.page, min: 3, states: [selected] }
+    - { part: item.border, on: color.surface.sunken, min: 3, states: [selected] }
+    - { part: focus-ring, on: color.surface.page, min: 3 }
+  selected: A chosen item has an edge as well as a tint, and says that it is on.
+
+guidance:
+  do:
+    - Use one word for each item, or only icons that everyone knows.
+    - Use segmented when exactly one must be chosen.
+    - Keep to five items or fewer.
+  avoid:
+    - Mixing items with icons and items with text in one group.
+    - Using it to go to another page. Use tabs or links.
+    - Starting an action such as delete.

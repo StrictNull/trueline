@@ -1,0 +1,4 @@
+[
+  {"name": "light"},
+  {"name": "dark", "html": "data-theme=\"dark\""}
+]

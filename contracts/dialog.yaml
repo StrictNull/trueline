@@ -1,0 +1,86 @@
+contract: 1
+name: dialog
+summary: A window on top of the page for one short task. Use a sheet for longer forms and details, a popover for something small next to its button, and an alert dialog before an action that cannot be undone.
+category: overlays
+
+parts:
+  root: { required: true }
+  backdrop: { required: true, note: Covers the page behind. }
+  trigger: { required: false, note: Usually a button. Gets focus back when the dialog closes. }
+  header: { required: true }
+  title: { required: true }
+  description: { required: false }
+  body: { required: false, note: Scrolls when the content is long. A line shows that there is more above or below. }
+  scrollbar: { required: false }
+  footer: { required: false, note: Buttons. The main one is last. }
+  close: { required: true, note: "A small ghost button with only an icon. It is the last one that gets focus." }
+
+props:
+  width: { values: [form, reading, content], default: form, description: The widest it gets. It is never wider than the screen. }
+  close-label: { type: text, default: Close, description: Name of the close button. Translate it. }
+
+states: [closed, open, focus]
+
+tokens:
+  root:
+    background: color.surface.overlay
+    color: color.text.on-overlay
+    border: color.border.default
+    border-width: border.width.thin
+    radius: radius.overlay
+    shadow: shadow.modal
+    max-width: "size.container.{width}"
+    padding: space.inset.card
+    gap: space.stack.md
+    layer: layer.modal
+    transition: motion.transition.overlay
+    focus-ring: color.focus.ring
+  backdrop:
+    background: color.surface.scrim
+    transition: motion.transition.overlay
+  header:
+    gap: space.stack.sm
+  title:
+    color: color.text.on-overlay
+    text: type.title.md
+  description:
+    color: color.text.muted
+    text: type.body.sm
+  body:
+    border: color.border.default
+    border-width: border.width.thin
+    focus-ring: color.focus.ring
+  scrollbar:
+    background: color.border.strong
+    radius: radius.full
+  footer:
+    gap: space.inline.md
+
+accessibility:
+  role: dialog
+  name: { required: true, from: title }
+  keys: { Escape: close, Tab: next, Shift+Tab: previous }
+  focus:
+    visible: true
+    starts-on: the first control in the content
+    stays-inside: true
+    returns-to: trigger
+  contrast:
+    - { part: title, on: root, min: 4.5 }
+    - { part: description, on: root, min: 4.5 }
+    - { part: scrollbar, on: root, min: 3 }
+    - { part: focus-ring, on: root, min: 3 }
+  page-behind:
+    scrolls: false
+    readable: false
+  small-screens: Fits a narrow screen, and the title and the buttons stay in view while the body scrolls.
+
+guidance:
+  do:
+    - Use the same words in the title and on the button that opened it.
+    - Name the main button after what it does, such as "Save name".
+    - Keep the dialog open when something fails, and say what went wrong inside it.
+  avoid:
+    - Opening a dialog that nobody asked for.
+    - A dialog on top of a dialog, except to confirm something dangerous.
+    - Closing without a warning when somebody has typed a lot.

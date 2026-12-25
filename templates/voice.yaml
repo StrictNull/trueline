@@ -1,0 +1,38 @@
+# How your product sounds. Change this file as you like. `trueline check` reads it every time.
+# It checks text in the code. It does not read translation files.
+
+# How buttons, headings, labels and menu items are written.
+#   sentence: Create new order
+#   title: Create New Order
+#   any: no check
+# DESIGN.md tells agents the same, in the words of `voice` in design/tokens/semantic.json. Change both.
+case: sentence
+
+# Names that keep their capitals, such as [GitHub, Acme Store].
+names: []
+
+# Words to avoid in any text, and what to do instead. Any capitals count.
+# Text with a colon needs quotes: "Say it like this: Order saved".
+avoid:
+  Click here: Let the link say where it goes, such as "Read the delivery terms".
+  Oops: Say what went wrong and what to do.
+  Uh oh: Say what went wrong and what to do.
+  Something went wrong: Say what failed and what to do, such as "We could not save the order. Try again."
+  Error occurred: Say what failed and what to do, such as "We could not save the order. Try again."
+  Invalid: Say what is expected, such as "The code has 6 digits".
+  Enter a valid: Show what is expected, such as "Enter an email address, like name@example.com".
+  Please note: Leave it out and start with the fact.
+  Successfully: Leave it out. "Order saved" is enough.
+  In order to: Write "to".
+  Simply: Leave it out. It may not be simple for everyone.
+  Utilize: Write "use".
+
+# Words to avoid only when they are the whole text of a button or link.
+# "Submit" alone is vague, but "Submit tax return" is fine.
+buttons:
+  Submit: Say what happens, such as "Send order".
+  OK: Say what happens, such as "Delete file", or write "Close".
+  Here: Let the link say where it goes, such as "Delivery terms".
+
+# warn: show the finding. block: also make the check fail.
+level: warn

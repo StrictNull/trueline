@@ -1,0 +1,23 @@
+{
+  "name": "@trueline/render",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "description": "Opens components and pages in a browser and tests what reading source code cannot show.",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 test/*.test.mjs"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "axe-core": "^4.14.1",
+    "playwright": "^1.66.1",
+    "vite": "^8.4.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/node": "^4.3.5",
+    "@tailwindcss/oxide": "^4.3.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "yaml": "^2"
+  }
+}

@@ -1,0 +1,29 @@
+/* The letters are drawn once, by the text behind the field. The field only shows its cursor and selection. */
+.code-field-input {
+  color: transparent;
+  caret-color: var(--foreground);
+}
+.code-field-input::selection {
+  background: color-mix(in oklab, var(--selection) 60%, transparent);
+  color: transparent;
+}
+.code-mark {
+  border-radius: 2px;
+  background: transparent;
+  color: inherit;
+  text-decoration: underline wavy var(--destructive) 1.5px;
+  text-underline-offset: 0.3em;
+  text-decoration-skip-ink: none;
+}
+.code-mark[data-level="warn"] {
+  text-decoration: underline dotted var(--muted-foreground) 2px;
+}
+.code-mark[data-active] {
+  background: var(--danger-subtle);
+}
+@media (forced-colors: active) {
+  .code-field-input {
+    color: transparent;
+    forced-color-adjust: none;
+  }
+}

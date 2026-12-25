@@ -1,0 +1,4 @@
+[
+  {"name": "font on html", "html": "style=\"--font-sans: 'Geist', 'Geist Fallback'; --font-geist-mono: 'Geist Mono'\""},
+  {"name": "dark", "html": "class=\"dark\" style=\"--font-sans: 'Geist', 'Geist Fallback'; --font-geist-mono: 'Geist Mono'\""}
+]

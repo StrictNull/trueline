@@ -1,0 +1,329 @@
+---
+title: Tokens
+description: Every colour, size, text style, shadow and movement has a name. This is how the names work and how to change them.
+---
+
+This page shows how to change a colour or a size everywhere at once, how to add a new one, and which class belongs to which name.
+
+A token is a value with a name, such as "the fill of the main button". Code uses the name. The value is in one place, `design/tokens`, so a change there reaches every component and every platform.
+
+## Change a value
+
+Open `design/tokens/semantic.json` and find `control` in the group `radius`. This gives all buttons and fields round ends:
+
+```json
+"control": { "$value": { "value": 1.375, "unit": "rem" }, "$description": "Buttons and fields." }
+```
+
+That is 22 px, half the height of the largest button. More would turn a text area into an oval.
+
+Then write the generated files again, and run the check:
+
+```bash
+npx trueline sync
+npx trueline check
+```
+
+```text
+DESIGN.md is out of date, and is written again
+design/trueline.css is out of date, and is written again
+
+2 files written.
+```
+
+If you forget `sync`, the check blocks with [`generated-stale`](/docs/rules#generated-stale). Never edit `design/trueline.css` by hand. The next `sync` replaces it.
+
+A dark theme can have its own value for the same token, in `design/tokens/modes/dark.json`. Look there too when you change a colour. See [Themes and other modes](/docs/modes).
+
+A button has more than one colour. Next to its `bg`, `border` is its edge, and `bg-hover` and `bg-pressed` are for the button under the pointer and while it is pressed. Links, the focus ring and the first colour of charts can have the colour of the main button too. When you change only the button, `npx trueline diff` lists what still has the old colour, under "Colours that did not change along".
+
+To change the whole look, make a design in [the editor](/editor) and run `npx trueline restyle <code>`. It keeps the tokens you added yourself. `npx trueline diff` shows what changed since the last commit.
+
+## Two layers
+
+| Layer | File | What it holds | Who uses it |
+|---|---|---|---|
+| Primitive | `design/tokens/primitive.json` | Raw colours, such as `primitive.brand.700` | Only other tokens |
+| Semantic | `design/tokens/semantic.json` | What a value is for, such as `color.action.primary.bg` | Components and pages |
+
+Primitive tokens never become classes. A name like `brand-700` says how a colour looks, not where it belongs, so it cannot change with the theme. `bg-brand-600` in a component is a [`private-token`](/docs/rules#private-token) error.
+
+Change a primitive when the brand colour itself changes. Change a semantic token when one purpose should look different.
+
+An app that had colours of its own before Trueline came is different. There `init` wrote them as values in `semantic.json`, and those of other themes in `design/tokens/modes`. Change them there. The primitives are then only behind what Trueline added.
+
+## The file format
+
+The files follow the Design Tokens format, version 2025.10, which other design tools can read too. A token has a value, a type and a description. The type is usually set once for a whole group.
+
+```json
+{
+  "color": {
+    "$type": "color",
+    "text": {
+      "muted": {
+        "$value": "{primitive.neutral.600}",
+        "$description": "Supporting text.",
+        "$extensions": {
+          "dev.trueline": {
+            "contrast": [
+              { "on": "{color.surface.page}", "min": 4.5 },
+              { "on": "{color.surface.sunken}", "min": 4.5 }
+            ]
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+- The path of this token is `color.text.muted`.
+- `{primitive.neutral.600}` is a reference to another token. A reference to something that does not exist stops `sync` and says which token it is.
+- `$description` ends up in `DESIGN.md`, where agents read it. Say what the token is for.
+- `dev.trueline` holds what the format has no place for, such as [contrast pairs](#contrast-pairs). [Settings for CSS](#settings-for-css) lists the rest.
+
+Raw values are written like this:
+
+```json
+{ "$value": { "colorSpace": "oklch", "components": [0.46, 0.175, 262] } }
+```
+
+```json
+{ "$value": { "value": 2.5, "unit": "rem" } }
+```
+
+A colour can also have a `hex`, such as `"hex": "#2563eb"`. It is there for people and tools that do not read the numbers, and `init` writes it for the colours that your app had. The numbers decide. When you change them, change the `hex` too or take it out. If the two say different colours, `sync` stops and shows the numbers for the `hex`.
+
+## From token to class
+
+`color.surface.sunken` is the class `bg-muted`. Colours keep the names that [shadcn](https://ui.shadcn.com) uses where it has one, so components written for shadcn keep their colours. The rest follows the same style.
+
+### Colours with a shadcn name
+
+| Token | Class | For |
+|---|---|---|
+| `color.surface.page` | `bg-background` | The page |
+| `color.text.default` | `text-foreground` | Normal text |
+| `color.surface.raised` | `bg-card` | Cards and panels |
+| `color.surface.overlay` | `bg-popover` | Dialogs, menus and popovers |
+| `color.surface.sunken` | `bg-muted` | Quiet areas |
+| `color.text.muted` | `text-muted-foreground` | Supporting text |
+| `color.action.primary.bg` | `bg-primary` | The one main action |
+| `color.action.primary.fg` | `text-primary-foreground` | Text on it |
+| `color.action.secondary.bg` | `bg-secondary` | Other actions |
+| `color.action.ghost.bg-hover` | `bg-accent` | Low-key actions and rows of a menu, under the pointer |
+| `color.action.ghost.fg-hover` | `text-accent-foreground` | Everything on that colour, small and grey text too |
+| `color.action.danger.bg` | `bg-destructive` | Actions that delete |
+| `color.border.default` | `border-border` | Decorative lines |
+| `color.border.control` | `border-input` | Edges of fields and checkboxes |
+| `color.focus.ring` | `outline-ring` | Keyboard focus |
+| `color.chart.1` | `bg-chart-1` | Charts, in this order |
+
+### Colours that shadcn does not have
+
+| Token | Class | For |
+|---|---|---|
+| `color.action.primary.bg-hover` | `bg-primary-hover` | The same button under the pointer |
+| `color.action.primary.bg-pressed` | `bg-primary-pressed` | The same button while pressed |
+| `color.action.primary.fg-hover` | `text-primary-hover-foreground` | Text on those two |
+| `color.status.success.bg` | `bg-success-subtle` | Tinted status |
+| `color.status.success.fg` | `text-success-subtle-foreground` | Text on it, or on the page |
+| `color.status.success.solid` | `bg-success` | Strong status |
+| `color.surface.field` | `bg-field` | Fill of a field |
+| `color.surface.selected` | `bg-selected` | Chosen rows and options |
+| `color.marker` | `bg-marker` | The mark of what is chosen, and progress |
+| `color.surface.inverse` | `bg-inverse` | Tooltips |
+| `color.text.link` | `text-link` | Links in text |
+
+There are four statuses: `success`, `warning`, `danger` and `info`.
+
+### Everything else
+
+| Group | Example | Class |
+|---|---|---|
+| `type` | `type.body.md` | `text-body-md` |
+| `font` | `font.family.mono` | `font-mono` |
+| `tracking` | `tracking.caps` | `tracking-caps` |
+| `space` | `space.inset.card` | `p-inset-card` |
+| `space` | `space.stack.md` | `gap-stack-md` |
+| `size.control` | `size.control.md` | `h-control-md` |
+| `size.icon` | `size.icon.md` | `size-icon-md` |
+| `size.container` | `size.container.form` | `max-w-form` |
+| `size.target` | `size.target.touch` | `min-h-target-touch` |
+| `radius` | `radius.card` | `rounded-card` |
+| `border` | `border.width.thin` | `border-thin` |
+| `shadow` | `shadow.raised` | `shadow-raised` |
+| `opacity` | `opacity.disabled` | `opacity-disabled` |
+| `blur` | `blur.md` | `blur-md` |
+| `motion.duration` | `motion.duration.fast` | `duration-fast` |
+| `motion.easing` | `motion.easing.enter` | `ease-enter` |
+| `motion.transition` | `motion.transition.control` | `transition-control` |
+| `layer` | `layer.modal` | `z-modal` |
+| `breakpoint` | `breakpoint.md` | `md:` |
+
+In `space`, `inset` is padding, `stack` is the distance between things below each other, and `inline` between things next to each other. `space.base` is one step of Tailwind's own scale, so `p-4` is four of them.
+
+The complete list of classes for your project is in `AGENTS.md`. `DESIGN.md` has the values of colours in each theme, text styles, spaces, sizes and corners, and says what a token is for when it has a description. Both are written by `sync`.
+
+## Text styles
+
+A text style is one token that sets the font, the size, the weight, the letter spacing and the line height. So one class is enough:
+
+```tsx
+<h2 className="text-title-md">Orders</h2>
+<p className="text-body-sm text-muted-foreground">12 since yesterday</p>
+```
+
+```json
+"md": {
+  "$value": {
+    "fontFamily": "{font.family.heading}",
+    "fontSize": { "value": 1.5, "unit": "rem" },
+    "fontWeight": "{font.weight.semibold}",
+    "letterSpacing": { "value": -0.02, "unit": "rem" },
+    "lineHeight": 1.25
+  },
+  "$description": "Dialog or section title."
+}
+```
+
+The font is `font.family.heading` in the display, title and heading styles, `font.family.mono` in code and `font.family.body` in everything else. `body` points to `sans` and `heading` points to `body`, until you give them a font of their own. In an app with titles in another font, `init` gives the styles of those titles that font.
+
+| Style | For |
+|---|---|
+| `text-display-lg`, `text-display-md` | Landing pages |
+| `text-title-lg`, `text-title-md` | Pages, dialogs and sections |
+| `text-heading-md`, `text-heading-sm` | Cards and subsections |
+| `text-body-lg`, `text-body-md`, `text-body-sm` | Reading text |
+| `text-label-lg`, `text-label-md`, `text-label-sm` | Buttons, fields and tabs |
+| `text-caption-md` | Small notes, such as a caption or a date, 12 px |
+| `text-code-md` | Code and order numbers |
+
+### Sizes that follow the screen
+
+A size can shrink on small screens. Trueline calls that fluid. The two display styles do it, and `init` does it for titles that have two sizes in your app, such as `text-3xl md:text-4xl`:
+
+```json
+"$extensions": {
+  "dev.trueline": {
+    "fluid": {
+      "min": { "value": 2.75, "unit": "rem" },
+      "from": { "value": 22.5, "unit": "rem" },
+      "to": { "value": 80, "unit": "rem" }
+    }
+  }
+}
+```
+
+The text is `min` on screens up to `from` wide, and has its full `fontSize` from `to` and up. In between it grows evenly. In CSS it becomes one line:
+
+```css
+--text-display-lg: clamp(2.75rem, 2.0652rem + 3.0435vw, 4.5rem);
+```
+
+## Names with ui- in front
+
+Your app may have used a name for something else before Trueline came. Then the token gets `ui-` in front of its class, and your own name keeps its meaning. In an app where `accent` is the brand colour, the quiet background under the pointer is `bg-ui-accent`, and `bg-accent` is still the brand.
+
+`init` decides this, and `DESIGN.md` lists the names as they are in your project. Components that you add use them too. To choose another name, change `css` in the token and run `sync`. Then change the name in your code. `npx trueline add` with the names of your components does it in the ones you have not changed, and the check finds the rest.
+
+## Settings for CSS
+
+These go in `dev.trueline`, under the `$extensions` of a token. `init` writes them where an app needs them, so that every class keeps working as it did. You can use them for tokens of your own.
+
+| Setting | Example | What it does |
+|---|---|---|
+| `css` | `"--brand"` | Gives the CSS variable this name, instead of the one that belongs to the path |
+| `unit` | `"em"` | The unit of a plain number, such as letter spacing |
+| `calc` | `"- 2px"`, `"* 0.6"` | A sum that the browser does with the value. A corner of `{radius.md}` with `"- 2px"` stays 2 px smaller, whatever `radius.md` becomes |
+| `fluid` | See [above](#sizes-that-follow-the-screen) | Lets the size of a text style follow the width of the screen |
+| `contrast` | See [below](#contrast-pairs) | The backgrounds that a colour is used on |
+| `tailwind` | `"none"` | Makes no class, only the variable. `"theme"` and `"inline"` do the same as `@theme` and `@theme inline` in Tailwind. `"both"` writes it in `@theme` and in `:root`, so it wins from another stylesheet that sets the same name |
+| `form` | `"numbers"` | Writes a colour as three numbers, for code with `hsl(var(--primary))` in it |
+| `var` | `false` | Writes the value itself in the stylesheet when the token points at another one. The tokens still change together, and code can change one of the two variables without the other |
+
+## Add a token
+
+Add one when a purpose is missing, not when a shade is missing. This is a status for events with no tickets left:
+
+```json
+"status": {
+  "sold-out": {
+    "bg": { "$value": "{primitive.violet.50}", "$description": "No tickets left. Tinted background." },
+    "fg": {
+      "$value": "{primitive.violet.800}",
+      "$description": "Text on the tinted background.",
+      "$extensions": {
+        "dev.trueline": { "contrast": [{ "on": "{color.status.sold-out.bg}", "min": 4.5 }] }
+      }
+    }
+  }
+}
+```
+
+1. Put the part from `"sold-out"` in the group `status`, which is already there under `color` in `design/tokens/semantic.json`.
+2. Give it a description. Agents choose by it.
+3. If it is a text colour, name the backgrounds it can sit on.
+4. Give it a value in `design/tokens/modes/dark.json` too, if it needs another one there.
+5. Run `npx trueline sync`.
+
+You now have `bg-sold-out-subtle` and `text-sold-out-subtle-foreground`, and both are listed in `AGENTS.md` and `DESIGN.md`. A colour in a group of your own works too: `color.seat.free` becomes `bg-seat-free`.
+
+If you use the class before the token exists, the check says so:
+
+```text
+src/price-tag.tsx:2:24  unknown-token  text-label-xl
+      This class does not exist, so it does nothing. The nearest name is `text-label-lg`.
+      use: text-label-lg (suggestion)
+```
+
+## Contrast pairs
+
+A contrast pair says which colour sits on which, and how much they must differ. Use 4.5 for text, and 3 for icons, edges of controls and the focus ring.
+
+You write a pair once, on the token of the text, in `semantic.json`. Every mode keeps it, also when the mode changes only one of the two colours. Say your app shows dark, you give `sold-out` a dark background there, and forget the text:
+
+```json
+"sold-out": { "bg": { "$value": "{primitive.violet.950}" } }
+```
+
+```text
+design/tokens/semantic.json:313:9  contrast-text  color.status.sold-out.fg on color.status.sold-out.bg (dark)
+      Contrast is 1.60:1 and needs 4.5:1. (WCAG 1.4.3 AA)
+      option: Lighten the background, #bca0ef oklch(0.759 0.114 300.0) gives 4.51:1
+      option: Lighten the foreground, #9e6fe6 oklch(0.642 0.175 300.0) gives 4.52:1
+```
+
+Which option to take is a design choice, so Trueline does not take it for you. Here a lighter text in `dark.json` is the answer.
+
+The check shows the worst pair for each colour. To measure every pair in every mode, run:
+
+```bash
+npx trueline tokens design/tokens.resolver.json
+```
+
+```text
+standard, comfortable, full, light: 263 tokens, 93 pairs measured, 0 failing
+standard, comfortable, full, dark: 263 tokens, 93 pairs measured, 1 failing
+  color.status.sold-out.fg on color.status.sold-out.bg is 1.60:1, needs 4.5:1
+  …
+```
+
+Add `--json` to get every pair with its contrast.
+
+A colour without a pair is only measured where one class list sets both the text and the background. [Contracts](/docs/contracts) add the pairs that belong to a component.
+
+## What not to do
+
+| Do not | Do instead |
+|---|---|
+| `bg-blue-600`, `bg-[#123456]` | `bg-primary`, or the colour that says what it is for |
+| `text-sm font-medium` | `text-label-md` |
+| `p-[18px]` | `p-4`, or `p-inset-md` inside a control |
+| `dark:bg-neutral-900` | `bg-card`, which already changes with the theme |
+| Edit `trueline.css` | Edit the token and run `sync` |
+| Name a token after its look, such as `light-purple` | Name it after its purpose, such as `sold-out` |
+| Add a token for one place | Use the closest one, or change the design |
+
+The check blocks raw colours, Tailwind's own palette, sizes in brackets and names that do not exist. It warns about Tailwind's own text sizes, such as `text-sm`. A weight such as `font-medium` and a step on the spacing scale such as `p-4` are fine. [Every rule](/docs/rules) has the details.

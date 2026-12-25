@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #18181b;
+  --font-features: "rlig" 1, "calt" 1;
+}
+
+body {
+  color: var(--ink);
+  font-feature-settings: var(--font-features);
+}

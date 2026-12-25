@@ -1,0 +1,6 @@
+[
+  {"name": "light"},
+  {"name": "dark", "html": "class=\"dark\""},
+  {"name": "a wide screen", "width": 1920},
+  {"name": "on paper", "html": "class=\"dark\"", "media": {"type": "print"}}
+]

@@ -1,0 +1,67 @@
+contract: 1
+name: theme-switch
+summary: Lets people choose the light theme, the dark theme or the one of their system. The whole page changes at once, and the choice is remembered. Use a switch or a toggle group for other settings.
+category: actions
+
+parts:
+  root: { required: true, note: "The row of choices, or the button that opens them." }
+  item: { required: false, note: "Light, dark or system. In the icon variant they are in a menu, which looks like every other menu." }
+  label: { required: false, note: "Always there beside the icon of a choice. The button of the icon variant has a name instead." }
+  icon: { required: true, note: "A sun, a moon or a screen. The button shows the sun or the moon of the theme you see now." }
+
+props:
+  variant: { values: [segmented, icon], default: segmented, description: "Segmented shows the three choices. Icon is one square button that opens a menu, for a header." }
+  size: { values: [sm, md], default: md, description: "Same heights as the button. Three words in a larger size do not fit on a small phone." }
+  label: { type: text, default: Theme, description: "Says what you choose. Names the group, or the button of the icon variant." }
+  light-label: { type: text, default: Light }
+  dark-label: { type: text, default: Dark }
+  system-label: { type: text, default: System }
+
+# The segmented toggle group, the button and the menu have the other states, in contracts of their own.
+states: [rest]
+
+tokens:
+  root:
+    background: color.surface.sunken
+    radius: radius.control
+    height: "size.control.{size}"
+    focus-ring: color.focus.ring
+  item:
+    padding: "space.inset.{size}"
+    gap: space.inline.sm
+    focus-ring: color.focus.ring
+  label:
+    color: color.text.muted
+    text: "type.label.{size}"
+  icon:
+    color: color.action.ghost.fg
+    icon-size: "size.icon.{size}"
+
+accessibility:
+  role: group
+  name: { required: true, from: label }
+  keys: { ArrowRight: next, ArrowLeft: previous, Home: first, End: last, Enter: activate, Space: activate }
+  focus: { visible: true, order: natural, note: "Tab goes to the group once, and the arrow keys move inside it. The menu of the icon variant gives focus back to its button." }
+  target: { min: size.target.min, touch: size.target.touch }
+  contrast:
+    - { part: label, on: root, min: 4.5 }
+    - { part: icon, on: color.surface.page, min: 3 }
+    - { part: focus-ring, on: color.surface.page, min: 3 }
+  selected: "The chosen item has an edge as well as a tint, and says that it is on. In the menu it has a tick."
+  icon-variant: "The button says that it opens a menu. The arrow keys move in the menu, Enter chooses and closes it, and Escape closes it without a change."
+  start: "Says \"System\" until the page has started, so the server and the browser show the same."
+  system: Follows the system at once when its theme changes, as long as "System" is chosen.
+  remembers: "Keeps the choice on this device and shares it between open tabs, as `theme` in `localStorage`, or under the name that your code used for it already. When that is blocked, the choice lasts until the page is closed."
+  motion: Colours change without fading.
+
+guidance:
+  do:
+    - "Put the theme script in the head of the page, before the styles. Otherwise the page starts in the wrong theme and then changes."
+    - Put the icon variant at the end of the header, or segmented on the settings page under "Appearance".
+    - Show it once on a page.
+    - "Translate each choice with one short word, such as \"Auto\" instead of \"Automatisch\", so the three fit on a small phone."
+    - Keep "System" as the choice people start with.
+  avoid:
+    - Building a second switch that sets the theme in its own way.
+    - Leaving out "System". Many people let their device change at night.
+    - Asking for the theme before people can use the product.

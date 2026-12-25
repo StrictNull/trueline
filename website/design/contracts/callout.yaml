@@ -1,0 +1,57 @@
+contract: 1
+name: callout
+summary: A message inside the page that stays until it no longer applies. Use a toast for something that just happened, and an error under the field for a mistake in a form.
+category: feedback
+
+parts:
+  root: { required: true }
+  icon: { required: true, note: One for each status. Level with the first line. }
+  title: { required: false, note: Left out when one line says it all. }
+  description: { required: true }
+  actions: { required: false, note: Small buttons. }
+
+props:
+  status: { values: [info, success, warning, danger], default: info }
+  icon-label: { type: text, description: "Read before the message. In English it is Note, Success, Warning or Error. Translate it.", default: "" }
+
+states: [rest]
+
+tokens:
+  root:
+    background: "color.status.{status}.bg"
+    color: "color.status.{status}.fg"
+    border: "color.status.{status}.border"
+    border-width: border.width.thin
+    radius: radius.card
+    padding: space.inset.md
+    gap: space.inline.md
+    text: type.body.sm
+  icon:
+    color: "color.status.{status}.fg"
+    icon-size: size.icon.md
+  title:
+    color: "color.status.{status}.fg"
+    text: type.body.sm # semibold, so it is as high as the lines below it
+  description:
+    color: "color.status.{status}.fg"
+    text: type.body.sm
+  actions:
+    gap: space.inline.md
+
+accessibility:
+  role: none
+  name: { required: false }
+  contrast:
+    - { part: title, on: root, min: 4.5 }
+    - { part: description, on: root, min: 4.5 }
+    - { part: icon, on: root, min: 3 }
+  announce: Not by itself. When it appears after something the person did, give it the role status, or alert when it is urgent.
+
+guidance:
+  do:
+    - Say what it means for the reader and what to do next.
+    - Put it above the content it is about.
+    - Use danger only when something is broken, and warning when it can still be prevented.
+  avoid:
+    - More than one or two on a page. People stop reading them.
+    - Using a status because the colour looks nice.

@@ -1,0 +1,11 @@
+/target
+node_modules
+dist
+.DS_Store
+*.local
+/adapters/react-tailwind/lab/generated
+.tanstack
+.output
+# Built by "bun run engine" in website/
+/website/src/lib/engine/*.wasm
+/website/src/lib/engine/engine.ts

@@ -1,0 +1,18 @@
+[package]
+name = "trueline-recipe"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+trueline-tokens.workspace = true
+trueline-export.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+trueline-contracts.workspace = true
+
+[lints]
+workspace = true

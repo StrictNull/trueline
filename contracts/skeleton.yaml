@@ -1,0 +1,30 @@
+contract: 1
+name: skeleton
+summary: Holds the place of content that is loading, in the same shape and size. Use a spinner when the shape is not known, and nothing at all for a wait shorter than a second.
+category: feedback
+
+parts:
+  root: { required: true, note: One shape. Put several together in the layout of the real content. }
+
+props:
+  shape: { values: [text, block, circle], default: block, description: "Text is as high as one line of the text style around it, so nothing moves when the content arrives." }
+
+states: [rest]
+
+tokens:
+  root:
+    background: color.surface.sunken
+    radius: radius.control # text and block. A circle is round
+
+accessibility:
+  role: none
+  name: { required: false, note: "Screen readers skip it. The area around it says what is loading." }
+  loading: It pulses slowly. With reduced motion it stands still.
+
+guidance:
+  do:
+    - Copy the layout of the content, with about as many lines.
+    - Put a status with a few words around it, such as "Loading guests".
+  avoid:
+    - Buttons and fields as skeletons. Show the real ones when they do not depend on the content.
+    - Leaving it there when loading has failed. Show what went wrong.

@@ -1,0 +1,62 @@
+/* Names that roll by. The list is there twice, so the second one comes in where the first one ends. */
+.sources-row {
+  display: flex;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 4rem calc(100% - 4rem), transparent);
+}
+.sources-list {
+  display: flex;
+  flex: none;
+  gap: 4rem;
+  justify-content: space-around;
+  min-width: 100%;
+  padding-inline-end: 4rem;
+  animation: sources 60s linear infinite;
+}
+.sources-row:hover .sources-list {
+  animation-play-state: paused;
+}
+@keyframes sources {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* When they stand still, all names are there at once. */
+.sources[data-paused] {
+  & .sources-row {
+    max-width: var(--container-wide);
+    margin-inline: auto;
+    mask-image: none;
+  }
+  & .sources-list {
+    flex: 1;
+    flex-wrap: wrap;
+    gap: 0.75rem 2.5rem;
+    justify-content: flex-start;
+    padding-inline: var(--spacing-gutter);
+    animation: none;
+  }
+  & .sources-list[aria-hidden] {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sources-row {
+    mask-image: none;
+    max-width: var(--container-wide);
+    margin-inline: auto;
+  }
+  .sources-list {
+    flex: 1;
+    flex-wrap: wrap;
+    gap: 0.75rem 2.5rem;
+    justify-content: flex-start;
+    padding-inline: var(--spacing-gutter);
+    animation: none;
+  }
+  .sources-list[aria-hidden],
+  .sources-pause {
+    display: none;
+  }
+}

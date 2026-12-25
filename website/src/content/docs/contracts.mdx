@@ -1,0 +1,196 @@
+---
+title: Contracts
+description: The file that says what a component is, so an agent can build it and a machine can check it.
+---
+
+This page helps you read a contract, change one, and write one for a component of your own.
+
+A contract is a short YAML file that says what a component is: its parts, options, states, colours and how it behaves for people who use a keyboard or a screen reader. It says nothing about React or CSS. There is one per component, in `design/contracts`.
+
+```bash
+npx trueline contracts                 # every component in this project, with a summary
+npx trueline contracts button --json   # everything in one of them
+```
+
+## Why a contract
+
+- **An agent builds from it.** It does not have to guess which options a button has, or which colour an icon gets.
+- **The check compares with it.** A new variant that nobody agreed on, or a hover state that got lost, is found the same minute.
+- **Other platforms share it.** The same button can be written for the web, for mobile and for Java desktop. The contract is what they have in common.
+
+## A tour through the button
+
+This is `design/contracts/button.yaml`, piece by piece and a little shortened. You get it with `npx trueline add button`. [The button's own page](/components/button) shows most of these facts as tables.
+
+### What it is
+
+```yaml
+contract: 1
+name: button
+summary: Starts an action on the current screen. Use a link to go somewhere else.
+category: actions
+```
+
+`contract` is the version of the format. The summary says what it is for and what to use instead. Agents read it to choose a component, so the second half matters as much as the first.
+
+### Parts
+
+```yaml
+parts:
+  root: { required: true }
+  label: { required: false, note: May be left out when icon-only is on. }
+  icon: { required: false, note: Before or after the label. }
+  spinner: { required: false, shown-when: loading }
+```
+
+A part is a piece that a person can see or a screen reader can meet. `root` is the outermost one, and every contract has it.
+
+### Options and states
+
+```yaml
+props:
+  variant: { values: [primary, secondary, ghost, danger], default: primary, description: One primary per screen or dialog. }
+  size: { values: [sm, md, lg], default: md }
+  icon-only: { type: boolean, default: false, description: "Square, for a single icon. Needs an explicit name." }
+
+states: [rest, hover, focus, pressed, disabled, loading]
+```
+
+An option has fixed `values`, or a `type`. In React, `icon-only` becomes `iconOnly`.
+
+### Tokens
+
+```yaml
+tokens:
+  root:
+    background:
+      rest: "color.action.{variant}.bg"
+      hover: "color.action.{variant}.bg-hover"
+      pressed: "color.action.{variant}.bg-pressed"
+    height: "size.control.{size}"
+    radius: radius.control
+    focus-ring: color.focus.ring
+  label:
+    color:
+      rest: "color.action.{variant}.fg"
+      hover: "color.action.{variant}.fg-hover"
+      pressed: "color.action.{variant}.fg-hover"
+    text: "type.label.{size}"
+```
+
+This says which [token](/docs/tokens) each part uses. It can be one token, or one for each state. `{variant}` stands for every value of that option, so one line covers four colours.
+
+### Accessibility
+
+```yaml
+accessibility:
+  role: button
+  name:
+    required: true
+    from: label
+    note: Icon-only buttons need an explicit name.
+  keys: { Enter: activate, Space: activate }
+  focus: { visible: true, order: natural }
+  target: { min: size.target.min, touch: size.target.touch }
+  contrast:
+    - { part: label, on: root, min: 4.5, states: [rest, hover, pressed] }
+    - { part: focus-ring, on: color.surface.page, min: 3 }
+```
+
+`role` is what a screen reader calls it. `keys` says what each key does. `target` is the smallest size to press. `contrast` lists the colours that meet, and how much they must differ. The first line covers four variants in three states, in every [mode](/docs/modes).
+
+### Guidance
+
+```yaml
+guidance:
+  do:
+    - Start the label with a verb, such as "Save changes".
+  avoid:
+    - Disabling a button without saying why nearby.
+```
+
+This is advice for people and agents. No machine checks whether a component follows it.
+
+## What the check compares
+
+| In the contract | What the check does | Rule |
+|---|---|---|
+| The file itself | Every token, state and part it names must exist | [`contract-invalid`](/docs/rules#contract-invalid) |
+| `props` | The component has the same options, values and defaults | [`contract-props`](/docs/rules#contract-props) |
+| `states` | Something in the component shows each state, such as a `hover:` class | [`contract-states`](/docs/rules#contract-states) |
+| Colours in `tokens` | The component uses all of them, and no others | [`contract-tokens`](/docs/rules#contract-tokens) |
+| `contrast` | Measured on the tokens, in every mode | [`contrast-text`](/docs/rules#contrast-text), [`contrast-ui`](/docs/rules#contrast-ui) |
+| No contract at all | A component in the components folder should have one | [`contract-missing`](/docs/rules#contract-missing) |
+| `role`, `keys` | Tried in a real browser with [`npx trueline check --render`](/docs/check#in-a-real-browser) | [`contract-role`, `contract-keys`](/docs/accessibility#what-only-a-browser-shows) |
+| `focus`, `target`, and states such as `loading` | Tried in the same browser | [`focus-visible`, `target-size`, `loading-state` and others](/docs/accessibility#what-only-a-browser-shows) |
+
+For example, when someone changes the hover colour of a component:
+
+```text
+src/components/ui/event-link.tsx:9:6  contract-tokens  hover:bg-selected
+      `color.surface.selected` is not in the contract of event-link. Use a colour that is, or add the token to design/contracts/event-link.yaml if the change is intended.
+```
+
+There are always two ways out. If the change was a mistake, fix the component. If you want it, change the contract, and the contract shows up in the review of your change.
+
+Not compared: which part or state a colour belongs to, everything under `tokens` that is not a colour, the names of parts, and the guidance. Trueline cannot see from the code whether those are right, so look at them yourself.
+
+## Write one for your own component
+
+```bash
+npx trueline new event-link
+```
+
+This writes a draft to `design/contracts/event-link.yaml`. It also prints a brief for the agent that builds the component: the ready-made components that come closest, the words a contract can use, the rules, and every token with its class.
+
+1. Look at the closest components first. If one does the job, use it and delete the draft.
+2. Write the summary. If that is hard, the component may be two components.
+3. List the parts, options and states. Leave out what you do not need yet.
+4. Give each part its tokens.
+5. List every text and every meaningful icon under `contrast`, with what is behind it.
+6. Run `npx trueline check`. It finds mistakes in the contract before there is a component.
+
+[Building components](/docs/components#a-complete-example) has a finished contract with the component that belongs to it.
+
+A contract is about what a thing is, not how the web does it. Trueline refuses words such as `<svg>`, `onClick`, `24px`, `var(--ring)` and `aria-hidden`:
+
+```text
+design/contracts/event-link.yaml:10:1  contract-invalid  parts.arrow.note
+      `aria-hidden` is an attribute name, which only exists on the web. Say what it does instead, such as "gets its name from the label".
+```
+
+## Reference
+
+### Fields
+
+| Field | Contents |
+|---|---|
+| `contract` | Format version, always `1` |
+| `name` | Small letters with dashes, the same as the file name of the component. `product-card` also finds `ProductCard.tsx` |
+| `summary` | One or two sentences: what it is for, and when to use something else |
+| `category` | `forms`, `actions`, `overlays`, `navigation`, `display` or `feedback` |
+| `parts` | Every piece. Each has `required`, and can have `shown-when` with a state or an option, and `note` |
+| `props` | Options with `values`, or with `type`: `boolean`, `text` or `number`. Each has a `default`, or `required: true` |
+| `states` | From the list below |
+| `tokens` | For each part, then for each property: a token, or one token per state |
+| `accessibility` | `role`, `name`, `keys`, `focus`, `target`, `contrast`, and anything special to this component |
+| `guidance` | `do` and `avoid`, each a list of short sentences |
+
+### Words you can use
+
+| For | Words |
+|---|---|
+| States | `rest`, `hover`, `focus`, `pressed`, `disabled`, `loading`, `checked`, `mixed`, `selected`, `open`, `closed`, `invalid`, `read-only`, `empty`, `expanded` |
+| Properties under `tokens` | `background`, `color`, `border`, `border-width`, `radius`, `shadow`, `opacity`, `height`, `width`, `min-height`, `max-width`, `padding`, `gap`, `icon-size`, `text`, `transition`, `focus-ring`, `layer`, `blur` |
+| Roles | `button`, `link`, `textbox`, `checkbox`, `radio`, `radiogroup`, `switch`, `slider`, `spinbutton`, `combobox`, `listbox`, `menu`, `dialog`, `alertdialog`, `tablist`, `tooltip`, `table`, `status`, `alert`, `progressbar`, `navigation`, `region`, `group`, `separator`, `image`, `none` |
+| Keys | `Enter`, `Space`, `Escape`, `Tab`, `ArrowUp`, `ArrowDown`, `ArrowLeft`, `ArrowRight`, `Home`, `End`, `PageUp`, `PageDown`, `Backspace`, `Delete`. Each can have `Shift+` in front, such as `Shift+Tab` |
+| What a key does | `activate`, `toggle`, `open`, `close`, `next`, `previous`, `first`, `last`, `select`, `increase`, `decrease` |
+
+### Rules of the format
+
+- Tokens under `primitive` are not allowed. Use the name that says what a colour is for.
+- A `{placeholder}` is an option with fixed values, and the token must exist for each of them.
+- List every colour the component uses. A colour that is not listed is an error in the component.
+- In `contrast`, use 4.5 for text and 3 for icons, edges of controls and focus rings.
+- In `contrast`, `part` and `on` are the name of a part, a property such as `focus-ring`, or a token such as `color.surface.page`. To choose a property of one part, write `root.color`.
+- Put a sentence in double quotes when it has a colon, and inside `{ }` also when it has a comma. YAML would split it there.

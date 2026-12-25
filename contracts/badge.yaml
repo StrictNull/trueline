@@ -1,0 +1,69 @@
+contract: 1
+name: badge
+summary: A word or two about the state of something, such as "Paid" or "Draft". It cannot be pressed. Use a callout for a message.
+category: display
+
+parts:
+  root: { required: true, note: "These colours are for the neutral status." }
+  label: { required: true }
+  icon: { required: false, note: "Each status has its own shape. Neutral has none." }
+  success: { required: false, shown-when: status, note: "The whole badge when something worked or is active." }
+  warning: { required: false, shown-when: status, note: "The whole badge when something needs attention." }
+  danger: { required: false, shown-when: status, note: "The whole badge when something failed, is overdue or is blocked." }
+  info: { required: false, shown-when: status, note: "The whole badge for news that is neither good nor bad." }
+
+props:
+  status: { values: [neutral, success, warning, danger, info], default: neutral }
+  icon: { type: boolean, default: true, description: "Shows the shape of the status. Turn it off to use an icon of your own." }
+
+states: [rest]
+
+tokens:
+  root:
+    background: color.surface.sunken
+    color: color.text.muted
+    border: color.border.default
+    border-width: border.width.thin
+    radius: radius.full
+    min-height: size.target.min
+  label:
+    text: type.caption.md
+  icon:
+    icon-size: size.icon.sm
+  success:
+    background: color.status.success.bg
+    color: color.status.success.fg
+    border: color.status.success.border
+  warning:
+    background: color.status.warning.bg
+    color: color.status.warning.fg
+    border: color.status.warning.border
+  danger:
+    background: color.status.danger.bg
+    color: color.status.danger.fg
+    border: color.status.danger.border
+  info:
+    background: color.status.info.bg
+    color: color.status.info.fg
+    border: color.status.info.border
+
+accessibility:
+  role: none
+  name: { required: true, from: label }
+  contrast:
+    - { part: root.color, on: root, min: 4.5 }
+    - { part: success.color, on: success, min: 4.5 }
+    - { part: warning.color, on: warning, min: 4.5 }
+    - { part: danger.color, on: danger, min: 4.5 }
+    - { part: info.color, on: info, min: 4.5 }
+  colour: The words say what the status is. The shape and the colour repeat it.
+
+guidance:
+  do:
+    - Write the status in words, such as "Payment failed".
+    - Use the same word and status for the same thing everywhere.
+    - Use neutral for most badges, so the others are noticed.
+  avoid:
+    - Choosing a status for its colour.
+    - Using a badge as a button or a filter. Use a toggle group.
+    - Long text. A badge stays on one line.

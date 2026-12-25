@@ -1,0 +1,97 @@
+contract: 1
+name: sidebar
+summary: The main menu of an app, next to the page. Folds to icons, and becomes a sheet on small screens. Use tabs for views inside one page.
+category: navigation
+
+parts:
+  root: { required: true }
+  trigger: { required: true, note: "A button in the page header. Folds the sidebar, or opens the sheet on small screens." }
+  header: { required: false, note: The name of the product or the organisation. }
+  content: { required: true, note: Scrolls when there are more links than fit. }
+  group: { required: true }
+  group-label: { required: false, note: Out of sight when the sidebar is folded. A line takes its place. }
+  link: { required: true, note: "An icon and a label. Folded, only the icon is seen, and the label shows as a tooltip." }
+  icon: { required: true }
+  marker: { required: false, shown-when: selected, note: A line at the start of the link to the page you are on. }
+  badge: { required: false, note: "A short number at the end of a link. A dot when the sidebar is folded." }
+  dot: { required: false, shown-when: collapsed }
+  footer: { required: false }
+
+props:
+  collapsed: { type: boolean, default: false, description: "Shows only icons. Has no effect on small screens." }
+
+states: [rest, hover, focus, selected, open, expanded]
+
+tokens:
+  root:
+    background: color.sidebar.bg
+    color: color.sidebar.fg
+    border: color.sidebar.border
+    border-width: border.width.thin
+    transition: motion.transition.overlay
+  header:
+    text: type.label.md
+    gap: space.inline.md
+  content:
+    gap: space.stack.md
+  group:
+    border: color.sidebar.border
+    border-width: border.width.thin
+  group-label:
+    color: color.sidebar.fg
+    text: type.caption.md
+    padding: space.stack.sm
+  link:
+    background: { hover: color.sidebar.accent, selected: color.sidebar.accent }
+    color: { rest: color.sidebar.fg, hover: color.sidebar.accent-fg, selected: color.sidebar.accent-fg }
+    text: type.label.md
+    height: size.control.md
+    radius: radius.control
+    gap: space.inline.md
+    transition: motion.transition.control
+    focus-ring: color.sidebar.ring
+  icon:
+    icon-size: size.icon.md
+  marker:
+    border: color.marker
+    border-width: border.width.thick
+  badge:
+    color: { rest: color.sidebar.fg, hover: color.sidebar.accent-fg, selected: color.sidebar.accent-fg }
+    text: type.caption.md
+    padding: space.inset.sm
+  dot:
+    background: color.marker
+    radius: radius.full
+  footer:
+    border: color.sidebar.border
+    border-width: border.width.thin
+    text: type.label.md
+
+accessibility:
+  role: navigation
+  name: { required: true, note: "Has the English name \"Main menu\" from the start. Translate it with the rest of the product." }
+  keys: { Enter: activate, Escape: close }
+  focus: { visible: true, order: natural, note: "The sheet keeps focus inside, and gives it back to the trigger when it closes." }
+  target: { min: size.target.min, touch: size.target.touch }
+  contrast:
+    - { part: link, on: root, min: 4.5 }
+    - { part: link, on: link, min: 4.5, states: [hover, selected] }
+    - { part: group-label, on: root, min: 4.5 }
+    - { part: badge, on: root, min: 4.5 }
+    - { part: badge, on: link, min: 4.5, states: [hover, selected] }
+    - { part: marker, on: color.sidebar.accent, min: 3 }
+    - { part: dot, on: root, min: 3 }
+    - { part: dot, on: color.sidebar.accent, min: 3 }
+    - { part: focus-ring, on: root, min: 3 }
+  current: The link to the page you are on is marked as the current one, and has a line as well as a tint.
+  collapsed: The trigger says whether the menu is open. Every link keeps its name when only the icon is seen.
+
+guidance:
+  do:
+    - Use one or two words for each link, and an icon that differs from the others.
+    - Remember whether people folded it.
+    - Put the links people use most at the top.
+  avoid:
+    - More than two groups with labels, or more than ten links.
+    - Actions such as "Add event". Put them on the page.
+    - Badges on every link.

@@ -1,0 +1,7 @@
+[
+  {"name": "phone", "width": 400},
+  {"name": "xs", "width": 500},
+  {"name": "tablet", "width": 800},
+  {"name": "desktop", "width": 1280},
+  {"name": "wide", "width": 2000}
+]

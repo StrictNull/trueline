@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+:root { --radius: 0.5rem; --primary: #1d4ed8; }
+@theme inline { --color-primary: var(--primary); }
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+.marketing { --radius: 1.25rem; }

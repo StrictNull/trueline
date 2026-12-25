@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+:root { --background: #ffffff; --foreground: #18181b; --primary: #1d4ed8; }
+@theme inline { --color-primary: var(--primary); }
+
+.badge-ok { color: var(--success, #16a34a); border: 1px solid var(--success-border, #bbf7d0); }
+.badge-late { background: var(--warning, #f59e0b); }
+.link { color: var(--link, var(--primary)); }

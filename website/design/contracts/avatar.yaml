@@ -1,0 +1,52 @@
+contract: 1
+name: avatar
+summary: A small picture of a person or an organisation, or its initials. Several can overlap as a group.
+category: display
+
+parts:
+  root: { required: true }
+  image: { required: false, note: Fades in when it has loaded. }
+  initials: { required: false, note: "The first letter of the first and the last word of the name. Shown without a picture, while it loads and when it fails." }
+  group: { required: false, note: Overlaps the avatars and keeps an edge between them. }
+  count: { required: false, note: "How many are left out of the group, such as +12." }
+
+props:
+  name: { type: text, required: true, description: Who or what this is. Gives the initials too. }
+  size: { values: [sm, md, lg], default: md }
+
+states: [rest]
+
+tokens:
+  root:
+    background: color.surface.sunken
+    width: "size.control.{size}"
+    height: "size.control.{size}"
+    radius: radius.full
+  image:
+    transition: motion.transition.overlay
+  initials:
+    color: color.text.default
+    text: "type.label.{size}"
+  group:
+    border: color.surface.page
+    border-width: border.width.thick
+  count:
+    background: color.surface.sunken
+    color: color.text.muted
+    text: "type.label.{size}"
+
+accessibility:
+  role: image
+  name: { required: true, from: name, note: "Hide the avatar from screen readers when the name is written next to it. A group needs a name of its own." }
+  contrast:
+    - { part: initials, on: root, min: 4.5 }
+    - { part: count, on: count, min: 4.5 }
+
+guidance:
+  do:
+    - Write the name next to the avatar when there is room.
+    - Show at most five avatars in a group, and count the rest.
+    - Use one size in a group.
+  avoid:
+    - An avatar as the only way to tell who someone is.
+    - Using it for icons or decoration.

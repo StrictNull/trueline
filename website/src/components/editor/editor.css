@@ -1,0 +1,210 @@
+/* On a wide screen everything is visible at once and the page does not scroll. */
+.editor {
+  display: grid;
+  height: 100dvh;
+  grid-template:
+    "bar bar bar" auto
+    "controls stage results" minmax(0, 1fr)
+    "actions stage results" auto / 21rem minmax(0, 1fr) 19rem;
+}
+.editor-bar {
+  grid-area: bar;
+}
+.editor-side {
+  display: contents;
+}
+.editor-controls {
+  grid-area: controls;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.editor-actions {
+  grid-area: actions;
+}
+.editor-results {
+  grid-area: results;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.editor-stage {
+  grid-area: stage;
+}
+/* Text for screen readers is placed absolutely, and would make the page longer from inside a part that scrolls. */
+.editor-side,
+.editor-controls,
+.editor-results {
+  position: relative;
+}
+
+@media (width < 90rem) {
+  .editor {
+    grid-template-columns: 19.5rem minmax(0, 1fr) 17rem;
+  }
+}
+/* The results move below the controls. */
+@media (width < 76rem) {
+  .editor {
+    grid-template:
+      "bar bar" auto
+      "side stage" minmax(0, 1fr) / 19.5rem minmax(0, 1fr);
+  }
+  .editor-side {
+    display: block;
+    grid-area: side;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .editor-controls,
+  .editor-results {
+    overflow: visible;
+  }
+  .editor-results {
+    border-inline-start: 0;
+  }
+  .editor-actions {
+    position: sticky;
+    bottom: 0;
+  }
+  /* What gets focus stops above that bar. With little height the page scrolls, and not the side. */
+  .editor-side,
+  html:has(.editor-actions) {
+    scroll-padding-bottom: 5rem;
+  }
+}
+/* The screen stays on top and the controls scroll below it. */
+@media (width < 52rem) {
+  .editor {
+    grid-template:
+      "bar" auto
+      "stage" minmax(17rem, 46%)
+      "side" minmax(0, 1fr) / minmax(0, 1fr);
+  }
+}
+/* Too low for parts that scroll on their own, such as a phone on its side or a large zoom. */
+@media (height < 34rem) {
+  .editor {
+    height: auto;
+    grid-template-rows: auto minmax(20rem, 1fr);
+  }
+  .editor-side {
+    overflow: visible;
+  }
+  .editor-stage {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100dvh;
+  }
+}
+@media (width < 52rem) and (height < 34rem) {
+  .editor {
+    grid-template-rows: auto 20rem auto;
+  }
+  .editor-stage {
+    position: static;
+    height: 100%;
+  }
+}
+
+.editor-screen {
+  transform-origin: 0 0;
+}
+/* Not on the frame's own page, where it would break everything that is fixed. */
+.editor-screen > iframe {
+  filter: var(--vision);
+  outline: calc(1px / var(--scale)) solid var(--border-strong);
+}
+.editor-screen > p {
+  transform: scale(calc(1 / var(--scale)));
+  transform-origin: 0 100%;
+}
+.editor-screen > p.end-0 {
+  transform-origin: 100% 100%;
+}
+
+/* The colour picker. */
+.editor-area {
+  height: 10rem;
+}
+.editor-handle {
+  position: absolute;
+  width: 1.25rem;
+  height: 1.25rem;
+  translate: -50% -50%;
+  border: 2px solid white;
+  border-radius: 9999px;
+  box-shadow: 0 0 0 1px black;
+}
+.editor-hue [data-slot="slider-track"] {
+  background: var(--hues);
+}
+.editor-hue [data-slot="slider-range"] {
+  visibility: hidden;
+}
+
+/* A piece of a page at half its size. */
+.editor-picture {
+  height: 6.5rem;
+}
+.editor-picture > span {
+  zoom: 0.5;
+}
+
+.editor-scale {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  overflow: hidden;
+  height: 5rem;
+  border-bottom: 1px solid var(--border);
+  line-height: 1;
+}
+
+.editor-shadow-soft {
+  box-shadow: 0 3px 6px rgb(0 0 0 / 0.35);
+}
+.editor-shadow-crisp {
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.55);
+}
+.editor-shadow-hard {
+  box-shadow: 3px 3px 0 currentColor;
+}
+
+.editor-picture-letters {
+  font-size: 3.75rem;
+  line-height: 0.9;
+}
+
+/* The ways to take a design, on one blue sheet beside the files. */
+.editor-take {
+  height: 100%;
+  max-height: 52rem;
+}
+@media (width >= 56rem) {
+  .editor-take {
+    display: grid;
+    grid-template-columns: 26rem minmax(0, 1fr);
+    overflow: hidden;
+  }
+  .editor-take > div {
+    overflow-y: auto;
+  }
+}
+@media (width < 56rem) {
+  .editor-take > [data-slot="dialog-close"] {
+    color: var(--primary-foreground);
+  }
+  .editor-take > [data-slot="dialog-close"]:hover {
+    background: var(--primary-hover);
+  }
+}
+
+.editor-swing {
+  height: 2.5rem;
+  transition-property: translate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .editor-swing {
+    transition: none;
+  }
+}

@@ -1,0 +1,222 @@
+---
+title: Work with agents
+description: What your agent reads, how to ask it for a screen, and how to make it run the check by itself.
+---
+
+`trueline init` gives agents everything they need as files in your project: which components and classes exist, when to use them, and a command that says what is wrong. Most agents read those files without any setup, so you can ask for a screen right away:
+
+```text
+Build the page where an organiser edits an event: name, date, place and number of tickets.
+Use the components in design/contracts. Run "npx trueline check --changed --json"
+and fix what blocks before you say it is done.
+```
+
+The last two sentences repeat what `AGENTS.md` already says. They help when an agent skips its instructions.
+
+Add Trueline to the project, so the agent, your colleagues and the build use the same version:
+
+```bash
+npm install --save-dev trueline
+```
+
+## What the agent reads
+
+| File | What is in it | When it is read |
+|---|---|---|
+| `AGENTS.md` | The steps to follow, and every class that comes from a token | At the start, by agents that support the file |
+| `CLAUDE.md` | A line that includes `AGENTS.md`. `init` adds it, and only when you already have this file, or when a folder above the app in the same repository has one. You can take it out again | At the start, by Claude Code |
+| `.claude/skills/trueline/SKILL.md` | Rules for components, how to read a finding, how to change the design | By Claude Code, when it works on the interface |
+| `DESIGN.md` | The values, and what each token is for | When the agent needs the meaning of a token |
+| `design/contracts/*.yaml` | What a component is for, its options, states and accessibility, and what to avoid | Before it uses or changes a component |
+| `design/examples/*.tsx` | Real use of each component | Before it writes the code |
+
+A contract describes one component without naming a framework. [Contracts](/docs/contracts) has a tour through one.
+
+If you have no `CLAUDE.md` and your version of Claude Code does not read `AGENTS.md`, make a `CLAUDE.md` with one line: `@AGENTS.md`.
+
+`npx trueline sync` keeps `AGENTS.md`, `DESIGN.md` and the skill in step with your tokens. Write your own instructions outside the marked section in `AGENTS.md`. They are left alone.
+
+## Ask for a screen
+
+A good request says these things:
+
+- Who uses the screen and what they want to get done.
+- The content, with real words. Agents fill gaps with filler text.
+- What happens when it is empty, loading or wrong.
+- Nothing about colours or sizes. The tokens decide that.
+
+Each [component page](/components/button) ends with a line to paste before your request, so the agent reads the right contract first.
+
+The check cannot judge whether the screen is good. Look at the result yourself, and use the keyboard to go through it.
+
+## Ask for a new component
+
+`trueline new` starts a component that does not exist yet. The agent can run it, or you can:
+
+```bash
+npx trueline new confirm-delete-dialog
+```
+
+It writes a draft contract to `design/contracts/confirm-delete-dialog.yaml` and prints a brief, which is the task for the agent. This is the start of it:
+
+```text
+# Build confirm-delete-dialog
+
+A draft of the contract is in `design/contracts/confirm-delete-dialog.yaml`.
+
+1. Look at the components below. When one of them does the job, use it, delete `design/contracts/confirm-delete-dialog.yaml` and stop.
+2. Complete the contract. Say what it is for, which parts and options it has, and which token each part uses.
+3. Write `src/components/ui/confirm-delete-dialog.tsx` from the contract. Import `cn` from `../../lib/trueline`.
+4. Write a small example in `design/examples/confirm-delete-dialog.tsx` with real words in it.
+5. Run `npx trueline check` and fix everything it finds. It reads the contract too.
+
+## Closest components
+
+- **dialog** (`npx trueline add dialog`): A window on top of the page for one short task. …
+- **alert-dialog** (`npx trueline add alert-dialog`): Asks before an action that cannot be undone. …
+```
+
+The rest lists the words a contract can use, the rules for components and every token. Here the first step already gives the answer: use `alert-dialog`.
+
+Read the contract before the agent writes the component. It is short, and a mistake is cheap to fix there.
+
+## What a finding looks like
+
+`npx trueline check --changed --json` gives the agent only the files that differ from the last commit. The findings are in `apps[].findings`. Two real ones:
+
+```json
+[
+  {
+    "rule": "control-name",
+    "level": "block",
+    "status": "new",
+    "file": "src/order.tsx",
+    "line": 8,
+    "column": 7,
+    "found": "<button>",
+    "message": "Only contains an icon, so screen readers cannot say what it does. Add `aria-label`.",
+    "wcag": "4.1.2 A",
+    "fix": { "by": "agent" }
+  },
+  {
+    "rule": "contrast-text",
+    "level": "block",
+    "status": "existing",
+    "file": "design/tokens/semantic.json",
+    "line": 108,
+    "column": 9,
+    "found": "color.action.primary.fg-hover on color.action.primary.bg-hover (light)",
+    "message": "Contrast is 2.43:1 and needs 4.5:1.",
+    "wcag": "1.4.3 AA",
+    "fix": {
+      "by": "person",
+      "options": [
+        {
+          "change": "background",
+          "description": "Darken the background",
+          "value": "oklch(0.572 0.173 50.4)",
+          "hex": "#c44f00",
+          "ratio": 4.5
+        }
+      ]
+    }
+  }
+]
+```
+
+| Field | Meaning |
+|---|---|
+| `level` | `block` makes the check fail. `warn` does not |
+| `status` | `new` makes the check fail. `existing` was there before Trueline, and does not. A warning has no status |
+| `fix.by` | Who can fix it: `trueline`, `agent` or `person` |
+| `fix.replace` | What to write instead. With `trueline` the result is the same, with `agent` it is a suggestion |
+| `fix.options` | Choices that change how the product looks. The agent shows them to you and does not pick one |
+
+## Run the check after every edit
+
+In Claude Code, a hook is a command that runs by itself at a fixed moment. This one runs the check after every edit and shows Claude the findings. Put it in `.claude/settings.json`:
+
+```json
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && npx trueline check --changed --json >&2 || exit 2",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Claude Code shows a hook's error output to Claude when the hook ends with exit code 2. The check itself ends with 1 when something blocks, so the command sends the output to the error stream with `>&2` and turns the code into 2. When nothing blocks, Claude sees nothing.
+
+When the app is in a subfolder, put that folder in the command: `cd "$CLAUDE_PROJECT_DIR/apps/web"`. The project has to be a git repository, because `--changed` compares with the last commit.
+
+The hook cannot undo the edit. It tells Claude what to fix next. The [hooks reference](https://code.claude.com/docs/en/hooks) has the other moments you can use. For other agents, use a [check before each commit](/docs/existing-app#before-a-commit).
+
+## The MCP server
+
+The Model Context Protocol (MCP) lets an agent call tools directly instead of running commands. `trueline mcp` is a server for it. It runs on your machine, reads the files in your project and talks over standard input and output.
+
+| Tool | What the agent gets |
+|---|---|
+| `guide` | The order of work, every class and the rules for components |
+| `list_components` | Every component, what it is for, and whether the project has it |
+| `get_component` | The import line, contract and example of one component |
+| `find_token` | The right class for a meaning, such as "gray background for a quiet area", or for a raw value |
+| `check_code` | Findings for code, also before it is saved |
+| `check_contrast` | The contrast between two colours in every mode |
+
+An agent that can run commands works without it. The files and `trueline check` are enough. The server is useful for looking up a token by its meaning, for checking code before it is saved, and in tools without a terminal.
+
+### Claude Code
+
+```bash
+claude mcp add --transport stdio --scope project trueline -- npx -y trueline mcp
+```
+
+This writes `.mcp.json` in the project, which you can commit:
+
+```json
+{
+  "mcpServers": {
+    "trueline": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "trueline", "mcp"],
+      "env": {}
+    }
+  }
+}
+```
+
+Claude Code asks each person to approve a server from this file before it is used.
+
+The server looks for the app in the folder where it starts. When the app is in a subfolder, add the path at the end: `npx -y trueline mcp apps/web`.
+
+### Cursor
+
+Put the same content in `.cursor/mcp.json`.
+
+### VS Code
+
+VS Code reads `.mcp.json` in the root of the workspace too, so the file above is enough in a recent version. Older versions read `.vscode/mcp.json`, where the first key is `servers`:
+
+```json
+{
+  "servers": {
+    "trueline": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "trueline", "mcp"]
+    }
+  }
+}
+```

@@ -1,0 +1,25 @@
+@import "tailwindcss";
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --hue: 260;
+  --background: #ffffff;
+  --foreground: #18181b;
+  --primary: oklch(0.55 0.2 var(--hue));
+  --accent: oklch(0.95 0.03 var(--hue));
+}
+.dark {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --primary: oklch(0.75 0.15 var(--hue));
+  --accent: oklch(0.3 0.05 var(--hue));
+}
+.theme-green { --hue: 150; }
+.theme-rose { --hue: 15; }
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+}

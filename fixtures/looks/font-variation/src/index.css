@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Lora", serif;
+  --font-display--font-variation-settings: "opsz" 144;
+  --color-ink: #18181b;
+}

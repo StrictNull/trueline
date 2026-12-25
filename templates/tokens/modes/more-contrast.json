@@ -1,0 +1,43 @@
+{
+  "color": {
+    "$type": "color",
+    "text": {
+      "muted": {
+        "$value": "{color.text.default}",
+        "$description": "Supporting text."
+      },
+      "link": {
+        "$value": "{color.text.default}",
+        "$description": "Links in running text. Underline them as well."
+      }
+    },
+    "border": {
+      "default": {
+        "$value": "{color.border.strong}",
+        "$description": "Decorative lines. Never the only sign of where a control is."
+      },
+      "strong": {
+        "$value": "{color.text.default}",
+        "$description": "Lines that must be noticed."
+      },
+      "control": {
+        "$value": "{color.text.default}",
+        "$description": "Edges of inputs, checkboxes and outline buttons."
+      }
+    },
+    "status": {
+      "success": {
+        "border": { "$value": "{color.status.success.fg}" }
+      },
+      "warning": {
+        "border": { "$value": "{color.status.warning.fg}" }
+      },
+      "danger": {
+        "border": { "$value": "{color.status.danger.fg}" }
+      },
+      "info": {
+        "border": { "$value": "{color.status.info.fg}" }
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+contract: 1
+name: textarea
+summary: Several lines of text. Grows with what people write. Use an input for one line.
+category: forms
+
+parts:
+  root: { required: true }
+  placeholder: { required: false, note: An example of what to write. Never the only label. }
+
+props:
+  rows: { type: number, default: 3, description: Lines it starts with. One row is as tall as an input. }
+  disabled: { type: boolean, default: false }
+  read-only: { type: boolean, default: false, description: "The text can be read and copied, but not changed." }
+
+states: [rest, focus, disabled, invalid, read-only]
+
+tokens:
+  root:
+    background: { rest: color.surface.field, read-only: color.surface.sunken }
+    color: color.text.default
+    border: { rest: color.border.control, invalid: color.status.danger.solid, read-only: color.border.default }
+    border-width: border.width.thin
+    min-height: size.control.md
+    padding: space.inset.md
+    radius: radius.control
+    text: type.body.sm
+    opacity: { disabled: opacity.disabled }
+    transition: motion.transition.control
+    focus-ring: color.focus.ring
+  placeholder:
+    color: color.text.muted
+
+accessibility:
+  role: textbox
+  name:
+    required: true
+    from: label
+    note: The label comes from the field around it.
+  focus: { visible: true, order: natural }
+  target: { min: size.target.min, touch: size.target.touch }
+  contrast:
+    - { part: root, on: root, min: 4.5, states: [rest, read-only] }
+    - { part: placeholder, on: root, min: 4.5, states: [rest, read-only] }
+    - { part: root.border, on: color.surface.page, min: 3, states: [rest, invalid] }
+    - { part: focus-ring, on: color.surface.page, min: 3 }
+
+guidance:
+  do:
+    - Start with about as many lines as you expect people to write.
+    - Say in the description how long the text can be, if there is a limit.
+  avoid:
+    - Using it for one short answer. Use an input.
+    - Stopping people in the middle of a word at the limit. Let them finish, then show an error.

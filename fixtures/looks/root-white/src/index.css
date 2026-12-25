@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+:root {
+  --white: #fafaf9;
+  --black: #1c1917;
+  --gray-500: #78716c;
+  --brand: #0f766e;
+}
+
+.hero { background: var(--brand); color: var(--white); }
