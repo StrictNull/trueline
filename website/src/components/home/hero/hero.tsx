@@ -10,7 +10,7 @@ import { usePlumbLine } from "./plumb-line";
 import { DriftedOrders, Orders } from "./orders";
 
 const INTRO =
-  "Trueline is a design system for people who build with AI agents. Your tokens, components and their written contracts live in your repo, and a fast checker catches whatever drifts.";
+  "Trueline puts a design system in your app's code: colours, text styles and components, with rules for how to use them. Agents build from it, you adjust it, and a check finds what does not follow.";
 
 /** Both versions lie in the same cell, so the text decides how high the hero is and nothing is cut off. */
 const layer = "col-start-1 row-start-1 grid min-w-0 overflow-clip";
@@ -77,6 +77,10 @@ export function Hero() {
       </div>
 
       <div aria-hidden className="hero-string pointer-events-none absolute inset-0 bg-foreground" />
+      <div aria-hidden className="hero-sides pointer-events-none absolute top-3 flex text-label-md whitespace-nowrap">
+        <span className="text-primary-foreground">With Trueline</span>
+        <span className="text-foreground">Without</span>
+      </div>
       <Bob
         ref={bob}
         aria-valuenow={55}

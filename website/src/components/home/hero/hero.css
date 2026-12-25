@@ -46,6 +46,18 @@
 .hero-string {
   clip-path: var(--string);
 }
+/* The names of the two sides. The line runs through the gap between them. */
+.hero-sides {
+  left: calc(var(--line) * 100%);
+}
+.hero-sides > :first-child {
+  position: absolute;
+  right: calc(100% + 0.75rem);
+}
+.hero-sides > :last-child {
+  position: absolute;
+  left: 0.75rem;
+}
 .hero-bob {
   left: calc(var(--line) * 100%);
   transform: translateX(-50%) rotate(var(--lean, 0deg));

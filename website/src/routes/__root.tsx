@@ -5,9 +5,9 @@ import { THEME_SCRIPT } from "@/components/site/theme";
 import archivo from "@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url";
 import css from "../styles/app.css?url";
 
-const TITLE = "Trueline: a design system your agents can't drift from";
+const TITLE = "Trueline: make AI agents follow your design";
 const DESCRIPTION =
-  "Tokens, components and written contracts that live in your repo, and a fast checker that catches what drifts. Built for people who build with AI agents.";
+  "A design system in your app's code: colours, text styles and components, with written rules and a check that finds what does not follow them.";
 
 export const Route = createRootRoute({
   head: () => ({

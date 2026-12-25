@@ -66,7 +66,7 @@ export function DriftedOrders() {
           </div>
           <div className="drifted-actions">
             <span className="drifted-export">export</span>
-            <Note says="not a token">
+            <Note says="not in the design">
               <span className="drifted-add">Add Guest +</span>
             </Note>
           </div>
@@ -86,7 +86,7 @@ export function DriftedOrders() {
             <span>{MONEY[i]}</span>
             <span>
               {i === 3 ? (
-                <Note says="2.8:1, needs 4.5">
+                <Note says="hard to read">
                   <span className="drifted-status">{status}</span>
                 </Note>
               ) : (

@@ -1,6 +1,6 @@
 # Trueline
 
-Trueline is a design system that AI agents build with and people adjust. It puts four things in an app with React and Tailwind, as files the app owns:
+Trueline makes AI agents follow your design. It puts a design system in your app that agents build with and people adjust. That is four things in an app with React and Tailwind, as files the app owns:
 
 - **Tokens:** the named colours, sizes and fonts of the design.
 - **Contracts:** a short file for each component that says what it must do.

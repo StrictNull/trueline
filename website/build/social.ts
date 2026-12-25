@@ -13,11 +13,11 @@ const color = (name: string) => css.match(new RegExp(`:root \\{[^}]*?--${name}: 
 const [top, bottom] = [732, 772];
 
 /** One headline. On the right side of the line some letters have slipped: height, turn, weight and width of the typeface. */
-const headline = (letters: string) => `<h1>Hold every<br>screen to <span class="slipped">${letters}</span><br>same line.</h1>`;
+const headline = (letters: string) => `<h1>Make AI<br>agents fol<span class="slipped">${letters}</span><br>your design.</h1>`;
 const slipped = ([
-  ["t", 5, -4, 850, 80],
-  ["h", -6, 5, 520, 100],
-  ["e", 9, -7, 400, 125],
+  ["l", 5, -4, 850, 80],
+  ["o", -6, 5, 520, 100],
+  ["w", 9, -7, 400, 125],
 ] as const).map(([letter, lift, turn, weight, width]) =>
   `<i style="transform:translateY(${lift}px) rotate(${turn}deg);font-variation-settings:'wght' ${weight},'wdth' ${width}">${letter}</i>`,
 );
@@ -35,7 +35,7 @@ p svg { width: 44px }
 .line { position: absolute; inset: 0 }
 </style>
 <div class="side">${headline(slipped.join(""))}</div>
-<div class="side true">${headline("the")}<p><svg viewBox="4 4 24 24" fill="currentColor"><path d="${mark}"/></svg>Trueline</p></div>
+<div class="side true">${headline("low")}<p><svg viewBox="4 4 24 24" fill="currentColor"><path d="${mark}"/></svg>Trueline</p></div>
 <svg class="line" viewBox="0 0 1200 630">
   <path d="M${top} 0L${bottom} 630" stroke="currentColor" stroke-width="3"/>
   <path transform="translate(${bottom - 6} 486) rotate(-2.7) scale(5) translate(-16 -4)" d="${mark}" fill="currentColor" stroke="#fff" stroke-width=".6"/>

@@ -19,7 +19,7 @@ export function SocialTags() {
       <meta property="og:image" content={`${SITE}/social.png`} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
-      <meta property="og:image:alt" content="Hold every screen to the same line. Trueline" />
+      <meta property="og:image:alt" content="Make AI agents follow your design. Trueline" />
       <meta name="twitter:card" content="summary_large_image" />
     </>
   );

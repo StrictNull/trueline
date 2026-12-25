@@ -1,8 +1,8 @@
 # Trueline
 
-A design system that AI agents build with and people adjust.
+Make AI agents follow your design.
 
-Trueline installs into your project as files you own: design tokens, contracts that say how each component must work, the components themselves, and instructions for agents. A checker then compares your code with them. It finds colours and sizes that bypass the design, text that is hard to read and controls without a name.
+Trueline puts a design system in your app as files you own: design tokens, contracts that say how each component must work, the components themselves, and instructions for agents. A checker then compares your code with them. It finds colours and sizes that bypass the design, text that is hard to read and controls without a name.
 
 The components and the checks are for React and Tailwind 4. An app on Tailwind 3 gets the same, except for the components.
 

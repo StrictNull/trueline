@@ -1,7 +1,7 @@
 import { Fragment, type RefObject, useEffect, useRef } from "react";
 import { slip } from "./drift";
 
-export const LINES = ["Hold every", "screen to the", "same line."];
+export const LINES = ["Make AI", "agents follow", "your design."];
 
 /** Tells every letter how far along the screen it is, so it can straighten up as the line comes near. */
 function usePlaces(ref: RefObject<HTMLElement | null>) {
