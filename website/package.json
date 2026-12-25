@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev --port 5200",
-    "build": "vite build",
+    "build": "build/engine.sh && vite build",
     "preview": "vite preview --port 5201",
     "types": "tsc --noEmit",
     "engine": "../crates/wasm/build.sh src/lib/engine",

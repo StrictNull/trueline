@@ -68,6 +68,8 @@ bun run dev
 
 Open http://localhost:5200.
 
+`bun run build` builds the engine first when it is missing. Cloudflare serves the result, as `website/wrangler.jsonc` says: the root directory is `website`, the build command is `bun run build` and the deploy command is `npx wrangler deploy`.
+
 ## Run the tests
 
 Start each of these in the root of the repository:

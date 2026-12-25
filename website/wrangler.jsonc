@@ -1,0 +1,10 @@
+// How Cloudflare serves the site: only files, and no code on the server.
+{
+  "name": "trueline",
+  "compatibility_date": "2026-12-25",
+  "assets": {
+    "directory": "./dist/client",
+    // The site links to /docs and not to /docs/, so that address answers without a detour.
+    "html_handling": "drop-trailing-slash"
+  }
+}

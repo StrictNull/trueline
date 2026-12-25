@@ -19,6 +19,8 @@ import { yaml } from "./build/yaml.ts";
 const path = (to: string) => fileURLToPath(new URL(to, import.meta.url));
 
 export default defineConfig({
+  // The pages are written by asking this server. On Linux "localhost" can be another address than the one it listens on.
+  preview: { host: "127.0.0.1" },
   // An alias and not `tsconfigPaths`, which leaves MDX files out.
   resolve: { alias: { "@/design": path("./design"), "@": path("./src") } },
   plugins: [
