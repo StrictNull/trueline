@@ -4,7 +4,11 @@ A design system that AI agents build with and people adjust.
 
 Trueline installs into your project as files you own: design tokens, contracts that say how each component must work, the components themselves, and instructions for agents. A checker then compares your code with them. It finds colours and sizes that bypass the design, text that is hard to read and controls without a name.
 
-It works today with React and Tailwind 4. An app on Tailwind 3 gets the same, except for the components.
+The components and the checks are for React and Tailwind 4. An app on Tailwind 3 gets the same, except for the components.
+
+The colours, sizes and fonts also become code for other platforms, such as SwiftUI, Compose, Flutter and React Native. `npx trueline export --list` shows them all.
+
+[Documentation](https://trueline.strictnull.dev/docs)
 
 ## Start
 

@@ -2,6 +2,7 @@
   "name": "trueline",
   "description": "A design system that AI agents build with and people adjust. Design tokens, component contracts, components and a checker.",
   "keywords": ["design-system", "design-tokens", "accessibility", "wcag", "tailwindcss", "react", "ai-agents", "linter"],
+  "homepage": "https://trueline.strictnull.dev",
   "repository": { "type": "git", "url": "git+https://github.com/StrictNull/trueline.git" },
   "type": "module",
   "bin": { "trueline": "bin/trueline.js" },
