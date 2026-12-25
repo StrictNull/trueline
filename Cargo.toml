@@ -18,7 +18,7 @@ trueline-project = { path = "crates/project" }
 trueline-check = { path = "crates/check" }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
-# Pre-1.0, so pinned exactly. Only source.rs and config.rs in crates/check/src may use them.
+# Pre-1.0, so pinned exactly. In crates/check/src only `source`, `config` and `imports` may use them.
 oxc_allocator = "=0.164.0"
 oxc_ast = "=0.164.0"
 oxc_ast_visit = "=0.164.0"

@@ -93,6 +93,18 @@ cargo test                    # the program and its rules
 | `npm/` | How the npm packages are built and published |
 | `fixtures/` | Small apps for the tests |
 
+The commands are in `crates/cli/src`:
+
+| Folder | Contents |
+|---|---|
+| `commands/` | One file or folder for each command, called after it |
+| `app/` | What the app has: its stylesheets, fonts, Tailwind config and names that are in use |
+| `look/` | How the app looks: what its classes paint, and what every colour and size is for |
+| `adopt/` | Turns that look into tokens |
+| `design/` | The token files and settings of a project, and designs that projects share |
+
+Tests of a file are at its end, or beside it in `tests.rs` when there are many. Tests that run the whole program are in `crates/cli/tests`, sorted by command and then by subject. A file of more than 800 lines, or a function of more than 200, is usually ready to be split.
+
 There is more to read about [the browser checks](render/README.md), [the npm packages](npm/README.md), [contracts](contracts/README.md) and [the components](adapters/react-tailwind/README.md).
 
 ## Licence

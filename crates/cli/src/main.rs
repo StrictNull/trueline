@@ -1,42 +1,18 @@
-mod add;
 mod adopt;
 mod app;
-mod check;
-mod diff;
-mod entries;
-mod export;
-mod extend;
-mod fetch;
-mod fonts;
-mod init;
-mod mcp;
-mod merge;
-mod new;
-mod paint;
-mod parts;
-mod project;
-mod purpose;
-mod render;
-mod restyle;
-mod screen;
-mod share;
-mod shared;
-mod styles;
-mod sync;
-mod tailwind3;
-mod taken;
-mod uses;
-mod values;
-
+mod commands;
+mod design;
+mod look;
 
 use clap::{Parser, Subcommand};
-use serde_json::{Value, json};
+use commands::{add, check, diff, export, extend, import, init, mcp, new, restyle, share, sync, tokens};
+use design::project;
+use serde_json::Value;
 use std::fs;
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
-use trueline_tokens::dtcg::{self, Pair, Problem};
-use trueline_tokens::resolver::{Input, Resolver};
+use trueline_tokens::dtcg;
 
 /// The one in musl lets threads wait for each other, which makes `check` many times slower.
 #[cfg(target_env = "musl")]
@@ -136,8 +112,8 @@ fn run(command: Command) -> ExitCode {
         Command::Export(args) => export::export(&args),
         Command::Contracts(args) => export::contracts(&args),
         Command::Mcp(args) => mcp::run(&args),
-        Command::Import { app, out } => import(&app, out.as_deref()),
-        Command::Tokens { resolver, json } => tokens(&resolver, json),
+        Command::Import { app, out } => import::run(&app, out.as_deref()),
+        Command::Tokens { resolver, json } => tokens::run(&resolver, json),
     };
     match result {
         Ok(true) => ExitCode::SUCCESS,
@@ -195,80 +171,4 @@ fn print(text: &str) -> Result<(), String> {
         Err(e) if e.kind() != std::io::ErrorKind::BrokenPipe => Err(e.to_string()),
         _ => Ok(()),
     }
-}
-
-fn import(app: &Path, out: Option<&Path>) -> Result<bool, String> {
-    let import = trueline_check::project::import(app)?;
-    if import.names.is_empty() {
-        return Err(format!("no theme variables found in {}", app.display()));
-    }
-    match out {
-        Some(dir) => {
-            if let Some(name) = import.files.keys().find(|n| dir.join(n).exists()) {
-                return Err(format!("{} already exists; nothing was written", dir.join(name).display()));
-            }
-            let files: project::New = import.files.iter().map(|(name, value)| (name.clone(), dtcg::format(value))).collect();
-            project::write_all(dir, &files)?;
-            println!("{} written to {}", count(files.len(), "file"), dir.display());
-        }
-        None => print(&serde_json::to_string_pretty(&json!(import.files)).map_err(|e| e.to_string())?)?,
-    }
-    for p in &import.skipped {
-        eprintln!("skipped {}: {}", p.path, p.message);
-    }
-    Ok(true)
-}
-
-/// What a resolver file says. For the one of a project that is the whole design, with the shared ones it builds on.
-fn resolver_file(file: &Path, folder: &Path) -> Result<Value, String> {
-    let settings = folder.join("trueline.json");
-    if !file.ends_with(project::RESOLVER) || !settings.is_file() {
-        return project::read(file);
-    }
-    trueline_project::document(&project::Settings::read(project::read(&settings)?)?, |name| project::read_if_there(&folder.join(name)))
-}
-
-fn tokens(file: &Path, json: bool) -> Result<bool, String> {
-    let folder = file.parent().unwrap_or(Path::new("."));
-    let doc = resolver_file(file, folder)?;
-    let resolver = match Resolver::new(&doc, |f| project::read(&folder.join(f))) {
-        Ok(r) => r,
-        Err(problems) => {
-            for p in problems {
-                println!("{}: {}", p.path, p.message);
-            }
-            return Ok(false);
-        }
-    };
-    let (mut clean, mut modes) = (true, Vec::new());
-    for input in resolver.inputs() {
-        let tokens = resolver.resolve(&input).map_err(|p| format!("{}: {}", p.path, p.message))?;
-        let (pairs, mut problems) = tokens.contrast("color.surface.page");
-        problems.extend(tokens.problems.iter().cloned());
-        clean &= problems.is_empty() && pairs.iter().all(|p| p.passes());
-        if json {
-            modes.push(json!({ "mode": input, "tokens": tokens.tokens.len(), "pairs": pairs, "problems": problems }));
-        } else {
-            print_mode(&input, tokens.tokens.len(), &pairs, &problems)?;
-        }
-    }
-    if json {
-        print(&serde_json::to_string_pretty(&modes).map_err(|e| e.to_string())?)?;
-    }
-    Ok(clean)
-}
-
-fn print_mode(input: &Input, tokens: usize, pairs: &[Pair], problems: &[Problem]) -> Result<(), String> {
-    let name = input.values().cloned().collect::<Vec<_>>().join(", ");
-    let name = if name.is_empty() { "default".to_string() } else { name };
-    let failing: Vec<_> = pairs.iter().filter(|p| !p.passes()).collect();
-    println!("{name}: {}, {} measured, {} failing", count(tokens, "token"), count(pairs.len(), "pair"), failing.len());
-    for p in problems {
-        println!("  {}: {}", p.path, p.message);
-    }
-    for p in &failing {
-        println!("  {} on {} is {:.2}:1, needs {}:1", p.foreground, p.background, p.ratio, p.min);
-        check::print_options(&mut std::io::stdout(), &p.options).map_err(|e| e.to_string())?;
-    }
-    Ok(())
 }
