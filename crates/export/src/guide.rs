@@ -622,7 +622,7 @@ mod tests {
         let says = |forms: &[(&str, &str)]| {
             let color = json!({ "colorSpace": "hsl", "components": [24, 95, 53] });
             let set: serde_json::Map<String, Value> = forms.iter().map(|(name, form)| {
-                let extension = if form.is_empty() { json!({}) } else { json!({ "dev.trueline": { "form": form } }) };
+                let extension = if form.is_empty() { json!({}) } else { json!({ "dev.strictnull.trueline": { "form": form } }) };
                 ((*name).to_string(), json!({ "$type": "color", "$value": color, "$extensions": extension }))
             }).collect();
             let doc = json!({ "version": "2025-10-01", "sets": { "s": { "sources": [{ "custom": set }] } }, "resolutionOrder": [{ "$ref": "#/sets/s" }] });

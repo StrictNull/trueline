@@ -227,7 +227,7 @@ fn the_browser_shows_what_people_see() {
     let party = json!({ "$ref": "tokens/modes/party.json" });
     theme["contexts"]["theme-party-dark"] = json!([theme["contexts"]["dark"][0], party]);
     theme["contexts"]["theme-party"] = json!([party]);
-    theme["$extensions"] = json!({ "dev.trueline": { "selectors": { "theme-party": ".theme-party", "theme-party-dark": ".dark .theme-party" } } });
+    theme["$extensions"] = json!({ "dev.strictnull.trueline": { "selectors": { "theme-party": ".theme-party", "theme-party-dark": ".dark .theme-party" } } });
     app.write("design/tokens.resolver.json", &doc.to_string());
     app.sync();
     let (input, warned) = look();
@@ -248,7 +248,7 @@ fn the_browser_shows_what_people_see() {
     assert_eq!((&input["modes"][0], &input["modes"][1]), (&json!("light"), &json!({ "name": "light-theme", "selector": ".light" })));
     assert_eq!(warned, [format!("other:Too faint. {}", hint("light"))]);
     // One that follows the system is there from the start, so the dark one needs a switch.
-    let system = "\"default\": \"dark\", \"$extensions\": { \"dev.trueline\": { \"selectors\": { \"light\": \"@media (prefers-color-scheme: light)\" } } }";
+    let system = "\"default\": \"dark\", \"$extensions\": { \"dev.strictnull.trueline\": { \"selectors\": { \"light\": \"@media (prefers-color-scheme: light)\" } } }";
     app.edit("design/tokens.resolver.json", "\"default\": \"dark\"", system);
     app.sync();
     let (input, warned) = look();

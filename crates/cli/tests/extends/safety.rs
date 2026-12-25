@@ -45,7 +45,7 @@ fn reasons_not_to_start() {
     says(&["extend", "../brand"], "Give the modes the same order in `resolutionOrder` in design/tokens.resolver.json here and there.");
     turn();
     // Two names in the tokens and one in the stylesheet.
-    work.edit(&format!("brand/{SEMANTIC}"), |d| d["radius"]["box"] = json!({ "$value": rem(3.0), "$extensions": { "dev.trueline": { "css": "--radius-card" } } }));
+    work.edit(&format!("brand/{SEMANTIC}"), |d| d["radius"]["box"] = json!({ "$value": rem(3.0), "$extensions": { "dev.strictnull.trueline": { "css": "--radius-card" } } }));
     says(&["extend", "../brand"], "radius.card of this project and radius.box of the shared design are both `--radius-card`\n");
     work.edit(&format!("brand/{SEMANTIC}"), |d| d["radius"]["box"] = json!({ "$value": "{radius.nowhere}" }));
     says(&["extend", "../brand"], "the shared design ../brand cannot be used, because the tokens have a problem");
@@ -57,8 +57,8 @@ fn reasons_not_to_start() {
     // One name that means something else here. The app has a value for both tokens, and one of them is its own.
     let own = work.read(&format!("shop/{SEMANTIC}"));
     work.edit(&format!("shop/{SEMANTIC}"), |d| {
-        d["color"]["action"]["ghost"]["bg-hover"]["$extensions"] = json!({ "dev.trueline": { "css": "--quiet" } });
-        d["custom"]["accent"] = json!({ "$type": "color", "$value": gray(0.4), "$extensions": { "dev.trueline": { "css": "--accent" } } });
+        d["color"]["action"]["ghost"]["bg-hover"]["$extensions"] = json!({ "dev.strictnull.trueline": { "css": "--quiet" } });
+        d["custom"]["accent"] = json!({ "$type": "color", "$value": gray(0.4), "$extensions": { "dev.strictnull.trueline": { "css": "--accent" } } });
     });
     work.ok("shop", &["sync"]);
     let clash = "Nothing was written\n    custom.accent of this project and color.action.ghost.bg-hover of the shared design are both `--accent`\n\

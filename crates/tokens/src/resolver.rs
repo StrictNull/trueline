@@ -297,7 +297,7 @@ mod tests {
     fn a_mode_keeps_the_pairs_it_does_not_repeat() {
         let color = |hex: &str, own: Value| {
             let parts: Vec<f64> = (0..3).map(|i| f64::from(u8::from_str_radix(&hex[i * 2..i * 2 + 2], 16).unwrap()) / 255.0).collect();
-            json!({ "$type": "color", "$value": { "colorSpace": "srgb", "components": parts }, "$extensions": { "dev.trueline": own } })
+            json!({ "$type": "color", "$value": { "colorSpace": "srgb", "components": parts }, "$extensions": { "dev.strictnull.trueline": own } })
         };
         let d = json!({
             "version": "2025-10-01",
@@ -317,17 +317,17 @@ mod tests {
         let (pairs, _) = dark.contrast("page");
         let found: Vec<_> = pairs.iter().map(|p| (p.background.as_str(), p.min, p.ratio)).collect();
         assert_eq!(found, [("page", 7.0, 21.0), ("card", 4.5, 1.0)], "white on a white card is caught");
-        assert_eq!(dark.tokens["ink"].extensions["dev.trueline"]["css"], "--ink");
+        assert_eq!(dark.tokens["ink"].extensions["dev.strictnull.trueline"]["css"], "--ink");
     }
 
     #[test]
     fn a_later_file_keeps_the_unit_or_takes_it_away() {
-        let caps = |n: f64, own: Value| json!({ "caps": { "$type": "number", "$value": n, "$extensions": { "dev.trueline": own } } });
+        let caps = |n: f64, own: Value| json!({ "caps": { "$type": "number", "$value": n, "$extensions": { "dev.strictnull.trueline": own } } });
         for (own, want) in [(json!({}), json!("em")), (json!({ "unit": "ch" }), json!("ch")), (json!({ "unit": null }), Value::Null)] {
             let sources = json!([caps(0.08, json!({ "unit": "em" })), caps(0.1, own)]);
             let d = json!({ "version": "2025-10-01", "sets": { "base": { "sources": sources } }, "resolutionOrder": [{ "$ref": "#/sets/base" }] });
             let r = Resolver::new(&d, |_| Err("no files".into())).ok().unwrap();
-            assert_eq!(r.resolve(&Input::new()).unwrap().tokens["caps"].extensions["dev.trueline"]["unit"], want);
+            assert_eq!(r.resolve(&Input::new()).unwrap().tokens["caps"].extensions["dev.strictnull.trueline"]["unit"], want);
         }
     }
 

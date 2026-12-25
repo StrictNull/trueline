@@ -116,7 +116,7 @@ fn new_titles_have_the_size_of_the_ones_that_are_there() {
         let tokens = app.json("design/tokens/semantic.json");
         let style = |path: &str| {
             let t = &tokens.pointer(&format!("/type/{path}")).unwrap();
-            let small = t["$extensions"]["dev.trueline"]["fluid"]["min"]["value"].as_f64().map(|rem| format!("{rem}-")).unwrap_or_default();
+            let small = t["$extensions"]["dev.strictnull.trueline"]["fluid"]["min"]["value"].as_f64().map(|rem| format!("{rem}-")).unwrap_or_default();
             let weight = t["$value"]["fontWeight"].to_string().replace(['"', '{', '}'], "").replace("font.weight.", "");
             format!("{small}{} {} {weight}", t["$value"]["fontSize"]["value"], t["$value"]["lineHeight"])
         };

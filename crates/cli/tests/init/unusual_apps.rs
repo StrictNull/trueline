@@ -158,7 +158,7 @@ fn a_class_that_did_nothing_does_not_wake_up() {
     let css = app.read("design/trueline.css");
     assert!(css.contains("\n  --notice: #595959;") && !css.contains("--color-notice") && css.contains("--color-other: var(--other);"), "{css}");
     let custom = &app.json("design/tokens/semantic.json")["custom"];
-    assert_eq!((&custom["notice"]["$extensions"]["dev.trueline"]["tailwind"], &custom["other"]["$value"]["hex"]), (&json!("none"), &json!("#333333")));
+    assert_eq!((&custom["notice"]["$extensions"]["dev.strictnull.trueline"]["tailwind"], &custom["other"]["$value"]["hex"]), (&json!("none"), &json!("#333333")));
 
     // A rule of the app with the name of a text style of ours, and a colour with the name of another one.
     let theme = format!("{theme}@theme {{ --color-caption-md: #777; }}\n@layer components {{ .text-title-lg {{ font-size: 20px; }} }}\n");

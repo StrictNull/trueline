@@ -28,7 +28,7 @@ fn the_theme_switch_sets_what_the_project_reads() {
         (attribute(&project), idle_switch(&project))
     };
     let with = |default: &str, selectors: Value| {
-        let theme = json!({ "contexts": { "light": [], "dark": [] }, "default": default, "$extensions": { "dev.trueline": { "selectors": selectors } } });
+        let theme = json!({ "contexts": { "light": [], "dark": [] }, "default": default, "$extensions": { "dev.strictnull.trueline": { "selectors": selectors } } });
         of(&json!({ "version": "2025.10", "modifiers": { "theme": theme }, "resolutionOrder": [{ "$ref": "#/modifiers/theme" }] }))
     };
     let system = "@media (prefers-color-scheme: dark) { :root:not([data-theme=\"light\"]) }";

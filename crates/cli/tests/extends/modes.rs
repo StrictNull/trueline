@@ -13,7 +13,7 @@ fn replace_takes_the_shared_values() {
     work.edit(&format!("brand/{SEMANTIC}"), |d| {
         d["color"]["surface"]["page"]["$value"] = gray(0.97);
         d["radius"]["control"]["$value"] = rem(0.125);
-        d["color"]["action"]["primary"]["bg"]["$extensions"]["dev.trueline"]["css"] = json!("--brand");
+        d["color"]["action"]["primary"]["bg"]["$extensions"]["dev.strictnull.trueline"]["css"] = json!("--brand");
     });
     work.edit(&format!("brand/{DARK}"), |d| d["color"]["surface"]["page"]["$value"] = gray(0.11));
     work.edit(&format!("shop/{SEMANTIC}"), |d| {
@@ -139,7 +139,7 @@ fn a_mode_with_one_value_there_can_have_two_here() {
 #[test]
 fn a_part_of_a_page_with_another_theme_stays_the_same() {
     let work = Work::shop("parts");
-    let color = |v: Value, place: &str| json!({ "$type": "color", "$value": v, "$extensions": { "dev.trueline": { "tailwind": place } } });
+    let color = |v: Value, place: &str| json!({ "$type": "color", "$value": v, "$extensions": { "dev.strictnull.trueline": { "tailwind": place } } });
     let text = |file: &str, v: Value| work.edit(file, |d| d["color"]["text"]["default"] = json!({ "$type": "color", "$value": v }));
     let no_text = |file: &str| work.edit(file, |d| _ = d["color"]["text"].as_object_mut().unwrap().shift_remove("default"));
     work.edit(&format!("shop/{SEMANTIC}"), |d| d["custom"] = json!({ "ink": color(gray(0.2), "none"), "color-ink": color(json!("{custom.ink}"), "inline") }));
@@ -182,7 +182,7 @@ fn an_app_without_a_dark_theme_does_not_get_one() {
     let said = work.ok("shop", &["extend", "../brand"]);
     assert!(said.contains("../brand also has dark, which this project did not have.") && said.contains("in design/tokens/modes/dark.json keep the look"), "{said}");
     // `dark:` in a class still follows the setting of the computer.
-    let selectors = work.json(&format!("shop/{RESOLVER}"))["modifiers"]["theme"]["$extensions"]["dev.trueline"]["selectors"].clone();
+    let selectors = work.json(&format!("shop/{RESOLVER}"))["modifiers"]["theme"]["$extensions"]["dev.strictnull.trueline"]["selectors"].clone();
     assert_eq!(selectors, json!({ "dark": "@media (prefers-color-scheme: dark)" }));
     assert!(!work.css("shop").contains("@custom-variant dark"));
     let page = work.shows("shop", "--background");
@@ -205,14 +205,14 @@ fn an_app_without_a_dark_theme_does_not_get_one() {
 fn what_switches_a_mode_on_stays_the_same() {
     let work = Work::shop("selector");
     work.edit(&format!("shop/{RESOLVER}"), |d| {
-        d["modifiers"]["theme"]["$extensions"]["dev.trueline"]["selectors"] = json!({ "dark": "[data-look=\"night\"]" });
+        d["modifiers"]["theme"]["$extensions"]["dev.strictnull.trueline"]["selectors"] = json!({ "dark": "[data-look=\"night\"]" });
     });
     work.ok("shop", &["sync"]);
     let css = work.css("shop");
     work.ok("shop", &["extend", "../brand"]);
     assert_eq!(work.css("shop"), css);
     let theme = work.json(&format!("shop/{RESOLVER}"))["modifiers"]["theme"].clone();
-    assert_eq!(theme, json!({ "contexts": {}, "$extensions": { "dev.trueline": { "selectors": { "dark": "[data-look=\"night\"]" } } } }));
+    assert_eq!(theme, json!({ "contexts": {}, "$extensions": { "dev.strictnull.trueline": { "selectors": { "dark": "[data-look=\"night\"]" } } } }));
 }
 
 #[test]
@@ -272,7 +272,7 @@ fn classes_of_tailwind_3_keep_their_values() {
 #[test]
 fn something_odd_in_a_token_stops_nothing() {
     let work = Work::shop("odd");
-    let page = json!({ "$type": "color", "$value": gray(0.7), "$extensions": { "dev.trueline": [] } });
+    let page = json!({ "$type": "color", "$value": gray(0.7), "$extensions": { "dev.strictnull.trueline": [] } });
     work.edit(&format!("shop/{SEMANTIC}"), |d| d["color"]["surface"]["page"] = page.clone());
     work.ok("shop", &["sync"]);
     let said = work.ok("shop", &["extend", "../brand"]);

@@ -460,7 +460,7 @@ mod tests {
 
     fn color(css: &str, form: Option<&str>) -> Value {
         let token = json!({ "$type": "color", "$value": trueline_tokens::Color::parse_css(css).unwrap().to_token() });
-        form.map_or(token.clone(), |form| json!({ "$type": "color", "$value": token["$value"], "$extensions": { "dev.trueline": { "form": form } } }))
+        form.map_or(token.clone(), |form| json!({ "$type": "color", "$value": token["$value"], "$extensions": { "dev.strictnull.trueline": { "form": form } } }))
     }
 
     fn size(value: f64, unit: &str) -> Value {
@@ -514,7 +514,7 @@ mod tests {
             "brand": color("#f97316", Some("opacity")),
             "brand-foreground": color("#ffffff", None),
             "line": color("#f97316", Some("whole")),
-            "line-pale": json!({ "$type": "color", "$value": "{custom.line}", "$extensions": { "dev.trueline": { "form": "whole" } } }),
+            "line-pale": json!({ "$type": "color", "$value": "{custom.line}", "$extensions": { "dev.strictnull.trueline": { "form": "whole" } } }),
             "veil": color("0 0% 0% / 0.5", None),
             "haze": color("0 0% 100%", None),
         } });

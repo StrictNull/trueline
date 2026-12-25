@@ -59,7 +59,7 @@ async function design(folder, seed) {
     files[`tokens/${on}.json`] = file(own);
     modifiers[name] = { contexts: { [off]: [], [on]: [{ $ref: `tokens/${on}.json` }] }, default: off };
   }
-  if (SWITCHES[theme]) modifiers.theme.$extensions = { "dev.trueline": { selectors: SWITCHES[theme] } };
+  if (SWITCHES[theme]) modifiers.theme.$extensions = { "dev.strictnull.trueline": { selectors: SWITCHES[theme] } };
   files["trueline.json"] = { name: "random", targets: [] };
   files["tokens.resolver.json"] = {
     version: "2025-10-01",

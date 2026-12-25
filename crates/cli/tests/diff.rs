@@ -138,7 +138,7 @@ fn contrast_decides_the_exit_code() {
     assert_eq!(good["mistakes"], json!([]));
     app.edit(|d| {
         d["color"]["text"]["muted"]["$value"] = gray(0.53);
-        d["color"]["text"]["muted"]["$extensions"]["dev.trueline"]["contrast"][0]["min"] = json!("4.5");
+        d["color"]["text"]["muted"]["$extensions"]["dev.strictnull.trueline"]["contrast"][0]["min"] = json!("4.5");
     });
     let (code, said) = app.run(&["diff"]);
     assert!(code == 1 && said.contains("Contrast that cannot be measured") && said.contains("Some contrast cannot be measured."), "{said}");

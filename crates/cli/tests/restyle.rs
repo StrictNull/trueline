@@ -155,7 +155,7 @@ fn what_the_project_added_stays() {
     let app = App::ready("added");
     app.set(SEMANTIC, "/color/promo", json!({ "$value": "{primitive.brand.700}", "$description": "Sale." }));
     app.set(SEMANTIC, "/color/surface/page/$description", json!("Paper."));
-    let pairs = "/color/text/muted/$extensions/dev.trueline/contrast";
+    let pairs = "/color/text/muted/$extensions/dev.strictnull.trueline/contrast";
     let mut rules = app.token(SEMANTIC, pairs).unwrap();
     rules.as_array_mut().unwrap().push(json!({ "on": "{color.surface.selected}", "min": 3 }));
     app.set(SEMANTIC, pairs, rules);
@@ -194,7 +194,7 @@ fn values_changed_by_hand_are_named() {
 #[test]
 fn a_pair_that_would_fail_stops_everything() {
     let app = App::ready("fails");
-    let rule = json!({ "dev.trueline": { "contrast": [{ "on": "{color.action.primary.bg}", "min": 4.5 }] } });
+    let rule = json!({ "dev.strictnull.trueline": { "contrast": [{ "on": "{color.action.primary.bg}", "min": 4.5 }] } });
     app.set(SEMANTIC, "/color/promo", json!({ "$value": gray(1.0), "$extensions": rule }));
     app.ok(&["sync"]);
     let before = app.tokens();
@@ -206,7 +206,7 @@ fn a_pair_that_would_fail_stops_everything() {
     assert_eq!(app.tokens(), before);
     app.ok(&["restyle", "1-r4"]);
     // With a mistake in the rule nobody would know.
-    let rule = json!({ "dev.trueline": { "contrast": [{ "on": "{color.action.primary.bg}", "min": "4.5" }] } });
+    let rule = json!({ "dev.strictnull.trueline": { "contrast": [{ "on": "{color.action.primary.bg}", "min": "4.5" }] } });
     app.set(SEMANTIC, "/color/promo", json!({ "$value": gray(1.0), "$extensions": rule }));
     app.ok(&["sync"]);
     let before = app.tokens();
@@ -246,7 +246,7 @@ fn what_was_said_about_the_old_look_goes_away() {
     let [ranges, title, hover] = all();
     assert_eq!(ranges, "Raw values. Only semantic tokens may use these; they never reach the generated CSS.");
     assert_eq!([title, hover], ["Page title.", "Under the pointer. Made from the colour of the button, so change both together."]);
-    assert_eq!(app.token("design/tokens/semantic.json", "/type/title/lg/$extensions/dev.trueline/fluid"), None);
+    assert_eq!(app.token("design/tokens/semantic.json", "/type/title/lg/$extensions/dev.strictnull.trueline/fluid"), None);
     assert_eq!(about("semantic", "type/title/md"), "Above a list of plants.", "what people wrote stays");
 }
 

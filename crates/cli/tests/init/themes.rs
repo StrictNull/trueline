@@ -31,7 +31,7 @@ fn a_mode_only_changes_what_the_app_changes() {
     assert!(dark.pointer("/color/action/primary/bg").is_none(), "the app has one primary colour, also in the dark");
     let base = app.json("design/tokens/semantic.json");
     let radius = &base["radius"]["md"];
-    assert_eq!((&radius["$value"], &radius["$extensions"]["dev.trueline"]["calc"]), (&json!("{radius.base}"), &json!("- 2px")));
+    assert_eq!((&radius["$value"], &radius["$extensions"]["dev.strictnull.trueline"]["calc"]), (&json!("{radius.base}"), &json!("- 2px")));
     assert!(app.read("design/trueline.css").contains("--radius-md: calc(var(--radius) - 2px);"), "it follows the main one, as before");
     // 90% of the app's green over its white page, and not the blue of a new project.
     assert_eq!(base["color"]["action"]["primary"]["bg-hover"]["$value"]["hex"], "#19b366");
@@ -67,7 +67,7 @@ fn colour_themes_keep_their_own_switch() {
     assert!(app.read("design/trueline.css").contains("\n.theme-blue {"), "the app keeps its own switch");
     let app = App::styled("day", ":root { --background: #111; --foreground: #fff; }\n[data-theme=\"day\"] { --background: #fff; --foreground: #111; }\n");
     app.ok(&["init"]);
-    let selectors = app.json("design/tokens.resolver.json")["modifiers"]["theme"]["$extensions"]["dev.trueline"]["selectors"].clone();
+    let selectors = app.json("design/tokens.resolver.json")["modifiers"]["theme"]["$extensions"]["dev.strictnull.trueline"]["selectors"].clone();
     assert_eq!(selectors["theme-day"], json!("[data-theme=\"day\"]"));
     let back: Vec<&Value> = selectors.as_object().unwrap().iter().filter(|(k, _)| *k != "theme-day").map(|(_, v)| v).collect();
     assert!(back.iter().all(|v| **v != selectors["theme-day"]), "{selectors}");

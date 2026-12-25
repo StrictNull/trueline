@@ -44,7 +44,7 @@
         "$value": "{primitive.neutral.950}",
         "$description": "Normal text.",
         "$extensions": {
-          "dev.trueline": {
+          "dev.strictnull.trueline": {
             "contrast": [
               { "on": "{color.surface.page}", "min": 4.5 },
               { "on": "{color.surface.field}", "min": 4.5 },
@@ -58,7 +58,7 @@
         "$value": "{primitive.neutral.600}",
         "$description": "Supporting text.",
         "$extensions": {
-          "dev.trueline": {
+          "dev.strictnull.trueline": {
             "contrast": [
               { "on": "{color.surface.page}", "min": 4.5 },
               { "on": "{color.surface.sunken}", "min": 4.5 },
@@ -74,7 +74,7 @@
         "$value": "{color.text.default}",
         "$description": "Text on cards.",
         "$extensions": {
-          "dev.trueline": {
+          "dev.strictnull.trueline": {
             "contrast": [
               { "on": "{color.surface.raised}", "min": 4.5 },
               { "on": "{color.surface.sunken}", "min": 4.5 }
@@ -86,7 +86,7 @@
         "$value": "{color.text.default}",
         "$description": "Text in dialogs and menus.",
         "$extensions": {
-          "dev.trueline": {
+          "dev.strictnull.trueline": {
             "contrast": [{ "on": "{color.surface.overlay}", "min": 4.5 }]
           }
         }
@@ -95,7 +95,7 @@
         "$value": "{primitive.brand.900}",
         "$description": "Text on chosen rows.",
         "$extensions": {
-          "dev.trueline": {
+          "dev.strictnull.trueline": {
             "contrast": [{ "on": "{color.surface.selected}", "min": 4.5 }]
           }
         }
@@ -103,7 +103,7 @@
       "on-inverse": {
         "$value": "{primitive.neutral.50}",
         "$extensions": {
-          "dev.trueline": {
+          "dev.strictnull.trueline": {
             "contrast": [{ "on": "{color.surface.inverse}", "min": 4.5 }]
           }
         }
@@ -116,7 +116,7 @@
         "$value": "{primitive.brand.700}",
         "$description": "Links in running text. Underline them as well.",
         "$extensions": {
-          "dev.trueline": {
+          "dev.strictnull.trueline": {
             "contrast": [
               { "on": "{color.surface.page}", "min": 4.5 },
               { "on": "{color.surface.raised}", "min": 4.5 },
@@ -130,7 +130,7 @@
       "link-visited": {
         "$value": "{primitive.violet.700}",
         "$extensions": {
-          "dev.trueline": {
+          "dev.strictnull.trueline": {
             "contrast": [
               { "on": "{color.surface.page}", "min": 4.5 },
               { "on": "{color.surface.raised}", "min": 4.5 },
@@ -159,7 +159,7 @@
         "fg": {
           "$value": "{primitive.neutral.0}",
           "$extensions": {
-            "dev.trueline": {
+            "dev.strictnull.trueline": {
               "contrast": [{ "on": "{color.action.primary.bg}", "min": 4.5 }]
             }
           }
@@ -168,7 +168,7 @@
           "$value": "{color.action.primary.fg}",
           "$description": "Text under the pointer and while it is pressed.",
           "$extensions": {
-            "dev.trueline": {
+            "dev.strictnull.trueline": {
               "contrast": [
                 { "on": "{color.action.primary.bg-hover}", "min": 4.5 },
                 { "on": "{color.action.primary.bg-pressed}", "min": 4.5 }
@@ -179,7 +179,7 @@
         "border": {
           "$value": "{color.action.primary.bg}",
           "$extensions": {
-            "dev.trueline": {
+            "dev.strictnull.trueline": {
               "contrast": [
                 { "on": "{color.surface.page}", "min": 3 },
                 { "on": "{color.surface.raised}", "min": 3 },
@@ -206,7 +206,7 @@
         "fg": {
           "$value": "{primitive.neutral.900}",
           "$extensions": {
-            "dev.trueline": {
+            "dev.strictnull.trueline": {
               "contrast": [{ "on": "{color.action.secondary.bg}", "min": 4.5 }]
             }
           }
@@ -215,7 +215,7 @@
           "$value": "{color.action.secondary.fg}",
           "$description": "Text under the pointer and while it is pressed.",
           "$extensions": {
-            "dev.trueline": {
+            "dev.strictnull.trueline": {
               "contrast": [
                 { "on": "{color.action.secondary.bg-hover}", "min": 4.5 },
                 { "on": "{color.action.secondary.bg-pressed}", "min": 4.5 }
@@ -245,7 +245,7 @@
         "fg": {
           "$value": "{color.text.default}",
           "$extensions": {
-            "dev.trueline": {
+            "dev.strictnull.trueline": {
               "contrast": [
                 { "on": "{color.action.ghost.bg}", "min": 4.5 },
                 { "on": "{color.surface.page}", "min": 4.5 },
@@ -258,7 +258,7 @@
           "$value": "{color.action.ghost.fg}",
           "$description": "Text under the pointer and while it is pressed.",
           "$extensions": {
-            "dev.trueline": {
+            "dev.strictnull.trueline": {
               "contrast": [
                 { "on": "{color.action.ghost.bg-hover}", "min": 4.5 },
                 { "on": "{color.action.ghost.bg-pressed}", "min": 4.5 }
@@ -290,7 +290,7 @@
         "fg": {
           "$value": "{primitive.neutral.0}",
           "$extensions": {
-            "dev.trueline": {
+            "dev.strictnull.trueline": {
               "contrast": [{ "on": "{color.action.danger.bg}", "min": 4.5 }]
             }
           }
@@ -299,7 +299,7 @@
           "$value": "{color.action.danger.fg}",
           "$description": "Text under the pointer and while it is pressed.",
           "$extensions": {
-            "dev.trueline": {
+            "dev.strictnull.trueline": {
               "contrast": [
                 { "on": "{color.action.danger.bg-hover}", "min": 4.5 },
                 { "on": "{color.action.danger.bg-pressed}", "min": 4.5 }
@@ -320,7 +320,7 @@
           "$value": "{primitive.green.800}",
           "$description": "Text and icons on the tinted background or on the page.",
           "$extensions": {
-            "dev.trueline": {
+            "dev.strictnull.trueline": {
               "contrast": [
                 { "on": "{color.status.success.bg}", "min": 4.5 },
                 { "on": "{color.surface.page}", "min": 4.5 },
@@ -338,7 +338,7 @@
         "on-solid": {
           "$value": "{primitive.neutral.950}",
           "$extensions": {
-            "dev.trueline": {
+            "dev.strictnull.trueline": {
               "contrast": [{ "on": "{color.status.success.solid}", "min": 4.5 }]
             }
           }
@@ -353,7 +353,7 @@
           "$value": "{primitive.amber.800}",
           "$description": "Text and icons on the tinted background or on the page.",
           "$extensions": {
-            "dev.trueline": {
+            "dev.strictnull.trueline": {
               "contrast": [
                 { "on": "{color.status.warning.bg}", "min": 4.5 },
                 { "on": "{color.surface.page}", "min": 4.5 },
@@ -371,7 +371,7 @@
         "on-solid": {
           "$value": "{primitive.neutral.950}",
           "$extensions": {
-            "dev.trueline": {
+            "dev.strictnull.trueline": {
               "contrast": [{ "on": "{color.status.warning.solid}", "min": 4.5 }]
             }
           }
@@ -386,7 +386,7 @@
           "$value": "{primitive.red.800}",
           "$description": "Text and icons on the tinted background or on the page.",
           "$extensions": {
-            "dev.trueline": {
+            "dev.strictnull.trueline": {
               "contrast": [
                 { "on": "{color.status.danger.bg}", "min": 4.5 },
                 { "on": "{color.surface.page}", "min": 4.5 },
@@ -401,7 +401,7 @@
           "$value": "{primitive.red.600}",
           "$description": "Failed, overdue or blocked. Strong fill.",
           "$extensions": {
-            "dev.trueline": {
+            "dev.strictnull.trueline": {
               "contrast": [
                 { "on": "{color.surface.page}", "min": 3 },
                 { "on": "{color.surface.raised}", "min": 3 }
@@ -412,7 +412,7 @@
         "on-solid": {
           "$value": "{primitive.neutral.0}",
           "$extensions": {
-            "dev.trueline": {
+            "dev.strictnull.trueline": {
               "contrast": [{ "on": "{color.status.danger.solid}", "min": 4.5 }]
             }
           }
@@ -427,7 +427,7 @@
           "$value": "{primitive.blue.800}",
           "$description": "Text and icons on the tinted background or on the page.",
           "$extensions": {
-            "dev.trueline": {
+            "dev.strictnull.trueline": {
               "contrast": [
                 { "on": "{color.status.info.bg}", "min": 4.5 },
                 { "on": "{color.surface.page}", "min": 4.5 },
@@ -445,7 +445,7 @@
         "on-solid": {
           "$value": "{primitive.neutral.0}",
           "$extensions": {
-            "dev.trueline": {
+            "dev.strictnull.trueline": {
               "contrast": [{ "on": "{color.status.info.solid}", "min": 4.5 }]
             }
           }
@@ -461,7 +461,7 @@
         "$value": "{primitive.neutral.500}",
         "$description": "Lines that must be noticed.",
         "$extensions": {
-          "dev.trueline": {
+          "dev.strictnull.trueline": {
             "contrast": [
               { "on": "{color.surface.page}", "min": 3 },
               { "on": "{color.surface.raised}", "min": 3 },
@@ -474,7 +474,7 @@
         "$value": "{primitive.neutral.500}",
         "$description": "Edges of inputs, checkboxes and outline buttons.",
         "$extensions": {
-          "dev.trueline": {
+          "dev.strictnull.trueline": {
             "contrast": [
               { "on": "{color.surface.page}", "min": 3 },
               { "on": "{color.surface.raised}", "min": 3 },
@@ -488,7 +488,7 @@
       "$value": "{color.action.primary.bg}",
       "$description": "Marks what is chosen, and how far something has come. Lines, bars and dots, not text.",
       "$extensions": {
-        "dev.trueline": {
+        "dev.strictnull.trueline": {
           "contrast": [
             { "on": "{color.surface.page}", "min": 3 },
             { "on": "{color.surface.raised}", "min": 3 },
@@ -506,7 +506,7 @@
         "$value": "{primitive.brand.700}",
         "$description": "Keyboard focus.",
         "$extensions": {
-          "dev.trueline": {
+          "dev.strictnull.trueline": {
             "contrast": [
               { "on": "{color.surface.page}", "min": 3 },
               { "on": "{color.surface.raised}", "min": 3 },
@@ -532,7 +532,7 @@
       "fg": {
         "$value": "{primitive.neutral.950}",
         "$extensions": {
-          "dev.trueline": {
+          "dev.strictnull.trueline": {
             "contrast": [{ "on": "{color.selection.bg}", "min": 4.5 }]
           }
         }
@@ -565,7 +565,7 @@
       "axis": {
         "$value": "{primitive.neutral.600}",
         "$extensions": {
-          "dev.trueline": {
+          "dev.strictnull.trueline": {
             "contrast": [
               { "on": "{color.surface.page}", "min": 4.5 },
               { "on": "{color.surface.raised}", "min": 4.5 }
@@ -579,7 +579,7 @@
       "fg": {
         "$value": "{primitive.neutral.950}",
         "$extensions": {
-          "dev.trueline": {
+          "dev.strictnull.trueline": {
             "contrast": [{ "on": "{color.sidebar.bg}", "min": 4.5 }]
           }
         }
@@ -588,7 +588,7 @@
       "primary-fg": {
         "$value": "{color.action.primary.fg}",
         "$extensions": {
-          "dev.trueline": {
+          "dev.strictnull.trueline": {
             "contrast": [{ "on": "{color.sidebar.primary}", "min": 4.5 }]
           }
         }
@@ -597,7 +597,7 @@
       "accent-fg": {
         "$value": "{primitive.neutral.950}",
         "$extensions": {
-          "dev.trueline": {
+          "dev.strictnull.trueline": {
             "contrast": [{ "on": "{color.sidebar.accent}", "min": 4.5 }]
           }
         }
@@ -606,7 +606,7 @@
       "ring": {
         "$value": "{color.focus.ring}",
         "$extensions": {
-          "dev.trueline": {
+          "dev.strictnull.trueline": {
             "contrast": [{ "on": "{color.sidebar.bg}", "min": 3 }]
           }
         }
@@ -647,7 +647,7 @@
         },
         "$description": "One per page, on landing pages. Shrinks on small screens.",
         "$extensions": {
-          "dev.trueline": {
+          "dev.strictnull.trueline": {
             "fluid": {
               "min": { "value": 2.75, "unit": "rem" },
               "from": { "value": 22.5, "unit": "rem" },
@@ -666,7 +666,7 @@
         },
         "$description": "Section openers on landing pages.",
         "$extensions": {
-          "dev.trueline": {
+          "dev.strictnull.trueline": {
             "fluid": {
               "min": { "value": 2.125, "unit": "rem" },
               "from": { "value": 22.5, "unit": "rem" },
@@ -810,25 +810,25 @@
     "tight": {
       "$value": -0.02,
       "$extensions": {
-        "dev.trueline": { "unit": "em" }
+        "dev.strictnull.trueline": { "unit": "em" }
       }
     },
     "normal": {
       "$value": 0,
       "$extensions": {
-        "dev.trueline": { "unit": "em" }
+        "dev.strictnull.trueline": { "unit": "em" }
       }
     },
     "wide": {
       "$value": 0.02,
       "$extensions": {
-        "dev.trueline": { "unit": "em" }
+        "dev.strictnull.trueline": { "unit": "em" }
       }
     },
     "caps": {
       "$value": 0.08,
       "$extensions": {
-        "dev.trueline": { "unit": "em" }
+        "dev.strictnull.trueline": { "unit": "em" }
       }
     }
   },
@@ -1130,7 +1130,7 @@
   "icon": {
     "$description": "Use the same icon for the same purpose everywhere.",
     "$extensions": {
-      "dev.trueline": {
+      "dev.strictnull.trueline": {
         "set": "lucide",
         "names": {
           "add": "Plus",
@@ -1153,7 +1153,7 @@
   "voice": {
     "$description": "How the product writes.",
     "$extensions": {
-      "dev.trueline": {
+      "dev.strictnull.trueline": {
         "tone": "Plain and direct. Say what happens, not how the system works.",
         "case": "Sentence case for everything, buttons included.",
         "buttons": "Start with a verb: Save changes, Delete event.",

@@ -14,4 +14,4 @@ pub mod shadcn;
 pub use color::Color;
 
 /// Key used for Trueline data inside `$extensions`.
-pub const EXTENSION: &str = "dev.trueline";
+pub const EXTENSION: &str = "dev.strictnull.trueline";

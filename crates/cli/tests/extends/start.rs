@@ -59,7 +59,7 @@ fn what_differs_stays_in_the_app_per_mode() {
         d["radius"]["control"]["$value"] = json!("{radius.xl}");
         d["color"]["surface"]["page"]["$value"] = gray(0.99);
         d["custom"]["promo"] = json!({ "$type": "color", "$value": gray(0.4) });
-        d["voice"]["$extensions"]["dev.trueline"]["tone"] = json!("Loud.");
+        d["voice"]["$extensions"]["dev.strictnull.trueline"]["tone"] = json!("Loud.");
     });
     work.edit(&format!("shop/{DARK}"), |d| {
         d["color"]["border"]["strong"] = json!({ "$type": "color", "$value": gray(0.61) });
@@ -72,8 +72,8 @@ fn what_differs_stays_in_the_app_per_mode() {
     work.edit(&format!("brand/{MORE}"), |d| d["color"]["text"]["muted"] = json!({ "$type": "color", "$value": gray(0.1) }));
     work.edit("brand/design/tokens/modes/compact.json", |d| d["radius"]["card"] = json!({ "$type": "dimension", "$value": rem(0.25) }));
     work.edit(&format!("brand/{SEMANTIC}"), |d| {
-        d["type"]["display"]["lg"]["$extensions"]["dev.trueline"]["fluid"]["min"] = rem(2.0);
-        d["opacity"]["disabled"]["$extensions"]["dev.trueline"]["unit"] = json!("%");
+        d["type"]["display"]["lg"]["$extensions"]["dev.strictnull.trueline"]["fluid"]["min"] = rem(2.0);
+        d["opacity"]["disabled"]["$extensions"]["dev.strictnull.trueline"]["unit"] = json!("%");
     });
 
     let said = work.ok("shop", &["extend", "../brand"]);
@@ -88,9 +88,9 @@ fn what_differs_stays_in_the_app_per_mode() {
     }
     let own = work.json(&format!("shop/{SEMANTIC}"));
     assert_eq!(own["radius"]["control"]["$value"], "{radius.xl}", "written as it was");
-    assert_eq!(own["opacity"]["disabled"]["$extensions"]["dev.trueline"], json!({ "unit": null, "css": "--opacity-disabled" }));
+    assert_eq!(own["opacity"]["disabled"]["$extensions"]["dev.strictnull.trueline"], json!({ "unit": null, "css": "--opacity-disabled" }));
     assert_eq!(own["radius"].as_object().unwrap().keys().filter(|k| !k.starts_with('$')).collect::<Vec<_>>(), ["control"]);
-    assert_eq!(own["voice"]["$extensions"]["dev.trueline"]["tone"], "Loud.");
+    assert_eq!(own["voice"]["$extensions"]["dev.strictnull.trueline"]["tone"], "Loud.");
     assert!(own.get("icon").is_none(), "{own}");
     let dark = work.json(&format!("shop/{DARK}"));
     assert_eq!(dark["color"]["border"], json!({ "strong": { "$type": "color", "$value": gray(0.61) } }));

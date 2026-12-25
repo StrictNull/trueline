@@ -194,7 +194,7 @@ mod tests {
             "sets": { "raw": { "sources": [{ "$ref": "raw.json" }] }, "semantic": { "sources": [{ "$ref": "./tokens/semantic.json" }] } },
             "modifiers": { "theme": {
                 "contexts": { "light": [], "dark": [{ "$ref": "tokens/dark.json" }] }, "default": "light",
-                "$extensions": { "dev.trueline": { "selectors": { "light": ".day", "dark": ".night" } } }
+                "$extensions": { "dev.strictnull.trueline": { "selectors": { "light": ".day", "dark": ".night" } } }
             } },
             "resolutionOrder": [{ "$ref": "#/sets/raw" }, { "$ref": "#/sets/semantic" }, { "$ref": "#/modifiers/theme" }]
         })
@@ -208,7 +208,7 @@ mod tests {
                 "season": { "contexts": { "summer": [], "winter": [{ "$ref": "winter.json" }] }, "default": "summer" },
                 "theme": {
                     "contexts": { "dark": [{ "$ref": "tokens/dark.json" }], "dim": [{ "$ref": "dim.json" }] },
-                    "$extensions": { "dev.trueline": { "selectors": { "dark": "[data-dark]" } } }
+                    "$extensions": { "dev.strictnull.trueline": { "selectors": { "dark": "[data-dark]" } } }
                 }
             },
             "resolutionOrder": [
@@ -232,7 +232,7 @@ mod tests {
         assert_eq!(files(&theme["contexts"]["dark"]), ["shared/brand/tokens/dark.json", "tokens/dark.json"]);
         assert_eq!(theme["contexts"].as_object().unwrap().keys().collect::<Vec<_>>(), ["light", "dark", "dim"]);
         assert_eq!(theme["default"], "light");
-        assert_eq!(theme["$extensions"]["dev.trueline"]["selectors"], json!({ "light": ".day", "dark": "[data-dark]" }));
+        assert_eq!(theme["$extensions"]["dev.strictnull.trueline"]["selectors"], json!({ "light": ".day", "dark": "[data-dark]" }));
         let order: Vec<&str> = doc["resolutionOrder"].as_array().unwrap().iter().filter_map(|r| r["$ref"].as_str()).collect();
         assert_eq!(order, [
             "#/sets/raw", "#/sets/semantic", "#/sets/campaign", "#/sets/semantic-2", "#/modifiers/season", "#/modifiers/theme",

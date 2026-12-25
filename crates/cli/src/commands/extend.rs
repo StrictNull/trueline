@@ -113,7 +113,7 @@ fn same_name(plan: &Plan, modes: &[Mode], is_own: &dyn Fn(&String) -> bool, repl
     };
     Err(format!(
         "two tokens cannot have one name in CSS and different values. Nothing was written\n{}{same}, give one another name in CSS, such as \
-`\"$extensions\": {{ \"dev.trueline\": {{ \"css\": \"--brand-accent\" }} }}`, and use that in the code too. Then try again",
+`\"$extensions\": {{ \"dev.strictnull.trueline\": {{ \"css\": \"--brand-accent\" }} }}`, and use that in the code too. Then try again",
         lines(&list)
     ))
 }

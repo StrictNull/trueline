@@ -98,7 +98,7 @@ fn a_brand_counts_where_people_see_it() {
     let got = app.findings(&[]);
     assert!(got.len() == 1 && got[0].ends_with(" (light, festival brand)"), "{got:#?}");
     // One that a class turns on is a setting too. Nobody sees its light look on a page that is always dark.
-    app.edit("design/tokens.resolver.json", "\"brand\": {", "\"brand\": { \"$extensions\": { \"dev.trueline\": { \"selectors\": { \"festival\": \".festival\" } } },");
+    app.edit("design/tokens.resolver.json", "\"brand\": {", "\"brand\": { \"$extensions\": { \"dev.strictnull.trueline\": { \"selectors\": { \"festival\": \".festival\" } } },");
     app.sync();
     app.write("src/note.tsx", "export const Note = () => <p className=\"bg-accent text-muted-foreground\">A note</p>;\n");
     app.edit("index.html", "<html lang=\"en\">", "<html lang=\"en\" class=\"dark\">");

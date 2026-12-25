@@ -65,7 +65,7 @@ The files follow the Design Tokens format, version 2025.10, which other design t
         "$value": "{primitive.neutral.600}",
         "$description": "Supporting text.",
         "$extensions": {
-          "dev.trueline": {
+          "dev.strictnull.trueline": {
             "contrast": [
               { "on": "{color.surface.page}", "min": 4.5 },
               { "on": "{color.surface.sunken}", "min": 4.5 }
@@ -81,7 +81,7 @@ The files follow the Design Tokens format, version 2025.10, which other design t
 - The path of this token is `color.text.muted`.
 - `{primitive.neutral.600}` is a reference to another token. A reference to something that does not exist stops `sync` and says which token it is.
 - `$description` ends up in `DESIGN.md`, where agents read it. Say what the token is for.
-- `dev.trueline` holds what the format has no place for, such as [contrast pairs](#contrast-pairs). [Settings for CSS](#settings-for-css) lists the rest.
+- `dev.strictnull.trueline` holds what the format has no place for, such as [contrast pairs](#contrast-pairs). [Settings for CSS](#settings-for-css) lists the rest.
 
 Raw values are written like this:
 
@@ -206,7 +206,7 @@ A size can shrink on small screens. Trueline calls that fluid. The two display s
 
 ```json
 "$extensions": {
-  "dev.trueline": {
+  "dev.strictnull.trueline": {
     "fluid": {
       "min": { "value": 2.75, "unit": "rem" },
       "from": { "value": 22.5, "unit": "rem" },
@@ -230,7 +230,7 @@ Your app may have used a name for something else before Trueline came. Then the 
 
 ## Settings for CSS
 
-These go in `dev.trueline`, under the `$extensions` of a token. `init` writes them where an app needs them, so that every class keeps working as it did. You can use them for tokens of your own.
+These go in `dev.strictnull.trueline`, under the `$extensions` of a token. `init` writes them where an app needs them, so that every class keeps working as it did. You can use them for tokens of your own.
 
 | Setting | Example | What it does |
 |---|---|---|
@@ -255,7 +255,7 @@ Add one when a purpose is missing, not when a shade is missing. This is a status
       "$value": "{primitive.violet.800}",
       "$description": "Text on the tinted background.",
       "$extensions": {
-        "dev.trueline": { "contrast": [{ "on": "{color.status.sold-out.bg}", "min": 4.5 }] }
+        "dev.strictnull.trueline": { "contrast": [{ "on": "{color.status.sold-out.bg}", "min": 4.5 }] }
       }
     }
   }

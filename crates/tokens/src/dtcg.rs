@@ -679,8 +679,8 @@ mod tests {
         let doc = json!({ "radius": {
             "$type": "dimension",
             "base": { "$value": size(0.625, "rem") },
-            "md": { "$value": "{radius.base}", "$extensions": { "dev.trueline": { "calc": "- 2px" } } },
-            "sm": { "$value": size(12.0, "px"), "$extensions": { "dev.trueline": { "calc": "* 0.5" } } },
+            "md": { "$value": "{radius.base}", "$extensions": { "dev.strictnull.trueline": { "calc": "- 2px" } } },
+            "sm": { "$value": size(12.0, "px"), "$extensions": { "dev.strictnull.trueline": { "calc": "* 0.5" } } },
             "same": { "$value": "{radius.md}" },
         } });
         let t = load(&doc);
@@ -748,7 +748,7 @@ mod tests {
     #[test]
     fn a_rule_that_cannot_be_measured_is_a_problem() {
         let c = |v: f64| json!({ "colorSpace": "oklch", "components": [v, 0, 0] });
-        let ruled = |rules: Value| json!({ "$value": c(0.2), "$extensions": { "dev.trueline": { "contrast": rules } } });
+        let ruled = |rules: Value| json!({ "$value": c(0.2), "$extensions": { "dev.strictnull.trueline": { "contrast": rules } } });
         for (rules, want) in [
             (json!({ "on": "{bg}", "min": 4.5 }), "`contrast` must be a list, such as `[{ \"on\": \"{color.surface.page}\", \"min\": 4.5 }]`"),
             (json!([{ "on": "bg", "min": 4.5 }]), "the rule `{ \"on\": \"bg\", \"min\": 4.5 }` needs \"on\" with a token between curly brackets and \"min\" with a number"),
@@ -767,7 +767,7 @@ mod tests {
             assert_eq!(ok(light).contrast("bg").1, problems, "{rules}");
         }
         let doc = json!({ "bg": { "$type": "color", "$value": c(1.0) }, "size": { "$type": "number", "$value": 1,
-            "$extensions": { "dev.trueline": { "contrast": [{ "on": "{bg}", "min": 3 }, { "on": "{bg}", "min": 4.5 }] } } } });
+            "$extensions": { "dev.strictnull.trueline": { "contrast": [{ "on": "{bg}", "min": 3 }, { "on": "{bg}", "min": 4.5 }] } } } });
         let problems = ok(doc).contrast("bg").1;
         assert_eq!(problems, [Problem::new("size", "a rule for contrast belongs to a colour, and this token is of the type number")]);
     }
@@ -777,8 +777,8 @@ mod tests {
         let c = |v: f64| json!({ "colorSpace": "oklch", "components": [v, 0, 0] });
         let t = ok(json!({ "$type": "color",
             "bg": { "$value": c(1.0) },
-            "good": { "$value": c(0.2), "$extensions": { "dev.trueline": { "contrast": [{ "on": "{bg}", "min": 4.5 }] } } },
-            "bad": { "$value": c(0.8), "$extensions": { "dev.trueline": { "contrast": [{ "on": "{bg}", "min": 4.5 }] } } }
+            "good": { "$value": c(0.2), "$extensions": { "dev.strictnull.trueline": { "contrast": [{ "on": "{bg}", "min": 4.5 }] } } },
+            "bad": { "$value": c(0.8), "$extensions": { "dev.strictnull.trueline": { "contrast": [{ "on": "{bg}", "min": 4.5 }] } } }
         }));
         let (pairs, problems) = t.contrast("bg");
         assert!(problems.is_empty());
