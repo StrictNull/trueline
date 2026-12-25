@@ -42,7 +42,7 @@ export function Hero() {
               <a href="/editor" tabIndex={-1} className="drifted-cta">
                 open Editor
               </a>
-              <span className="drifted-command max-sm:hidden">npx trueline init</span>
+              <span className="drifted-command max-sm:hidden">npx @strictnull/trueline init</span>
             </div>
           </div>
           <DriftedOrders />
@@ -69,7 +69,7 @@ export function Hero() {
               >
                 Open the editor
               </ButtonLink>
-              <CopyCommand command="npx trueline init" className="hover:bg-primary-hover max-sm:hidden" />
+              <CopyCommand command="npx @strictnull/trueline init" className="hover:bg-primary-hover max-sm:hidden" />
             </div>
           </div>
           <Orders />

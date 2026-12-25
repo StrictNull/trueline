@@ -5,11 +5,11 @@ description: Bring Trueline into an app that already has a theme, without changi
 
 `trueline init` moves the colours and sizes your app has into token files, which are named values that code, people and agents share. The names and values stay the same, so the app keeps its look. It needs React and Tailwind, version 4.1 or later. An app on Tailwind 3 works too, and [With Tailwind 3](#with-tailwind-3) says what is different there.
 
-Commit your work first, so you can see and undo every change. Install your packages too. `init` reads the stylesheets that yours import from them, and stops when one is missing. Then try it without writing anything:
+Commit your work first, so you can see and undo every change. Install your packages too. `init` reads the stylesheets that yours import from them, and stops when one is missing. Then try it without writing anything. Once Trueline is installed in the project, `npx trueline` is enough:
 
 ```bash
-npx trueline init --dry-run
-npx trueline init
+npx @strictnull/trueline init --dry-run
+npx @strictnull/trueline init
 ```
 
 The output is shortened.
@@ -30,10 +30,10 @@ Changed
   src/styles.css
 
 Next
-  npm install --save-dev trueline      gives everyone who works here the same version
-  npx trueline add button field input  copies components. `npx trueline add --list` shows them all
-  npx trueline check                   finds what does not follow the design
-  design/tokens/semantic.json          is where you change a colour or a size. Run `npx trueline sync` after it
+  npm install --save-dev @strictnull/trueline      gives everyone who works here the same version. The guides need it too
+  npx @strictnull/trueline add button field input  copies components. `npx @strictnull/trueline add --list` shows them all
+  npx @strictnull/trueline check                   finds what does not follow the design
+  design/tokens/semantic.json                      is where you change a colour or a size. Run `npx @strictnull/trueline sync` after it
 ```
 
 If you use Prettier or Biome, the list under "Next" also has the command that gives the new files your layout. When you have a script that formats all files, such as `npm run format`, it formats the rest of your code too. Trueline does not mind how its files are laid out, so run it when you like, or not at all. A file that your formatter gave tabs keeps them when Trueline writes it again. When your settings for Biome leave out your stylesheet, because Biome stops at Tailwind's own syntax, the output says how to leave out `design/trueline.css` too. When that is the first file in your app with this syntax, the output names the setting of Biome that allows it.
@@ -289,7 +289,7 @@ You can also use the check before `init`. `npx trueline check --write-baseline` 
 Add Trueline to the project first, so everyone runs the same version:
 
 ```bash
-npm install --save-dev trueline
+npm install --save-dev @strictnull/trueline
 ```
 
 ### Before a commit

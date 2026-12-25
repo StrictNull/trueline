@@ -160,7 +160,7 @@ fn says_how_to_start_outside_a_project() {
         ("find_token", json!({ "query": "14px" })), ("check_code", json!({ "paths": ["src"] })),
         ("check_contrast", json!({ "foreground": "red", "background": "white" })),
     ] {
-        assert!(app.fails(tool, args).contains("npx trueline init"), "{tool}");
+        assert!(app.fails(tool, args).contains("npx @strictnull/trueline init"), "{tool}");
     }
 }
 

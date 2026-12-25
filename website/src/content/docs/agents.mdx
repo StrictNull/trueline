@@ -16,7 +16,7 @@ The last two sentences repeat what `AGENTS.md` already says. They help when an a
 Add Trueline to the project, so the agent, your colleagues and the build use the same version:
 
 ```bash
-npm install --save-dev trueline
+npm install --save-dev @strictnull/trueline
 ```
 
 ## What the agent reads
@@ -179,7 +179,7 @@ An agent that can run commands works without it. The files and `trueline check` 
 ### Claude Code
 
 ```bash
-claude mcp add --transport stdio --scope project trueline -- npx -y trueline mcp
+claude mcp add --transport stdio --scope project trueline -- npx -y @strictnull/trueline mcp
 ```
 
 This writes `.mcp.json` in the project, which you can commit:
@@ -190,7 +190,7 @@ This writes `.mcp.json` in the project, which you can commit:
     "trueline": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "trueline", "mcp"],
+      "args": ["-y", "@strictnull/trueline", "mcp"],
       "env": {}
     }
   }
@@ -199,7 +199,7 @@ This writes `.mcp.json` in the project, which you can commit:
 
 Claude Code asks each person to approve a server from this file before it is used.
 
-The server looks for the app in the folder where it starts. When the app is in a subfolder, add the path at the end: `npx -y trueline mcp apps/web`.
+The server looks for the app in the folder where it starts. When the app is in a subfolder, add the path at the end: `npx -y @strictnull/trueline mcp apps/web`.
 
 ### Cursor
 
@@ -215,7 +215,7 @@ VS Code reads `.mcp.json` in the root of the workspace too, so the file above is
     "trueline": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "trueline", "mcp"]
+      "args": ["-y", "@strictnull/trueline", "mcp"]
     }
   }
 }

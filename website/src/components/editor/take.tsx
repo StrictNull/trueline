@@ -26,7 +26,7 @@ export function Take() {
 }
 
 function Ways({ code }: { code: string }) {
-  const command = `npx trueline init --recipe ${code}`;
+  const command = `npx @strictnull/trueline init --recipe ${code}`;
   const message = `Set up Trueline in this project with the design I made. Run "${command}", then read the instructions it adds. Build with the components and tokens in design/, and run "npx trueline check --changed" before you say it is done.`;
   const link = `${location.origin}/editor?r=${code}`;
   return (

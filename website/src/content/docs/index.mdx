@@ -5,9 +5,10 @@ description: From an empty folder to a first screen that passes the check, in a 
 
 Trueline puts a design system in your project as files you own. Tokens are the named colours, sizes and fonts of the design. Contracts say what each component must do. A check then finds code that does not follow them.
 
-In an app that runs React and Tailwind 4, it is three commands. The first two also print which packages to install.
+In an app that runs React and Tailwind 4, it is four commands. `init` and `add` also print which packages to install.
 
 ```bash
+npm install --save-dev @strictnull/trueline
 npx trueline init
 npx trueline add button card field input
 npx trueline check
@@ -48,7 +49,7 @@ Replace everything in `src/index.css` with one line, and empty `src/App.css`. Th
 ## Set up Trueline
 
 ```bash
-npx trueline init
+npx @strictnull/trueline init
 ```
 
 ```text
@@ -73,7 +74,7 @@ Fonts
 The output goes on with what to do next. Install Trueline in the project, so everyone who works on it has the same version, and the font of the design:
 
 ```bash
-npm install --save-dev trueline
+npm install --save-dev @strictnull/trueline
 npm install @fontsource/inter
 ```
 
@@ -86,7 +87,7 @@ import "@fontsource/inter/600.css";
 import "@fontsource/inter/700.css";
 ```
 
-To start with another design, choose one in [the editor](/editor). It gives you a short code, and `npx trueline init --recipe <code>` starts with that design.
+To start with another design, choose one in [the editor](/editor). It gives you a short code, and `npx @strictnull/trueline init --recipe <code>` starts with that design.
 
 ## Add components
 

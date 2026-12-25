@@ -70,7 +70,7 @@ npx trueline extend ../acme-design --replace
 
 This changes how the app looks. Only tokens that the shared design does not have stay. `npx trueline diff HEAD` lists every value that changed. An app without a dark theme gets the shared one, and the output says what switches it on.
 
-A new app has no look to keep. Run `npx trueline init` in it first, and then `extend` with `--replace`.
+A new app has no look to keep. Run `npx @strictnull/trueline init` in it first, and then `extend` with `--replace`.
 
 ## Where the design can be
 
@@ -231,7 +231,7 @@ Nothing is written in any of these cases.
 | `--Brand Blue` cannot be a name in CSS | Such a name has only letters, digits, `-` and `_`. Rename the token in the shared design, or give it a name with `css` |
 | design/tokens.resolver.json names a file that is not in the design folder | Copy the file to `design/tokens` and name the copy. Another project may use the old one, so `extend` leaves it alone |
 | this project builds on ../acme-design already | Run `npx trueline sync`. To take more shared values, remove those of the app from `design/tokens` first |
-| there is no design here yet | Run `npx trueline init` first, or use `--to` for another platform |
+| there is no design here yet | Run `npx @strictnull/trueline init` first, or use `--to` for another platform |
 | there is no tag called `v1.1.0` | Push the tag of the shared design, and check the name |
 | git left a conflict in design/lock.json | Two branches changed the design. Keep either side, such as with `git checkout --theirs design/lock.json`, and run `npx trueline sync`. Run `npx trueline add` with the names of components that a branch added |
 | design/shared is a link, and Trueline does not write through links there | Remove the link. Trueline only writes in the repository where you run it |

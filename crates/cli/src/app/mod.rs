@@ -60,6 +60,9 @@ struct Manager {
     start: &'static str,
 }
 
+/// The name on npm. The command it installs is only called `trueline`.
+pub const PACKAGE: &str = "@strictnull/trueline";
+
 const BUN: Manager = Manager { lock: "bun.lock", add: "bun add", add_dev: "bun add --dev", run: "bun run", start: "bunx" };
 static MANAGERS: [Manager; 5] = [
     BUN,
@@ -362,8 +365,8 @@ impl App {
 
     /// Adds Trueline to the project, so everyone has the same version. Nothing when it is there.
     pub fn install_trueline(&self) -> Option<String> {
-        let has = |folder: &Path| ["dependencies", "devDependencies"].iter().any(|k| !read_json(&folder.join("package.json")).unwrap_or_default()[*k]["trueline"].is_null());
-        (!self.folders_up().any(has)).then(|| format!("{} trueline", self.manager().add_dev))
+        let has = |folder: &Path| ["dependencies", "devDependencies"].iter().any(|k| !read_json(&folder.join("package.json")).unwrap_or_default()[*k][PACKAGE].is_null());
+        (!self.folders_up().any(has)).then(|| format!("{} {PACKAGE}", self.manager().add_dev))
     }
 
     /// What to run after Trueline wrote files, such as "Run `bun run format` to give them the layout of your code." Whoever has code
@@ -505,12 +508,12 @@ mod tests {
             App::open(&root.join("apps/web")).unwrap()
         };
         let one = app(&[("bun.lock", ""), ("package.json", r#"{ "scripts": { "check": "biome check .", "format": "biome format --write ." } }"#)]);
-        assert_eq!((one.command(), one.install_trueline().unwrap()), ("bunx trueline".into(), "bun add --dev trueline".into()));
+        assert_eq!((one.command(), one.install_trueline().unwrap()), ("bunx trueline".into(), "bun add --dev @strictnull/trueline".into()));
         let format = |app: &App| app.format(&["DESIGN.md", "design/trueline.css", "src/lib/trueline.ts"]).map(|f| (f.command, f.folder, f.names));
         assert_eq!(format(&one), Some(("bun run format".into(), Some("../..".into()), None)));
         let run = "Run `bun run format` in ../.. to give them the layout of your code. It formats the rest of your code too.";
         assert_eq!(one.layout(&["src/a.ts"]).unwrap(), run);
-        let one = app(&[("pnpm-lock.yaml", ""), ("package.json", r#"{ "scripts": { "format": "biome format" }, "devDependencies": { "@biomejs/biome": "2", "trueline": "1" } }"#), ("apps/web/biome.json", "")]);
+        let one = app(&[("pnpm-lock.yaml", ""), ("package.json", r#"{ "scripts": { "format": "biome format" }, "devDependencies": { "@biomejs/biome": "2", "@strictnull/trueline": "1" } }"#), ("apps/web/biome.json", "")]);
         assert_eq!((one.command(), one.install_trueline()), ("pnpm exec trueline".into(), None));
         // Nothing but the files that are asked for, and Biome has no Markdown.
         assert_eq!(format(&one), Some(("pnpm exec biome format --write design/trueline.css src/lib/trueline.ts".into(), None, Some(2))));
@@ -623,7 +626,7 @@ mod tests {
             (&[("yarn.lock", ""), (".yarnrc.yml", "nodeLinker: node-modules\n")], "yarn exec trueline"),
         ] {
             let one = app(files);
-            assert_eq!((one.command().as_str(), one.install_trueline().unwrap().as_str()), (want, "yarn add --dev trueline"));
+            assert_eq!((one.command().as_str(), one.install_trueline().unwrap().as_str()), (want, "yarn add --dev @strictnull/trueline"));
         }
         fs::remove_dir_all(&root).unwrap();
     }

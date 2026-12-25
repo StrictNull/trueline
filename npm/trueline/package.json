@@ -1,5 +1,5 @@
 {
-  "name": "trueline",
+  "name": "@strictnull/trueline",
   "description": "Make AI agents follow your design. Puts a design system in your app's code: tokens, components, written contracts and a checker.",
   "keywords": ["design-system", "design-tokens", "accessibility", "wcag", "tailwindcss", "react", "ai-agents", "linter"],
   "homepage": "https://trueline.strictnull.dev",

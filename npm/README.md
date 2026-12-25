@@ -1,6 +1,6 @@
 # The npm packages
 
-People install one package, `trueline`. It holds a small launcher and the rendered checks. The program itself comes in one package per system, such as `@strictnull/trueline-darwin-arm64`. They are listed as optional dependencies, so npm and Bun install the one that fits. Nothing runs during the install.
+People install one package, `@strictnull/trueline`. The command it gives them is `trueline`. It holds a small launcher and the rendered checks. The program itself comes in one package per system, such as `@strictnull/trueline-darwin-arm64`. They are listed as optional dependencies, so npm and Bun install the one that fits. Nothing runs during the install.
 
 | File | What it is |
 |---|---|
@@ -99,8 +99,8 @@ jobs:
       - run: rustup toolchain install 1.100.0 --profile minimal
       - run: npm install --global npm@^11.15.0
       - run: node npm/build.mjs --all
-      - run: for f in ./npm/dist/strictnull-trueline-*.tgz; do npm publish "$f" --access public; done
-      - run: npm publish ./npm/dist/trueline-[0-9]*.tgz --access public
+      - run: for f in ./npm/dist/strictnull-trueline-[a-z]*.tgz; do npm publish "$f" --access public; done
+      - run: npm publish ./npm/dist/strictnull-trueline-[0-9]*.tgz --access public
 ```
 
 ## Try it before you publish
@@ -109,7 +109,7 @@ Install the files in an app. Give the package for your system as well, because i
 
 ```sh
 cd /path/to/an/app
-npm install --save-dev /path/to/trueline/npm/dist/trueline-0.1.0.tgz /path/to/trueline/npm/dist/strictnull-trueline-darwin-arm64-0.1.0.tgz
+npm install --save-dev /path/to/trueline/npm/dist/strictnull-trueline-0.1.1.tgz /path/to/trueline/npm/dist/strictnull-trueline-darwin-arm64-0.1.1.tgz
 npx trueline --version
 npx trueline init --dry-run
 npx trueline check
@@ -117,7 +117,7 @@ npx trueline check
 
 With Bun, use `bun add --dev` with the same two files, and `bunx trueline`.
 
-For every app on this computer, install the two files with `npm install --global`. Then `trueline`, `npx trueline` and `bunx trueline` work in any folder. Take it out again with `npm uninstall --global trueline @strictnull/trueline-darwin-arm64`.
+For every app on this computer, install the two files with `npm install --global`. Then `trueline`, `npx trueline` and `bunx trueline` work in any folder. Take it out again with `npm uninstall --global @strictnull/trueline @strictnull/trueline-darwin-arm64`.
 
 Try the Linux programs in a container. The first line is Alpine (musl), the second Debian (glibc). Use `--platform linux/amd64` and `x86_64` for the other processor.
 
@@ -134,18 +134,18 @@ Try the Windows program on a Windows computer.
 A published version can never be changed, and trusted publishing only works for a package that exists. So the first version goes out by hand.
 
 1. Check that `LICENSE` in the root has the right name in it. `build.mjs` copies it into every package.
-2. Check that the names are still free: `npm view trueline` must answer 404. The other five are under `@strictnull`, which has to be your organisation on npm.
+2. Check that you may publish under `@strictnull`: `npm org ls strictnull` shows your name. A name without an organisation can be refused when it looks like another one, and `npm publish --dry-run` does not tell you.
 3. Build for every system, run `node npm/build.mjs --all`, and try the result.
 4. Check that `repository` in `npm/trueline/package.json` is the public address. npmjs.com links to it.
 5. Turn on two-factor authentication on npmjs.com, and run `npm login`.
-6. Publish the five programs first. Someone who installs `trueline` before they are there gets no program.
+6. Publish the five programs first. Someone who installs `@strictnull/trueline` before they are there gets no program.
 
    ```sh
-   for f in ./npm/dist/strictnull-trueline-*.tgz; do npm publish "$f" --access public; done
+   for f in ./npm/dist/strictnull-trueline-[a-z]*.tgz; do npm publish "$f" --access public; done
    ```
 
-7. Publish the main package: `npm publish ./npm/dist/trueline-0.1.0.tgz --access public`
-8. Run `npx trueline --version` and `bunx trueline --version` in an empty folder.
+7. Publish the main package: `npm publish ./npm/dist/strictnull-trueline-0.1.1.tgz --access public`
+8. Run `npx @strictnull/trueline --version` and `bunx @strictnull/trueline --version` in an empty folder.
 
 If a step fails halfway, fix it and publish only what is missing. If something that is out is wrong, raise the version and publish all six again.
 

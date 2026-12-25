@@ -148,7 +148,7 @@ Finds a raw colour of the design used directly. The raw colours are in `design/t
 
 > A raw value. Components use the names that say what a colour is for. These have the same value: `primary`, `chart-1`, `ring`.
 
-It blocks. Only for projects set up with `npx trueline init`.
+It blocks. Only for projects set up with `npx @strictnull/trueline init`.
 
 ### token-override
 
@@ -511,7 +511,7 @@ Finds an app with classes such as `animate-pulse` where nothing reacts to the se
 
 > Nothing in this app reacts to the reduced motion setting.
 
-It warns once for the whole app, and one place that reacts is enough to pass. After `npx trueline init` the generated stylesheet reacts already, so this rule stays quiet. Give your own animations `motion-reduce:animate-none`, because nothing in the plain check finds them then.
+It warns once for the whole app, and one place that reacts is enough to pass. After `npx @strictnull/trueline init` the generated stylesheet reacts already, so this rule stays quiet. Give your own animations `motion-reduce:animate-none`, because nothing in the plain check finds them then.
 
 ## Design advice
 
@@ -640,7 +640,7 @@ It blocks, and the exception does not count until it has a reason. See [Exceptio
 
 ## Words
 
-These rules read the text in your code: between tags, in attributes such as `label`, `title` and `alt`, and in the messages you give to `toast`, `alert` and `confirm`. They only run when there is a file `design/voice.yaml`, in the project or in [the shared design](/docs/sharing) it builds on. `npx trueline init` makes one with a short list to start from, and you decide what is in it:
+These rules read the text in your code: between tags, in attributes such as `label`, `title` and `alt`, and in the messages you give to `toast`, `alert` and `confirm`. They only run when there is a file `design/voice.yaml`, in the project or in [the shared design](/docs/sharing) it builds on. `npx @strictnull/trueline init` makes one with a short list to start from, and you decide what is in it:
 
 ```yaml
 # sentence: Create new order. title: Create New Order. any: no check.

@@ -16,13 +16,13 @@ Trueline makes AI agents follow your design. It puts a design system in your app
 You need Node 20 or later, or Bun, and an app with React and Tailwind.
 
 ```bash
-npm install --save-dev trueline
+npm install --save-dev @strictnull/trueline
 npx trueline init
 npx trueline add button field input
 npx trueline check
 ```
 
-`init` starts from the colours and sizes that the app has. See what it would do first with `npx trueline init --dry-run`.
+`init` starts from the colours and sizes that the app has. See what it would do first with `npx @strictnull/trueline init --dry-run`.
 
 This is version 0.1, so the files and commands can still change.
 

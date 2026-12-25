@@ -26,6 +26,8 @@ npx trueline check
 | Turn a shadcn theme into token files | [import](#import) |
 | Measure contrast | [tokens](#tokens) |
 
+The package is `@strictnull/trueline`, and the command it installs is `trueline`. Without installing it, write `npx @strictnull/trueline` instead of `npx trueline`.
+
 Every command takes `--help`. `npx trueline --version` shows the version.
 
 All commands end with the same codes: 0 when all is well, 1 when something needs your attention, and 2 when the command could not do its work. A wrong name gives code 2 and the name that comes closest.
@@ -37,7 +39,7 @@ All commands end with the same codes: 0 when all is well, 1 when something needs
 Sets up Trueline in an app with React and Tailwind. It writes the design into a folder `design`, makes a stylesheet from it, and adds instructions for agents.
 
 ```bash
-npx trueline init --dry-run
+npx @strictnull/trueline init --dry-run
 ```
 
 The output is shortened.
@@ -305,7 +307,7 @@ npx trueline contracts button --json
 Lets an agent ask about the design while it works, through the Model Context Protocol, a standard way to give agents tools. You do not run it yourself. Register it with your agent, and the agent starts it. For Claude Code:
 
 ```bash
-claude mcp add trueline -- npx -y trueline mcp
+claude mcp add trueline -- npx -y @strictnull/trueline mcp
 ```
 
 | Tool | What the agent gets |

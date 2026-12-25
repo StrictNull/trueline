@@ -176,7 +176,7 @@ fn the_guides_fit_a_repository_with_several_apps() {
     fs::rename(&app.0, root.join("apps/web")).unwrap();
     let app = App(root.join("apps/web"));
     let said = app.ok(&["init"]);
-    assert!(said.contains("bun add --dev trueline") && said.contains("bun run format") && said.contains("in ../.., gives"), "{said}");
+    assert!(said.contains("bun add --dev @strictnull/trueline") && said.contains("bun run format") && said.contains("in ../.., gives"), "{said}");
     assert_eq!(app.json("design/trueline.json")["command"], "bunx trueline");
     assert!(app.read("CLAUDE.md").contains("@AGENTS.md") && fs::read_to_string(root.join("CLAUDE.md")).unwrap() == "Use bun.\n");
     for guide in ["AGENTS.md", ".claude/skills/trueline/SKILL.md"] {

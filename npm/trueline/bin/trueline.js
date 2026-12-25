@@ -33,7 +33,10 @@ This happens when optional packages are left out, or when node_modules or the lo
 
 // How to start it again, for the hints that the program prints.
 const agent = process.env.npm_config_user_agent ?? "";
-const command = agent.startsWith("bun") ? "bunx trueline" : agent.startsWith("pnpm") ? "pnpm exec trueline" : "npx trueline";
+const [start, once] = agent.startsWith("bun") ? ["bunx", "bunx"] : agent.startsWith("pnpm") ? ["pnpm exec", "pnpm dlx"] : ["npx", "npx"];
+// Without a place in the project, `npx trueline` finds nothing, so the hints need the whole name.
+const isOnce = /[\\/](_npx|bunx-[^\\/]*|dlx(-[^\\/]*)?)[\\/]/.test(fileURLToPath(import.meta.url));
+const command = isOnce ? `${once} @strictnull/trueline` : `${start} trueline`;
 
 const child = spawn(find(), process.argv.slice(2), {
   stdio: "inherit",

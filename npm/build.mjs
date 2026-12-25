@@ -14,7 +14,7 @@ const PLATFORMS = [
   { os: "linux", cpu: "x64", triple: "x86_64-unknown-linux-musl", title: "Linux on x64" },
   { os: "win32", cpu: "x64", triple: "x86_64-pc-windows-gnu", title: "Windows on x64" },
 ];
-// Under the name of the organisation, so nobody else can publish one. The package that people install is only called trueline.
+// Under the name of the organisation, so nobody else can publish one. npm refuses the name trueline alone, because there is a true-line.
 const nameOf = (p) => `@strictnull/trueline-${p.os}-${p.cpu}`;
 const programOf = (p) => `trueline${p.os === "win32" ? ".exe" : ""}`;
 const builtOf = (p) => join(root, "target", p.triple, "release", programOf(p));
@@ -71,7 +71,7 @@ for (const p of chosen) {
   copyFileSync(builtOf(p), program);
   // Artifacts from CI come back without it.
   chmodSync(program, 0o755);
-  writeFileSync(join(folder, "README.md"), `The Trueline program for ${p.title}. Install [trueline](https://www.npmjs.com/package/trueline) instead of this package.\n`);
+  writeFileSync(join(folder, "README.md"), `The Trueline program for ${p.title}. Install [@strictnull/trueline](https://www.npmjs.com/package/@strictnull/trueline) instead of this package.\n`);
   // Only here, because the main package has no code from others in it.
   writeFileSync(join(folder, "THIRD-PARTY-NOTICES.txt"), others);
   finish(folder, { name: nameOf(p), description: `The Trueline program for ${p.title}`, files: ["bin", "THIRD-PARTY-NOTICES.txt"], os: [p.os], cpu: [p.cpu] });

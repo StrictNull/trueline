@@ -15,18 +15,19 @@ The colours, sizes and fonts also become code for other platforms, such as Swift
 Run these in the folder of your app.
 
 ```sh
+npm install --save-dev @strictnull/trueline
 npx trueline init
 npx trueline add button field input
 npx trueline check
 ```
 
-With Bun, use `bunx trueline`. Node is not needed.
+With Bun, use `bun add --dev @strictnull/trueline` and `bunx trueline`. Node is not needed.
 
 1. `init` keeps the look the app has. It puts your colours in `design/tokens`, and records the problems that are already there so that only new ones count.
 2. `add` copies components into your project, each with its contract and an example.
 3. `check` reads your code and changes nothing. It exits with 1 when something new is wrong, so it can run in CI.
 
-To keep the same version for everyone, install it: `npm install --save-dev trueline`.
+To see what it would do without installing it, run `npx @strictnull/trueline init --dry-run`.
 
 ## What a finding looks like
 

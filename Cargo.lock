@@ -1070,7 +1070,7 @@ dependencies = [
 
 [[package]]
 name = "trueline"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "clap",
  "ignore",
@@ -1089,7 +1089,7 @@ dependencies = [
 
 [[package]]
 name = "trueline-check"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "ignore",
  "oxc_allocator",
@@ -1109,7 +1109,7 @@ dependencies = [
 
 [[package]]
 name = "trueline-contracts"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "indexmap",
  "serde",
@@ -1120,7 +1120,7 @@ dependencies = [
 
 [[package]]
 name = "trueline-export"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde_json",
  "trueline-tokens",
@@ -1128,7 +1128,7 @@ dependencies = [
 
 [[package]]
 name = "trueline-native"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde_json",
  "trueline-export",
@@ -1137,7 +1137,7 @@ dependencies = [
 
 [[package]]
 name = "trueline-project"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -1148,7 +1148,7 @@ dependencies = [
 
 [[package]]
 name = "trueline-recipe"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -1159,7 +1159,7 @@ dependencies = [
 
 [[package]]
 name = "trueline-tokens"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -1167,7 +1167,7 @@ dependencies = [
 
 [[package]]
 name = "trueline-wasm"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde_json",
  "trueline-check",

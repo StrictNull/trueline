@@ -44,7 +44,7 @@ pub fn run(args: &McpArgs) -> Result<bool, String> {
     let input = std::io::stdin().lock();
     if input.is_terminal() {
         eprintln!("This command is for agents, which start it themselves. To register it with Claude Code:");
-        eprintln!("  claude mcp add trueline -- npx -y trueline mcp");
+        eprintln!("  claude mcp add trueline -- npx -y @strictnull/trueline mcp");
     }
     let mut out = std::io::stdout().lock();
     let mut server = Server { app: args.app.clone(), started: false };
@@ -315,7 +315,7 @@ fn open(app: &Path) -> Result<Project, String> {
             ));
         }
         return Err(format!(
-            "Trueline is not set up in {}. To start, run `npx trueline init` in the folder of an app with React and Tailwind. \
+            "Trueline is not set up in {}. To start, run `npx @strictnull/trueline init` in the folder of an app with React and Tailwind. \
              If the app is in another folder, start this server with its path: `trueline mcp path/to/app`.",
             root.display()
         ));

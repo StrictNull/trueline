@@ -178,7 +178,7 @@ pub(super) fn next_steps(app: &App, new: &[String], is_three: bool) {
     println!("\nNext");
     let me = crate::me();
     let mut lines = Vec::new();
-    lines.extend(app.install_trueline().map(|command| (command, "gives everyone who works here the same version".into())));
+    lines.extend(app.install_trueline().map(|command| (command, "gives everyone who works here the same version. The guides need it too".into())));
     let written: Vec<&str> = new.iter().map(String::as_str).collect();
     lines.extend(app.format(&written).map(|format| {
         let place = format.folder.as_ref().map(|f| format!("in {f}, ")).unwrap_or_default();

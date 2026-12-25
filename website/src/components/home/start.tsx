@@ -3,8 +3,8 @@ import { CopyCommand } from "@/components/site/copy-command";
 const STEPS = [
   {
     title: "Set it up",
-    command: "npx trueline init",
-    text: "Writes your tokens, a stylesheet and a guide for agents. If you already have a shadcn theme, every colour stays exactly as it is.",
+    command: "npx @strictnull/trueline init",
+    text: "Writes your tokens, a stylesheet and a guide for agents, and says how to install Trueline in the project. If you already have a shadcn theme, every colour stays exactly as it is.",
   },
   {
     title: "Add what you need",
