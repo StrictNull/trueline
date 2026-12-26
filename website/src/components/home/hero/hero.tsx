@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { ByStrictNull } from "@/components/site/by-strictnull";
 import { CopyCommand } from "@/components/site/copy-command";
 import { ButtonLink } from "@/components/ui/button";
 import { Bob } from "./bob";
@@ -15,6 +16,8 @@ const INTRO =
 /** Both versions lie in the same cell, so the text decides how high the hero is and nothing is cut off. */
 const layer = "col-start-1 row-start-1 grid min-w-0 overflow-clip";
 const frame = "relative mx-auto w-full min-w-0 max-w-wide px-gutter pt-[clamp(2.5rem,6vh,4.5rem)] min-[60rem]:pb-16";
+/** On wide screens it stands in the space above the headline and moves nothing: the card beside the text hangs at a fixed height. */
+const by = "flex w-fit mb-stack-md min-[60rem]:-mt-8 min-[60rem]:mb-2";
 const text = "mt-[clamp(1.5rem,4vh,2.75rem)] flex max-w-md flex-col items-start gap-stack-lg";
 
 export function Hero() {
@@ -34,6 +37,7 @@ export function Hero() {
         data-trueline-allow="contrast-text: This side shows what drift looks like, and the true version of everything in it lies on top."
       >
         <div className={frame}>
+          <ByStrictNull tabIndex={-1} className={by} />
           <DriftedHeadline />
           <div className={text}>
             <p className="text-body-lg">{INTRO}</p>
@@ -58,6 +62,7 @@ export function Hero() {
         }}
       >
         <div className={frame}>
+          <ByStrictNull className={by} />
           <Headline />
           <div className={text}>
             <p className="text-body-lg">{INTRO}</p>
